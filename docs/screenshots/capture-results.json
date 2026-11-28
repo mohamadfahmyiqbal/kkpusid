@@ -1,0 +1,47 @@
+[
+  {
+    "page": "globalSplash",
+    "status": "OK",
+    "file": "01-global-splash.png"
+  },
+  {
+    "page": "landingPage",
+    "status": "OK",
+    "file": "02-landing-page.png"
+  },
+  {
+    "page": "authLogin",
+    "status": "OK",
+    "file": "03-login-page.png"
+  },
+  {
+    "page": "accountRegisterPage",
+    "status": "OK",
+    "file": "04-register-page.png"
+  },
+  {
+    "page": "authForgotPassword",
+    "status": "OK",
+    "file": "05-forgot-password.png"
+  },
+  {
+    "page": "authForgotOtp",
+    "status": "OK",
+    "file": "06-forgot-otp.png"
+  },
+  {
+    "page": "authResetPassword",
+    "status": "OK",
+    "file": "07-reset-password.png"
+  },
+  {
+    "page": "privacyPolicy",
+    "status": "OK",
+    "file": "08-privacy-policy.png"
+  },
+  {
+    "page": "termsConditions",
+    "status": "OK",
+    "file": "09-terms-conditions.png"
+  }
+]

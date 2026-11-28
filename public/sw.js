@@ -1,24 +1,40 @@
 // Enhanced Service Worker for PWA Features
-const CACHE_NAME = 'koperasi-v1.0.1';
-const STATIC_CACHE = 'static-v1.0.1';
-const DYNAMIC_CACHE = 'dynamic-v1.0.1';
+const CACHE_NAME = 'koperasi-v1.0.2';
+const STATIC_CACHE = 'static-v1.0.2';
+const DYNAMIC_CACHE = 'dynamic-v1.0.2';
 
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/assets/icons/PUSlogo.png',
+  '/icon-192.png',
+  '/icon-512.png',
+  '/apple-touch-icon.png',
 ];
 
-// Install event - cache static assets
+// Install event - cache static assets (toleran: aset yang gagal tidak menggagalkan instalasi)
 self.addEventListener('install', (event) => {
   console.log('Service Worker: Installing...');
-  
+
   event.waitUntil(
     caches.open(STATIC_CACHE)
       .then((cache) => {
         console.log('Service Worker: Caching static assets');
-        return cache.addAll(STATIC_ASSETS);
+        // Cache satu per satu; jika satu aset gagal, SW tetap terinstal
+        return Promise.allSettled(
+          STATIC_ASSETS.map((url) =>
+            fetch(url, { cache: 'reload' })
+              .then((res) => {
+                if (res.ok) return cache.put(url, res);
+                console.warn('SW: skip non-ok asset', url, res.status);
+                return null;
+              })
+              .catch((err) => {
+                console.warn('SW: skip failed asset', url, err.message);
+                return null;
+              })
+          )
+        );
       })
       .then(() => self.skipWaiting())
   );
@@ -55,17 +71,18 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Bypass cache completely in development to prevent stale Vite dev server assets
-  const isDevelopment = self.location.hostname === 'localhost' || 
-                        self.location.hostname === '127.0.0.1' || 
-                        self.location.port !== '';
+  const isDevelopment = self.location.hostname === 'localhost' ||
+                        self.location.hostname === '127.0.0.1' ||
+                        self.location.port !== '' ||
+                        self.location.hostname === '[::1]';
   if (isDevelopment) {
     return;
   }
-  
+
   // Jangan pernah intercept request API (mis. GET /api/files/* yang butuh header
   // Authorization / cookie auth_token). Biarkan browser menanganinya secara native
   // agar status asli (200/401/404) tidak tertutup fallback 503 "Offline" palsu.
-  if (url.pathname.startsWith("/api/")) {
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/push/')) {
     return;
   }
 
@@ -74,9 +91,13 @@ self.addEventListener('fetch', (event) => {
     if (STATIC_ASSETS.includes(url.pathname)) {
       // Static assets - Cache First
       event.respondWith(cacheFirst(request));
-    } else if (url.pathname.startsWith('/api/')) {
-      // API requests - Network First with fallback
-      event.respondWith(networkFirst(request));
+    } else if (url.pathname.startsWith('/assets/')) {
+      // Build assets (JS/CSS) - Cache First (content-hashed, aman di-cache lama)
+      event.respondWith(cacheFirst(request));
+    } else if (request.mode === 'navigate') {
+      // Navigasi halaman - Network First dengan fallback ke index.html
+      // agar SPA tetap bisa dibuka saat offline (bukan 503 teks kosong).
+      event.respondWith(navigationFallback(request));
     } else {
       // Other same-origin requests - Stale While Revalidate
       event.respondWith(staleWhileRevalidate(request));
@@ -92,51 +113,47 @@ self.addEventListener('fetch', (event) => {
 // Cache First Strategy
 async function cacheFirst(request) {
   const cachedResponse = await caches.match(request);
-  
+
   if (cachedResponse) {
     return cachedResponse;
   }
-  
+
   try {
     const networkResponse = await fetch(request);
-    
+
     if (networkResponse.ok) {
       const cache = await caches.open(STATIC_CACHE);
       cache.put(request, networkResponse.clone());
     }
-    
+
     return networkResponse;
   } catch (error) {
     console.error('Cache First failed:', error);
-    return new Response('Offline', { 
-      status: 503, 
-      statusText: 'Service Unavailable' 
+    return new Response('Offline', {
+      status: 503,
+      statusText: 'Service Unavailable'
     });
   }
 }
 
-// Network First Strategy
-async function networkFirst(request) {
+// Navigation fallback — coba jaringan dulu, lalu fallback ke index.html yang di-cache
+// agar SPA tetap dapat dibuka saat offline (bukan 503 teks kosong).
+async function navigationFallback(request) {
   try {
     const networkResponse = await fetch(request);
-    
     if (networkResponse.ok) {
       const cache = await caches.open(DYNAMIC_CACHE);
       cache.put(request, networkResponse.clone());
     }
-    
     return networkResponse;
   } catch (error) {
-    console.warn('Network First failed (falling back to cache):', error);
-    
-    const cachedResponse = await caches.match(request);
-    if (cachedResponse) {
-      return cachedResponse;
+    const cachedIndex = await caches.match('/index.html') || await caches.match('/');
+    if (cachedIndex) {
+      return cachedIndex;
     }
-    
-    return new Response('Offline', { 
-      status: 503, 
-      statusText: 'Service Unavailable' 
+    return new Response('Offline', {
+      status: 503,
+      statusText: 'Service Unavailable'
     });
   }
 }

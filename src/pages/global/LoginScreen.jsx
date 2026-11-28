@@ -20,7 +20,7 @@ import {
 import { FaEye, FaEyeSlash, FaSignInAlt } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import { jwtEncode } from "../../routes/helpers";
-import UAnggota from "../../utils/UAnggota";
+import UAuth from "../../utils/api/UAuth";
 import Notification from "../../comp/global/Notification"; // pastikan import Notification
 
 /**
@@ -114,7 +114,7 @@ export default function LoginScreen() {
 
       setLoading(true);
       try {
-        const res = await UAnggota.login({
+        const res = await UAuth.accountLogin({
           email: formData.email,
           password: formData.password,
         });
@@ -126,7 +126,6 @@ export default function LoginScreen() {
           const token = jwtEncode({ page: "dashboard" });
           navigate(`/${token}`);
         }, 3000);
-        // }
       } catch (err) {
         const errSrc = err?.response || err;
         Notification(errSrc);
@@ -263,8 +262,6 @@ export default function LoginScreen() {
                         Jangan bagikan password Anda.
                       </Form.Text>
                     </Form.Group>
-
-                    {/* password strength dihilangkan */}
 
                     <Row className="mb-2">
                       <Col xs={12} className="mb-1">

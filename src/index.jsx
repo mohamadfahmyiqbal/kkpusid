@@ -21,7 +21,7 @@ import App from "./App";
 import reportWebVitals from "./reportWebVitals";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-const APP_VERSION = "1.0.1"; // Ubah versi ini setiap kali ada update besar
+const APP_VERSION = "1.0.2"; // Ubah versi ini setiap kali ada update besar
 
 if (localStorage.getItem("appVersion") !== APP_VERSION) {
   if ("caches" in window) {
@@ -29,39 +29,44 @@ if (localStorage.getItem("appVersion") !== APP_VERSION) {
       names.forEach((name) => caches.delete(name));
     });
   }
-  localStorage.clear();
-  sessionStorage.clear();
+  // Bersihkan kunci cache versi lama yang memakai skema berbeda
+  localStorage.removeItem("app_version");
+  localStorage.removeItem("push_vapid_used");
   localStorage.setItem("appVersion", APP_VERSION);
   window.location.reload(true);
 }
 
-// --- SERVICE WORKER ---
+// ── 1. VERSI APLIKASI (satu sumber kebenaran) ────────────────────────────
+// APP_VERSION di src/index.jsx adalah master. Nilai ini disimpan di localStorage
+// dengan kunci "appVersion" dan dibandingkan setiap kali app dimuat.
+// Jika berubah → hapus semua cache SW + localStorage (kecuali token sesi) → reload.
+// Komponen lain (SplashPage, dll) TIDAK BOLEH mengelola versi sendiri.
+
+// ── 2. REGISTRASI SERVICE WORKER ─────────────────────────────────────────
 if ("serviceWorker" in navigator) {
   if (import.meta.env.MODE === "production") {
     window.addEventListener("load", () => {
       navigator.serviceWorker
         .register("/sw.js")
         .then((reg) => {
-
+          // Cek update SW secara berkala (setiap navigasi)
+          reg.update();
         })
         .catch((err) => {
           console.error("Registrasi Service Worker gagal:", err);
         });
     });
   } else {
-    // Clear any existing cache storage to avoid stale assets in development
+    // Development: hapus cache lama, tapi tetap daftarkan SW untuk testing push
     if (window.caches) {
       window.caches.keys().then((names) => {
         Promise.all(names.map(name => window.caches.delete(name)));
       });
     }
-    // Register service worker in development for testing push notifications
     window.addEventListener("load", () => {
       navigator.serviceWorker
         .register("/sw.js")
         .then((reg) => {
-
-          // Paksa update service worker agar perubahan bypass cache langsung aktif
           reg.update();
         })
         .catch((err) => {
