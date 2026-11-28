@@ -13,12 +13,13 @@
   <meta name="theme-color" content="#0d47a1" />
   <meta name="description" content="Koperasi frontend app" />
 
-  <!-- iOS PWA / Add to Home Screen support.
-       iOS Safari tidak menghormati "display: standalone" dari manifest,
-       sehingga meta apple-mobile-web-app-* diperlukan agar app tampil
-       full-screen saat dipasang di home screen. status-bar-style "default"
+  <!-- PWA / Add to Home Screen support.
+       mobile-web-app-capable = standar modern (menggantikan apple-* yang deprecated).
+       apple-mobile-web-app-* dipertahankan untuk iOS Safari lama yang belum
+       menghormati "display: standalone" dari manifest. status-bar-style "default"
        dipakai (bukan black-translucent) agar konten tidak tertutup status
        bar pada layar yang belum menerapkan safe-area-inset. -->
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="PUS" />
