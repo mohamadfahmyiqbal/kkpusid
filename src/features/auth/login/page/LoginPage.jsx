@@ -42,7 +42,7 @@ export default function LoginPage() {
   return (
     <div className="pbs-login-v2">
       {/* Header Topbar */}
-      <header className="pbs-login-topbar" id="header-topbar" name="header-topbar">
+      <header className="pbs-login-topbar" id="header-topbar">
         <Container fluid="lg">
           <div className="pbs-topbar-wrap py-3 d-flex justify-content-between align-items-center">
             <div className="pbs-topbar-brand">
@@ -52,7 +52,7 @@ export default function LoginPage() {
               >
                 <img
                   src="/assets/icons/PUSlogo.png"
-                  alt="PUS Logo"
+                  alt="Paguyuban Usaha Sukses logo"
                   className="pbs-brand-logo"
                 />
                 <div>
@@ -74,14 +74,14 @@ export default function LoginPage() {
       </header>
 
       {/* Main Content Area */}
-      <main className="pbs-login-content py-5" id="main-content-area" name="main-content-area">
+      <main className="pbs-login-content py-5" id="main-content-area">
         <Container fluid="lg">
           <Row className="g-5 align-items-stretch justify-content-center">
             
             {/* LEFT SIDE - Info & Benefits */}
-            <Col lg={6} className="d-none d-lg-block" id="left-side-info-benefits" name="left-side-info-benefits">
+            <Col lg={6} className="d-none d-lg-block" id="left-side-info-benefits">
               <section className="pbs-login-left-v2">
-                <div className="mosque-overlay"></div>
+                <div className="mosque-overlay" aria-hidden="true"></div>
                 <div className="pbs-login-info-wrap">
                   <div className="mb-4">
                     <span className="badge rounded-pill bg-success bg-opacity-25 text-success px-3 py-2 mb-3 pbs-login-badge">PAGUYUBAN USAHA SUKSES</span>
@@ -98,7 +98,7 @@ export default function LoginPage() {
                   <div className="text-center my-5">
                     <img
                       src="/assets/images/register_illustration.png"
-                      alt="Illustration"
+                      alt="Ilustrasi pendaftaran Paguyuban Usaha Sukses"
                       className="img-fluid animate-float pbs-login-illustration"
                     />
                   </div>
@@ -121,7 +121,7 @@ export default function LoginPage() {
                     ))}
                   </div>
 
-                  <div className="d-flex align-items-center gap-3 bg-white bg-opacity-5 p-4 rounded-4 border border-white border-opacity-10 mt-5">
+                  <div className="pbs-support-card d-flex align-items-center gap-3 p-4 rounded-4 border border-white border-opacity-10 mt-5">
                     <div className="bg-success bg-opacity-20 p-2 rounded-circle d-flex align-items-center justify-content-center pbs-support-icon-container">
                       <FaHeadset className="pbs-support-icon" aria-hidden="true" />
                     </div>

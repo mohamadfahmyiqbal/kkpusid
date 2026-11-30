@@ -216,3 +216,7 @@
 .pbs-password-eye-btn {
   border-radius: 0 12px 12px 0 !important;
 }
+
+.pbs-support-card {
+  background-color: rgba(255, 255, 255, 0.05);
+}
