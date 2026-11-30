@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
-import { ToastContainer, toast } from "react-toastify";
+import Swal from "sweetalert2";
 
 /**
- * UpdateNotification - menampilkan toast saat SW versi baru tersedia.
+ * UpdateNotification - menampilkan SweetAlert saat SW versi baru tersedia.
  * User tinggal klik "Muat Ulang" untuk menerapkan update.
  */
 function UpdateNotification() {
@@ -14,45 +14,21 @@ function UpdateNotification() {
     }
   }, [registration]);
 
-  const showUpdateToast = useCallback(() => {
-    toast("Versi baru tersedia", {
-      type: "info",
-      autoClose: false,
-      closeOnClick: false,
-      draggable: false,
-      toastId: "sw-update",
-      render: () => (
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <span style={{ flex: 1 }}>Aplikasi memiliki update terbaru. Klik untuk memuat ulang.</span>
-          <button
-            onClick={applyUpdate}
-            style={{
-              padding: "6px 12px",
-              background: "#0d47a1",
-              color: "white",
-              border: "none",
-              borderRadius: "4px",
-              cursor: "pointer",
-              fontWeight: 500,
-            }}
-          >
-            Muat Ulang
-          </button>
-          <button
-            onClick={() => toast.dismiss("sw-update")}
-            style={{
-              padding: "6px 12px",
-              background: "transparent",
-              color: "#666",
-              border: "1px solid #ddd",
-              borderRadius: "4px",
-              cursor: "pointer",
-            }}
-          >
-            Nanti
-          </button>
-        </div>
-      ),
+  const showUpdateSwal = useCallback(() => {
+    Swal.fire({
+      title: "Versi Baru Tersedia",
+      text: "Aplikasi memiliki update terbaru. Klik Muat Ulang untuk menerapkan.",
+      icon: "info",
+      showCancelButton: true,
+      confirmButtonText: "Muat Ulang",
+      cancelButtonText: "Nanti",
+      confirmButtonColor: "#0d47a1",
+      cancelButtonColor: "#6c757d",
+      allowOutsideClick: false,
+    }).then((result) => {
+      if (result.isConfirmed) {
+        applyUpdate();
+      }
     });
   }, [applyUpdate]);
 
@@ -64,7 +40,7 @@ function UpdateNotification() {
 
       // Cek apakah sudah ada SW menunggu saat mount
       if (reg.waiting) {
-        showUpdateToast();
+        showUpdateSwal();
       }
 
       // Listen untuk SW baru yang siap
@@ -74,14 +50,14 @@ function UpdateNotification() {
 
         installing.addEventListener("statechange", () => {
           if (installing.state === "installed" && navigator.serviceWorker.controller) {
-            showUpdateToast();
+            showUpdateSwal();
           }
         });
       });
     });
-  }, [showUpdateToast]);
+  }, [showUpdateSwal]);
 
-  return <ToastContainer position="bottom-right" newestOnTop={false} />;
+  return null;
 }
 
 export default UpdateNotification;
