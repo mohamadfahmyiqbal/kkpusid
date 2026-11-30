@@ -22,7 +22,6 @@ const REGISTER_PATH = `/${jwtEncode({ page: "accountRegisterPage" })}`;
 const FORGOT_PASSWORD_PATH = `/${jwtEncode({ page: "authForgotPassword" })}`;
 
 export default function LoginPage() {
-  const [showPassword, setShowPassword] = useState(false);
 
   const {
     emailHp,
@@ -81,7 +80,7 @@ export default function LoginPage() {
                 <div className="mosque-overlay"></div>
                 <div className="pbs-login-info-wrap">
                   <div className="mb-4">
-                    <span className="badge rounded-pill bg-success bg-opacity-25 text-success px-3 py-2 mb-3 pbs-login-badge">PAGUYUBAN USAHA</span>
+                    <span className="badge rounded-pill bg-success bg-opacity-25 text-success px-3 py-2 mb-3 pbs-login-badge">PAGUYUBAN USAHA SUKSES</span>
                     <h1 className="display-5 fw-bold text-white mb-3 pbs-login-title">
                       Selamat Datang<br />
                       Kembali di<br />

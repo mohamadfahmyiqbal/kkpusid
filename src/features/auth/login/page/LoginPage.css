@@ -26,6 +26,20 @@
   pointer-events: none;
   z-index: 1;
 }
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .pbs-submit-v2,
+  .pbs-topbar-register-btn,
+  .pbs-forgot-link,
+  [class*="motion"] {
+    animation: none !important;
+    transition: none !important;
+  }
+  .pbs-login-error-alert {
+    animation: none !important;
+  }
+}
 .animate-float {
   animation: floatAnimation 6s ease-in-out infinite;
 }
