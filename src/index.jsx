@@ -51,6 +51,17 @@ if ("serviceWorker" in navigator) {
         .then((reg) => {
           // Cek update SW secara berkala (setiap navigasi)
           reg.update();
+          // Saat SW baru tersedia, minta skipWaiting lalu reload
+          reg.addEventListener("updatefound", () => {
+            const installing = reg.installing;
+            if (!installing) return;
+            installing.addEventListener("statechange", () => {
+              if (installing.state === "installed" && navigator.serviceWorker.controller) {
+                // SW baru menunggu → minta skipWaiting
+                installing.postMessage({ type: "SKIP_WAITING" });
+              }
+            });
+          });
         })
         .catch((err) => {
           console.error("Registrasi Service Worker gagal:", err);
@@ -74,6 +85,13 @@ if ("serviceWorker" in navigator) {
         });
     });
   }
+}
+
+// Reload otomatis saat SW baru mengambil alih kontrol
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    window.location.reload();
+  });
 }
 
 const root = ReactDOM.createRoot(document.getElementById("root"));

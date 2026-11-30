@@ -79,10 +79,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Jangan pernah intercept request API (mis. GET /api/files/* yang butuh header
-  // Authorization / cookie auth_token). Biarkan browser menanganinya secara native
-  // agar status asli (200/401/404) tidak tertutup fallback 503 "Offline" palsu.
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/push/')) {
+  // API GET requests: Network First dengan fallback ke cache (agar data
+  // finansial tetap bisa dilihat saat offline). Non-GET dan /push/* tetap
+  // dilewatkan native (butuh header Authorization/cookie).
+  if (url.pathname.startsWith('/push/')) {
+    return;
+  }
+  if (url.pathname.startsWith('/api/')) {
+    if (request.method !== 'GET') return;
+    event.respondWith(networkFirst(request));
     return;
   }
 
@@ -158,6 +163,26 @@ async function navigationFallback(request) {
   }
 }
 
+// Network First Strategy — coba network dulu, simpan cache; fallback ke cache saat offline.
+async function networkFirst(request) {
+  try {
+    const networkResponse = await fetch(request);
+    if (networkResponse.ok) {
+      const cache = await caches.open(DYNAMIC_CACHE);
+      cache.put(request, networkResponse.clone());
+    }
+    return networkResponse;
+  } catch (error) {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    return new Response(JSON.stringify({ offline: true, message: 'Offline' }), {
+      status: 503,
+      statusText: 'Service Unavailable',
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+}
+
 // Stale While Revalidate Strategy
 async function staleWhileRevalidate(request) {
   const cachedResponse = await caches.match(request);
@@ -223,9 +248,10 @@ self.addEventListener("push", function (event) {
     const data = JSON.parse(rawText);
     title = data.title || title;
     options.body = data.body || options.body;
-    options.data = data.url ? { url: data.url } : options.data;
+    options.data = { url: data.url || "/" };
   } catch (error) {
     options.body = rawText;
+    options.data = { url: "/" };
   }
 
   event.waitUntil(

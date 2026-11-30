@@ -29,5 +29,44 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Simpanan",
+      "short_name": "Simpanan",
+      "description": "Lihat dan kelola simpanan Anda",
+      "url": "/simpanan",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Pembiayaan",
+      "short_name": "Pembiayaan",
+      "description": "Ajukan dan pantau pembiayaan",
+      "url": "/pembiayaan",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Tagihan",
+      "short_name": "Tagihan",
+      "description": "Cek dan bayar tagihan",
+      "url": "/tagihan",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/dashboard-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Dashboard anggota"
+    },
+    {
+      "src": "/screenshots/dashboard-narrow.png",
+      "sizes": "720x1280",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Dashboard mobile"
+    }
   ]
 }
