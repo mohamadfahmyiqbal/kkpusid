@@ -1,4 +1,68 @@
 /* src\pages\global\LandingPage\LandingPage.css */
+/* Skip link for accessibility */
+.pbs-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  padding: 8px 16px;
+  background: #ffffff;
+  color: #031b5a;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 0 0 8px 0;
+}
+.pbs-skip-link:focus {
+  left: 0;
+}
+
+/* Active nav link */
+.pbs-navbar .nav-link.is-active {
+  opacity: 1;
+  font-weight: 700;
+  color: #00c6a7 !important;
+}
+
+/* Hero image loading state */
+.pbs-hero-img {
+  transition: opacity 0.4s ease;
+  opacity: 0;
+}
+.pbs-hero-img.is-loaded {
+  opacity: 1;
+}
+
+/* Card link style */
+.pbs-card-link {
+  color: #1877f2;
+  text-decoration: none;
+  font-weight: 700;
+}
+.pbs-card-link:hover {
+  color: #0b4ea8;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visible for accessibility */
+a:focus-visible,
+button:focus-visible,
+.nav-link:focus-visible {
+  outline: 2px solid #00c6a7;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 .pbs-page {
   background: linear-gradient(180deg,
       #031b5a 0%,
@@ -259,6 +323,10 @@
   color: #00c6a7;
   border: 1px solid rgba(255, 255, 255, 0.1);
   flex-shrink: 0;
+}
+.pbs-stat-content {
+  display: flex;
+  flex-direction: column;
 }
 
 .pbs-stat-item h3 {

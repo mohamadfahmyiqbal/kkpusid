@@ -1,18 +1,17 @@
-import React from "react";
+import React, { memo } from "react";
 import { Container, Row, Col, Button } from "react-bootstrap";
 import { jwtEncode } from "../../../../utils/helpers";
+import { scrollToSection } from "../hooks/useScroll";
 
 const CallToActionSection = () => {
   const handleApplyNow = () => {
-    // Navigate to registration page using JWT routing
     window.location.href = "/" + jwtEncode({ page: "accountRegisterPage" });
   };
 
   const handleContactUs = () => {
-    // Scroll to contact section or navigate to contact page
     const contactSection = document.getElementById("kontak");
     if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth" });
+      scrollToSection("kontak");
     } else {
       window.location.href = "/contact";
     }
@@ -53,4 +52,4 @@ const CallToActionSection = () => {
   );
 };
 
-export default React.memo(CallToActionSection);
+export default memo(CallToActionSection);

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, Suspense, lazy } from "react";
 import LandingHeader from "./component/LandingHeader";
 import HeroSection from "./component/HeroSection";
+import SectionErrorBoundary from "./component/SectionErrorBoundary";
 import api from "../../../utils/api/common";
 import "./LandingPage.css";
 
@@ -12,6 +13,20 @@ const ArticleSection = lazy(() => import("./component/ArticleSection"));
 const CallToActionSection = lazy(() => import("./component/CallToActionSection"));
 const LandingFooter = lazy(() => import("./component/LandingFooter"));
 
+let landingDataPromise = null;
+
+function fetchLandingDataOnce(signal) {
+  if (!landingDataPromise) {
+    landingDataPromise = Promise.all([
+      api.get("/landing/services", { signal }),
+      api.get("/landing/stats", { signal }),
+      api.get("/landing/about", { signal }),
+      api.get("/landing/contact", { signal }),
+    ]);
+  }
+  return landingDataPromise;
+}
+
 export default function LandingPage() {
   const [services, setServices] = useState([]);
   const [stats, setStats] = useState(null);
@@ -22,14 +37,9 @@ export default function LandingPage() {
   useEffect(() => {
     const controller = new AbortController();
 
-    const fetchLandingData = async () => {
+    const load = async () => {
       try {
-        const [servicesRes, statsRes, aboutRes, contactRes] = await Promise.all([
-          api.get("/landing/services", { signal: controller.signal }),
-          api.get("/landing/stats", { signal: controller.signal }),
-          api.get("/landing/about", { signal: controller.signal }),
-          api.get("/landing/contact", { signal: controller.signal }),
-        ]);
+        const [servicesRes, statsRes, aboutRes, contactRes] = await fetchLandingDataOnce(controller.signal);
 
         setServices(Array.isArray(servicesRes?.data?.data) ? servicesRes.data.data : []);
         setStats(statsRes?.data?.data || null);
@@ -37,9 +47,7 @@ export default function LandingPage() {
         setContact(contactRes?.data?.data || null);
       } catch (err) {
         if (err.name === "CanceledError" || err.name === "AbortError") return;
-
         console.error("Error fetching landing data:", err);
-        // Fallback data
         setServices([
           { id: 1, title: "Pinjaman Lunak", description: "Pembiayaan sesuai syariah.", icon: "FaHandHoldingUsd", color: "#2F80ED" },
           { id: 2, title: "Pelatihan Usaha", description: "Tingkatkan kapasitas bisnis.", icon: "FaChalkboardTeacher", color: "#00B894" },
@@ -57,34 +65,52 @@ export default function LandingPage() {
       }
     };
 
-    fetchLandingData();
-    
+    load();
     return () => controller.abort();
   }, []);
 
-  if (loading) {
-    return (
-      <div className="d-flex justify-content-center align-items-center min-vh-100 bg-light">
-        <div className="spinner-border text-primary" role="status" aria-label="Memuat halaman">
-          <span className="visually-hidden">Loading...</span>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="pbs-page">
+      <a href="#main-content" className="pbs-skip-link">Langsung ke konten utama</a>
+
       <LandingHeader />
-      <HeroSection />
-      <Suspense fallback={<div className="text-center py-5 text-muted">Memuat bagian...</div>}>
-        <ServicesSection services={services} />
-        <StatsSection stats={stats} />
-        <AboutUsSection about={about} />
-        <HowItWorksSection />
-        <ArticleSection />
-        <CallToActionSection />
-        <LandingFooter contact={contact} />
-      </Suspense>
+
+      <main id="main-content">
+        <HeroSection />
+
+        {loading ? (
+          <div className="text-center py-5 text-white-50">
+            <div className="spinner-border text-light mb-3" role="status" aria-label="Memuat halaman">
+              <span className="visually-hidden">Memuat...</span>
+            </div>
+            <p className="mb-0">Memuat data...</p>
+          </div>
+        ) : (
+          <Suspense fallback={<div className="text-center py-5 text-white-50">Memuat bagian...</div>}>
+            <SectionErrorBoundary>
+              <ServicesSection services={services} />
+            </SectionErrorBoundary>
+            <SectionErrorBoundary>
+              <StatsSection stats={stats} />
+            </SectionErrorBoundary>
+            <SectionErrorBoundary>
+              <AboutUsSection about={about} />
+            </SectionErrorBoundary>
+            <SectionErrorBoundary>
+              <HowItWorksSection />
+            </SectionErrorBoundary>
+            <SectionErrorBoundary>
+              <ArticleSection />
+            </SectionErrorBoundary>
+            <SectionErrorBoundary>
+              <CallToActionSection />
+            </SectionErrorBoundary>
+            <SectionErrorBoundary>
+              <LandingFooter contact={contact} />
+            </SectionErrorBoundary>
+          </Suspense>
+        )}
+      </main>
     </div>
   );
 }

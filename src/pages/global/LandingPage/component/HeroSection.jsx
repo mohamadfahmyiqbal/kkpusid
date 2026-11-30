@@ -1,15 +1,22 @@
-import React from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Container, Row, Col, Button } from "react-bootstrap";
 import { FaCheckCircle, FaShieldAlt, FaHandshake } from "react-icons/fa";
 import masjidImage from "../../../../assets/images/masjid.png";
+import { scrollToSection } from "../hooks/useScroll";
 
 const HeroSection = () => {
-  const handleScrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const imgRef = useRef(null);
+
+  useEffect(() => {
+    if (!imgRef.current) return;
+    const img = imgRef.current;
+    if (img.complete) {
+      setImageLoaded(true);
+      return;
     }
-  };
+    img.onload = () => setImageLoaded(true);
+  }, []);
 
   return (
     <section className="pbs-hero" id="beranda">
@@ -34,7 +41,7 @@ const HeroSection = () => {
             <div className="d-flex gap-3 mt-4 flex-wrap">
               <Button
                 className="pbs-btn-main rounded-pill px-4"
-                onClick={() => handleScrollToSection("layanan")}
+                onClick={() => scrollToSection("layanan")}
               >
                 Lihat Layanan
               </Button>
@@ -42,7 +49,7 @@ const HeroSection = () => {
               <Button
                 variant="outline-light"
                 className="rounded-pill px-4"
-                onClick={() => handleScrollToSection("tentang")}
+                onClick={() => scrollToSection("tentang")}
               >
                 Tentang Kami
               </Button>
@@ -79,9 +86,14 @@ const HeroSection = () => {
           >
             <div className="pbs-hero-img-wrapper">
               <img
+                ref={imgRef}
                 src={masjidImage}
                 alt="Masjid Paguyuban Usaha Sukses"
-                className="pbs-hero-img"
+                className={`pbs-hero-img ${imageLoaded ? "is-loaded" : ""}`}
+                loading="lazy"
+                width="600"
+                height="500"
+                decoding="async"
               />
             </div>
           </Col>
