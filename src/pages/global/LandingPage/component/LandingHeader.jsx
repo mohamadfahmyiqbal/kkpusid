@@ -86,19 +86,7 @@ const LandingHeader = () => {
             style={{ height: "30px", width: "auto" }}
           />
           <div style={{ lineHeight: "1.1", fontWeight: "700" }}>
-            Paguyuban Usaha
-            <br />
-            <span
-              style={{
-                fontSize: "10px",
-                fontWeight: "600",
-                color: "#00c6a7",
-                textTransform: "uppercase",
-                letterSpacing: "0.5px",
-              }}
-            >
-              Sukses
-            </span>
+            Paguyuban Usaha Sukses
           </div>
         </Navbar.Brand>
 
