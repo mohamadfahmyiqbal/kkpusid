@@ -1,9 +1,7 @@
 {
-  "id": "/",
-  "name": "Koperasi PUS",
+  "name": "Paguyuban Usaha Sukses",
   "short_name": "PUS",
-  "description": "Aplikasi anggota Koperasi PUS — simpanan, pembiayaan, dan layanan syariah",
-  "start_url": "/",
+  "description": "Aplikasi anggota Paguyuban Usaha Sukses — simpanan, pembiayaan, dan layanan syariah",
   "display": "standalone",
   "orientation": "portrait-primary",
   "theme_color": "#0d47a1",
