@@ -18,6 +18,7 @@ import EnhancedErrorBoundary from "./components/ui/EnhancedErrorBoundary";
 import OfflineIndicator from "./components/pwa/OfflineIndicator";
 import UpdateNotification from "./components/ui/UpdateNotification";
 import PWAInstallPrompt from "./components/ui/PWAInstallPrompt";
+import PWASplashScreen from "./components/ui/PWASplashScreen";
 
 // Socket.io
 import { initSocket, registerMember, disconnectSocket } from "./utils/socket";
@@ -221,6 +222,7 @@ const App = () => {
           <OfflineIndicator />
           <UpdateNotification />
           <PWAInstallPrompt />
+          <PWASplashScreen />
 
           <RouterProvider
             router={routerConfig}
