@@ -201,8 +201,6 @@ export default function LoginPage() {
                               Lupa Password?
                             </a>
                           </div>
-                          <InputGroup>
-                            <InputGroup.Text><FaLock aria-hidden="true" /></InputGroup.Text>
                             <Form.Control
                               id="login-password"
                               value={password}
@@ -231,7 +229,6 @@ export default function LoginPage() {
                             <Form.Control.Feedback type="invalid" id="password-error">
                               {AUTH_CONSTANTS.ERROR_MESSAGES.PASSWORD_REQUIRED}
                             </Form.Control.Feedback>
-                          </InputGroup>
                         </Col>
 
                         <Col md={12} className="mt-4 pt-2">

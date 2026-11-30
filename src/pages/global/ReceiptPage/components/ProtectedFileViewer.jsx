@@ -60,7 +60,7 @@ export default function ProtectedFileViewer({
   }
 
   if (isImage) {
-    return <img src={blobUrl} alt={title} className={className} style={style} />;
+    return <img src={blobUrl} alt={title} className={className} style={style} loading="lazy" />;
   }
 
   return (

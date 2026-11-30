@@ -266,7 +266,7 @@ export default function Sidebar({ user, onNavigate, onClose, isDesktop, isSideba
         {!isDesktop && (
           <div className="sidebar-brand-box p-4 sidebar-brand-gradient">
             <div className="d-flex align-items-center gap-3" style={{ position: 'relative', zIndex: 2 }}>
-              <img src="/assets/icons/PUSlogo.png" alt="Logo" style={{ height: "48px" }} />
+              <img src="/assets/icons/PUSlogo.png" alt="Logo" style={{ height: "48px" }} loading="lazy" />
               <div className="d-flex flex-column" style={{ lineHeight: 1.1 }}>
                 <span className="fw-bold text-white" style={{ fontSize: 15 }}>Paguyuban Usaha</span>
                 <span style={{ fontSize: 15, color: "#00d9a6", fontWeight: 800 }}>Sukses</span>
@@ -327,6 +327,7 @@ export default function Sidebar({ user, onNavigate, onClose, isDesktop, isSideba
               >
                 {user.fotoImg ? (
                   <img 
+                    loading="lazy"
                     src={getFotoSrc(user.fotoImg)} 
                     alt="User" 
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
