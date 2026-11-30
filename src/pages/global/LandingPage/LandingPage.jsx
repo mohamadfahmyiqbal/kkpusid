@@ -31,10 +31,10 @@ export default function LandingPage() {
           api.get("/landing/contact", { signal: controller.signal }),
         ]);
 
-        setServices(servicesRes.data.data);
-        setStats(statsRes.data.data);
-        setAbout(aboutRes.data.data);
-        setContact(contactRes.data.data);
+        setServices(Array.isArray(servicesRes?.data?.data) ? servicesRes.data.data : []);
+        setStats(statsRes?.data?.data || null);
+        setAbout(aboutRes?.data?.data || null);
+        setContact(contactRes?.data?.data || null);
       } catch (err) {
         if (err.name === "CanceledError" || err.name === "AbortError") return;
 
@@ -65,7 +65,7 @@ export default function LandingPage() {
   if (loading) {
     return (
       <div className="d-flex justify-content-center align-items-center min-vh-100 bg-light">
-        <div className="spinner-border text-primary" role="status">
+        <div className="spinner-border text-primary" role="status" aria-label="Memuat halaman">
           <span className="visually-hidden">Loading...</span>
         </div>
       </div>

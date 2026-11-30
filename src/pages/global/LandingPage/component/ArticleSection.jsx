@@ -16,45 +16,45 @@ const ArticleSection = () => {
     try {
       setError(null);
       const response = await UGlobal.getLandingArticles();
-      const fetchedArticles = response.data.data || [];
+      const fetchedArticles = response?.data?.data || [];
 
-      let formattedArticles = [];
-
-      if (fetchedArticles.length > 0) {
-        formattedArticles = fetchedArticles.map((article) => ({
-          title: article.title || "Judul Artikel",
-          text: article.text || "Deskripsi artikel tidak tersedia.",
-          img: article.img || null,
-        }));
-      }
+      const formattedArticles = fetchedArticles.map((article) => ({
+        title: article?.title || "Judul Artikel",
+        text: article?.text || "Deskripsi artikel tidak tersedia.",
+        img: article?.img || null,
+      }));
 
       setArticles(formattedArticles);
       setRetryCount(0);
     } catch (err) {
       console.error("Gagal mengambil data Artikel:", err);
-      setError(err.message || "Terjadi kesalahan saat mengambil data");
+      setError(err?.message || "Terjadi kesalahan saat mengambil data");
       setArticles([]);
 
-      if (retryCount < 3) {
-        retryTimeoutRef.current = setTimeout(() => {
-          setRetryCount((prev) => prev + 1);
-          fetchArticles();
-        }, 5000);
-      }
+      setRetryCount((prev) => {
+        if (prev < 3) {
+          retryTimeoutRef.current = setTimeout(() => {
+            setRetryCount((p) => p + 1);
+          }, 5000);
+        }
+        return prev;
+      });
     } finally {
       setLoading(false);
     }
-  }, [retryCount]);
+  }, []);
 
   useEffect(() => {
     fetchArticles();
 
     return () => {
-      if (retryTimeoutRef.current) {
-        clearTimeout(retryTimeoutRef.current);
-      }
+      clearTimeout(retryTimeoutRef.current);
     };
   }, [fetchArticles]);
+
+  useEffect(() => {
+    if (retryCount > 0) fetchArticles();
+  }, [retryCount]);
 
   if (loading) {
     return <ArticleSkeleton />;

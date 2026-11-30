@@ -80,7 +80,7 @@ const HeroSection = () => {
             <div className="pbs-hero-img-wrapper">
               <img
                 src={masjidImage}
-                alt="Hero"
+                alt="Masjid Paguyuban Usaha Sukses"
                 className="pbs-hero-img"
               />
             </div>
