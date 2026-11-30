@@ -164,7 +164,7 @@
 /* Subtitle */
 .splashx-subtitle {
   font-size: clamp(0.9rem, 3vw, 1.05rem);
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.85);
   margin-bottom: 2rem;
   line-height: 1.5;
   letter-spacing: 0.5px;
