@@ -35,6 +35,8 @@ export default function LoginPage() {
     handleLogin,
   } = useLoginForm();
 
+  const [showPassword, setShowPassword] = useState(false);
+
   return (
     <div className="pbs-login-v2">
       {/* Header Topbar */}
