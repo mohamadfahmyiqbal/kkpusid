@@ -17,7 +17,7 @@ export default function ProtectedFileViewer({
     const fetchFile = async () => {
       try {
         setLoading(true);
-        const token = localStorage.getItem("token");
+        const token = sessionStorage.getItem("token");
         const headers = token ? { Authorization: `Bearer ${token}` } : {};
         const response = await fetch(url, { headers });
         if (!response.ok) throw new Error("Gagal mengunduh berkas");

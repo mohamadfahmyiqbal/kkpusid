@@ -32,7 +32,7 @@ export default function ReceiptPage({ decodedToken }) {
 
   const fetchReceiptData = async () => {
     try {
-      const token = localStorage.getItem("token");
+      const token = sessionStorage.getItem("token");
       if (!token) {
         throw new Error("Token tidak ditemukan. Silakan login kembali.");
       }

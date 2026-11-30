@@ -29,7 +29,7 @@ import { jwtEncode } from "./utils/helpers";
 const App = () => {
   useEffect(() => {
     // Inisialisasi socket jika user sudah login
-    const token = localStorage.getItem('token');
+    const token = sessionStorage.getItem("token");
     if (token) {
       try {
         const decoded = jwtDecode(token);

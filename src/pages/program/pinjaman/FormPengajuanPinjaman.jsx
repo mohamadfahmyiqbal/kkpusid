@@ -96,7 +96,7 @@ export default function FormPengajuanPinjaman() {
   const fetchLoanProducts = useCallback(async () => {
     try {
       const response = await fetch(getApiUrl("program/pinjaman/produk"), {
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+        headers: { Authorization: `Bearer ${sessionStorage.getItem("token")}` },
       });
       const result = await response.json();
       if (result.success) {
@@ -188,7 +188,7 @@ export default function FormPengajuanPinjaman() {
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
       xhr.open("POST", getApiUrl(`financing/evidence/${financingId}`));
-      xhr.setRequestHeader("Authorization", `Bearer ${localStorage.getItem("token")}`);
+      xhr.setRequestHeader("Authorization", `Bearer ${sessionStorage.getItem("token")}`);
 
       xhr.upload.onprogress = (event) => {
         if (event.lengthComputable) {
@@ -243,7 +243,7 @@ export default function FormPengajuanPinjaman() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
+          Authorization: `Bearer ${sessionStorage.getItem("token")}`,
         },
         body: JSON.stringify(payload),
       });

@@ -72,7 +72,7 @@ export const useLoginForm = () => {
 
       if (response.status === 200 && response.data.success) {
         const { token, user } = response.data.data;
-        localStorage.setItem("token", token);
+        sessionStorage.setItem("token", token);
         localStorage.setItem("userData", JSON.stringify(user));
         window.dispatchEvent(new Event("storage_sync"));
 
