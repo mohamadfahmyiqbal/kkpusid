@@ -24,16 +24,19 @@ import "bootstrap/dist/css/bootstrap.min.css";
 const APP_VERSION = "1.0.3"; // Ubah versi ini setiap kali ada update besar
 
 if (localStorage.getItem("appVersion") !== APP_VERSION) {
+  const clearAndReload = () => {
+    localStorage.removeItem("app_version");
+    localStorage.removeItem("push_vapid_used");
+    localStorage.setItem("appVersion", APP_VERSION);
+    window.location.reload(true);
+  };
   if ("caches" in window) {
-    caches.keys().then((names) => {
-      names.forEach((name) => caches.delete(name));
-    });
+    caches.keys()
+      .then((names) => Promise.all(names.map(name => caches.delete(name))))
+      .then(clearAndReload, clearAndReload);
+  } else {
+    clearAndReload();
   }
-  // Bersihkan kunci cache versi lama yang memakai skema berbeda
-  localStorage.removeItem("app_version");
-  localStorage.removeItem("push_vapid_used");
-  localStorage.setItem("appVersion", APP_VERSION);
-  window.location.reload(true);
 }
 
 // ── 1. VERSI APLIKASI (satu sumber kebenaran) ────────────────────────────
