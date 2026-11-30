@@ -1,7 +1,8 @@
 // Enhanced Service Worker for PWA Features
-const CACHE_NAME = 'koperasi-v1.0.2';
-const STATIC_CACHE = 'static-v1.0.2';
-const DYNAMIC_CACHE = 'dynamic-v1.0.2';
+const CACHE_VERSION = 'v1.0.3';
+const CACHE_NAME = `koperasi-${CACHE_VERSION}`;
+const STATIC_CACHE = `static-${CACHE_VERSION}`;
+const DYNAMIC_CACHE = `dynamic-${CACHE_VERSION}`;
 
 const STATIC_ASSETS = [
   '/',
