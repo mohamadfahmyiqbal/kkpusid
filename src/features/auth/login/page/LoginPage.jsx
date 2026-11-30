@@ -33,6 +33,8 @@ export default function LoginPage() {
     setEmailHp,
     setPassword,
     handleLogin,
+    handleEmailBlur,
+    handlePasswordBlur,
   } = useLoginForm();
 
   const [showPassword, setShowPassword] = useState(false);
@@ -177,6 +179,7 @@ export default function LoginPage() {
                               id="login-email-phone"
                               value={emailHp}
                               onChange={(e) => setEmailHp(e.target.value)}
+                              onBlur={handleEmailBlur}
                               isInvalid={emailHpInvalid}
                               aria-invalid={!!emailHpInvalid}
                               aria-describedby={emailHpInvalid ? "email-error" : undefined}
@@ -204,6 +207,7 @@ export default function LoginPage() {
                               id="login-password"
                               value={password}
                               onChange={(e) => setPassword(e.target.value)}
+                              onBlur={handlePasswordBlur}
                               isInvalid={passwordInvalid}
                               type={showPassword ? "text" : "password"}
                               aria-invalid={!!passwordInvalid}

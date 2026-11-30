@@ -40,6 +40,14 @@ export const useLoginForm = () => {
     setPasswordInvalid(false);
   };
 
+  const handleEmailBlur = () => {
+    if (emailHp.trim()) setEmailHpInvalid(false);
+  };
+
+  const handlePasswordBlur = () => {
+    if (password.trim()) setPasswordInvalid(false);
+  };
+
   const handleLogin = async (e) => {
     e.preventDefault();
     setError(null);
@@ -88,7 +96,7 @@ export const useLoginForm = () => {
       const errorMessage =
         apiError.response?.data?.message || ERROR_MESSAGES.SERVER_ERROR;
       setError(errorMessage);
-      logger.error("Login error:", apiError);
+      logger.error("Login error:", { message: errorMessage, status: apiError.response?.status });
     } finally {
       setLoading(false);
     }
@@ -106,6 +114,8 @@ export const useLoginForm = () => {
     setPassword,
     setShowPassword,
     handleLogin,
+    handleEmailBlur,
+    handlePasswordBlur,
     resetForm,
   };
 };
