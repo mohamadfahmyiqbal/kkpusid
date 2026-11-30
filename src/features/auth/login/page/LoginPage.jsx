@@ -103,11 +103,11 @@ export default function LoginPage() {
 
                   <div className="d-flex flex-column gap-4">
                     {[
-                      { icon: <FaShieldAlt size={22} />, title: "Transparan & Aman", desc: "Sistem amanah dengan pantauan real-time." },
-                      { icon: <FaUsers size={22} />, title: "Komunitas Solid", desc: "Akses jaringan pengusaha di seluruh Indonesia." },
-                      { icon: <FaChartLine size={22} />, title: "Pantau Pertumbuhan", desc: "Lihat perkembangan saldo dan bagi hasil Anda." },
-                    ].map((item, idx) => (
-                      <div className="d-flex align-items-start gap-3" key={idx}>
+                      { icon: <FaShieldAlt size={22} aria-hidden="true" />, title: "Transparan & Aman", desc: "Sistem amanah dengan pantauan real-time." },
+                      { icon: <FaUsers size={22} aria-hidden="true" />, title: "Komunitas Solid", desc: "Akses jaringan pengusaha di seluruh Indonesia." },
+                      { icon: <FaChartLine size={22} aria-hidden="true" />, title: "Pantau Pertumbuhan", desc: "Lihat perkembangan saldo dan bagi hasil Anda." },
+                    ].map((item) => (
+                      <div className="d-flex align-items-start gap-3" key={item.title}>
                         <div className="d-flex align-items-center justify-content-center rounded-3 pbs-benefit-icon-container">
                           {item.icon}
                         </div>
@@ -121,7 +121,7 @@ export default function LoginPage() {
 
                   <div className="d-flex align-items-center gap-3 bg-white bg-opacity-5 p-4 rounded-4 border border-white border-opacity-10 mt-5">
                     <div className="bg-success bg-opacity-20 p-2 rounded-circle d-flex align-items-center justify-content-center pbs-support-icon-container">
-                      <FaHeadset className="pbs-support-icon" />
+                      <FaHeadset className="pbs-support-icon" aria-hidden="true" />
                     </div>
                     <div>
                       <small className="d-block text-muted">Butuh bantuan?</small>
@@ -145,7 +145,7 @@ export default function LoginPage() {
                   <div className="pbs-login-card-body">
                     <div className="text-center mb-4">
                       <div className="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle pbs-card-icon-container">
-                        <FaSignInAlt size={30} />
+                        <FaSignInAlt size={30} aria-hidden="true" />
                       </div>
                       <h3 className="fw-bold text-dark mb-1">Masuk ke Akun</h3>
                       <p className="text-muted small">Silakan masukkan detail akun Anda</p>
@@ -172,7 +172,7 @@ export default function LoginPage() {
                         <Col md={12}>
                           <Form.Label htmlFor="login-email-phone" className="form-label">Email atau Nomor WhatsApp</Form.Label>
                           <InputGroup>
-                            <InputGroup.Text><FaUser /></InputGroup.Text>
+                            <InputGroup.Text><FaUser aria-hidden="true" /></InputGroup.Text>
                             <Form.Control
                               id="login-email-phone"
                               value={emailHp}
@@ -180,6 +180,7 @@ export default function LoginPage() {
                               isInvalid={emailHpInvalid}
                               aria-invalid={!!emailHpInvalid}
                               aria-describedby={emailHpInvalid ? "email-error" : undefined}
+                              autoComplete="email"
                               placeholder={AUTH_CONSTANTS.PLACEHOLDERS.EMAIL_OR_PHONE}
                               required
                               aria-required="true"
@@ -198,7 +199,7 @@ export default function LoginPage() {
                             </a>
                           </div>
                           <InputGroup>
-                            <InputGroup.Text><FaLock /></InputGroup.Text>
+                            <InputGroup.Text><FaLock aria-hidden="true" /></InputGroup.Text>
                             <Form.Control
                               id="login-password"
                               value={password}
@@ -207,6 +208,7 @@ export default function LoginPage() {
                               type={showPassword ? "text" : "password"}
                               aria-invalid={!!passwordInvalid}
                               aria-describedby={passwordInvalid ? "password-error" : undefined}
+                              autoComplete="current-password"
                               placeholder={AUTH_CONSTANTS.PLACEHOLDERS.LOGIN_PASSWORD}
                               required
                               aria-required="true"
@@ -220,7 +222,7 @@ export default function LoginPage() {
                               aria-pressed={showPassword}
                               aria-controls="login-password"
                             >
-                              {showPassword ? <FaEyeSlash /> : <FaEye />}
+                              {showPassword ? <FaEyeSlash aria-hidden="true" /> : <FaEye aria-hidden="true" />}
                             </Button>
                             <Form.Control.Feedback type="invalid" id="password-error">
                               {AUTH_CONSTANTS.ERROR_MESSAGES.PASSWORD_REQUIRED}
@@ -232,16 +234,17 @@ export default function LoginPage() {
                           <Button
                             type="submit"
                             disabled={loading}
+                            aria-busy={loading}
                             className="pbs-submit-v2"
                           >
                             {loading ? (
                               <>
                                 <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                                Memproses...
+                                <span aria-live="polite">Memproses...</span>
                               </>
                             ) : (
                               <>
-                                Masuk Sekarang <FaArrowRight size={14} />
+                                Masuk Sekarang <FaArrowRight size={14} aria-hidden="true" />
                               </>
                             )}
                           </Button>
