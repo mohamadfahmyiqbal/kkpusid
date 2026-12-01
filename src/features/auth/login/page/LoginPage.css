@@ -63,6 +63,20 @@
     padding: 30px 20px;
   }
 }
+
+/* Mobile: prevent InputGroup text/icon from truncating form-control */
+@media (max-width: 576px) {
+  .pbs-login-v2 .input-group {
+    flex-wrap: nowrap;
+  }
+  .pbs-login-v2 .input-group > * {
+    min-width: 0;
+  }
+  .pbs-login-v2 .input-group .form-control {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
 .pbs-login-v2 .form-label {
   color: #475569;
   font-weight: 600;
