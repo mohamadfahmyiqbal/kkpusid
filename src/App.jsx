@@ -16,6 +16,7 @@ import { ProfileProvider } from "./components/layout/contexts";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import EnhancedErrorBoundary from "./components/ui/EnhancedErrorBoundary";
 import OfflineIndicator from "./components/pwa/OfflineIndicator";
+import PWAInstallPrompt from "./components/ui/PWAInstallPrompt";
 
 // Socket.io
 import { initSocket, registerMember, disconnectSocket } from "./utils/socket";
@@ -29,7 +30,7 @@ import { jwtEncode } from "./utils/helpers";
 const App = () => {
   useEffect(() => {
     // Inisialisasi socket jika user sudah login
-    const token = localStorage.getItem('token');
+    const token = sessionStorage.getItem("token");
     if (token) {
       try {
         const decoded = jwtDecode(token);
@@ -217,7 +218,7 @@ const App = () => {
           />
 
           <OfflineIndicator />
-
+          <PWAInstallPrompt />
           <RouterProvider
             router={routerConfig}
             future={{ v7_startTransition: true }}

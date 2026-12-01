@@ -4,7 +4,7 @@ import { FaCheckCircle } from "react-icons/fa";
 import axios from 'axios';
 
 const requestConfig = () => {
-  const token = localStorage.getItem('token');
+  const token = sessionStorage.getItem('token');
   return {
     baseURL: import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || 'https://localhost:3445/api',
     timeout: 10000,

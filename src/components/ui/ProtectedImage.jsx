@@ -76,7 +76,7 @@ export default function ProtectedImage({
         setBlobUrl(null);
         setFailed(false);
         const token =
-          localStorage.getItem("authToken") || localStorage.getItem("token");
+          sessionStorage.getItem("authToken") || sessionStorage.getItem("token");
         const headers = token ? { Authorization: `Bearer ${token}` } : {};
         const response = await fetch(fileUrl, { headers, signal: controller.signal });
         if (!response.ok) throw new Error(`Gagal memuat gambar (${response.status})`);

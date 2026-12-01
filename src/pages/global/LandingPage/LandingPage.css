@@ -1,4 +1,68 @@
 /* src\pages\global\LandingPage\LandingPage.css */
+/* Skip link for accessibility */
+.pbs-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  padding: 8px 16px;
+  background: #ffffff;
+  color: #031b5a;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 0 0 8px 0;
+}
+.pbs-skip-link:focus {
+  left: 0;
+}
+
+/* Active nav link */
+.pbs-navbar .nav-link.is-active {
+  opacity: 1;
+  font-weight: 700;
+  color: #00c6a7 !important;
+}
+
+/* Hero image loading state */
+.pbs-hero-img {
+  transition: opacity 0.4s ease;
+  opacity: 0;
+}
+.pbs-hero-img.is-loaded {
+  opacity: 1;
+}
+
+/* Card link style */
+.pbs-card-link {
+  color: #1877f2;
+  text-decoration: none;
+  font-weight: 700;
+}
+.pbs-card-link:hover {
+  color: #0b4ea8;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visible for accessibility */
+a:focus-visible,
+button:focus-visible,
+.nav-link:focus-visible {
+  outline: 2px solid #00c6a7;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 .pbs-page {
   background: linear-gradient(180deg,
       #031b5a 0%,
@@ -48,6 +112,19 @@
 .pbs-navbar .navbar-toggler-icon {
   width: 24px;
   height: 24px;
+}
+
+/* Smooth collapse/expand animation */
+.pbs-navbar .navbar-collapse {
+  transition: height 0.3s ease, opacity 0.3s ease;
+}
+.pbs-navbar .navbar-collapse.collapsing {
+  height: auto !important;
+  display: block;
+  opacity: 0;
+}
+.pbs-navbar .navbar-collapse.show {
+  opacity: 1;
 }
 
 /* HERO */
@@ -260,6 +337,10 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   flex-shrink: 0;
 }
+.pbs-stat-content {
+  display: flex;
+  flex-direction: column;
+}
 
 .pbs-stat-item h3 {
   margin: 0;
@@ -390,7 +471,7 @@
   line-height: 1.6;
 }
 
-@media (max-width: 991.98px) {
+@media (max-width: 992px) {
   .pbs-stepper-mobile {
     display: flex;
     overflow-x: auto;
@@ -537,13 +618,13 @@
 }
 
 /* RESPONSIVE */
-@media (max-width: 1199.98px) {
+@media (max-width: 1200px) {
   .pbs-title {
     font-size: 48px;
   }
 }
 
-@media (max-width: 991.98px) {
+@media (max-width: 992px) {
   .pbs-navbar .navbar-collapse {
     background: rgba(3, 27, 90, 0.98);
     margin-top: 15px;
@@ -616,7 +697,7 @@
   }
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 768px) {
   .pbs-stats {
     padding: 40px 20px;
   }
@@ -638,7 +719,7 @@
   }
 }
 
-@media (max-width: 575.98px) {
+@media (max-width: 576px) {
   .article-image-wrapper {
     height: 140px;
   }

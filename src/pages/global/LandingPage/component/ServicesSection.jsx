@@ -6,6 +6,7 @@ import {
   FaHandshake,
   FaUsers,
 } from "react-icons/fa";
+import { scrollToSection } from "../hooks/useScroll";
 
 const iconMap = {
   FaHandHoldingUsd,
@@ -15,19 +16,12 @@ const iconMap = {
 };
 
 const ServicesSection = ({ services = [] }) => {
-  const handleServiceClick = (serviceTitle) => {
-    // Navigate to service detail page or show modal
-
-    // For now, scroll to contact section
-    const contactSection = document.getElementById("kontak");
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth" });
-    }
+  const handleServiceClick = () => {
+    scrollToSection("kontak");
   };
 
-  // Filter out any duplicate services by title to ensure clean layout
   const uniqueServices = services.reduce((acc, current) => {
-    const hasDuplicate = acc.some(item => item.title === current.title);
+    const hasDuplicate = acc.some((item) => item.title === current.title);
     if (!hasDuplicate) {
       acc.push(current);
     }
@@ -57,10 +51,11 @@ const ServicesSection = ({ services = [] }) => {
                     <h5>{item.title}</h5>
                     <p>{item.description || item.desc}</p>
                     <a
-                      href="#"
+                      href="#kontak"
+                      className="pbs-card-link"
                       onClick={(e) => {
                         e.preventDefault();
-                        handleServiceClick(item.title);
+                        handleServiceClick();
                       }}
                     >
                       Selengkapnya →

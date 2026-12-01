@@ -22,7 +22,6 @@ import reportWebVitals from "./reportWebVitals";
 import { registerServiceWorker } from "./serviceWorkerRegistration";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-
 registerServiceWorker();
 
 const root = ReactDOM.createRoot(document.getElementById("root"));

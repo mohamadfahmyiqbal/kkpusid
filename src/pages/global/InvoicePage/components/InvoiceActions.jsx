@@ -554,6 +554,7 @@ const InvoiceActions = ({
                   <div className="mt-3 p-2 border rounded-3 text-center bg-light">
                     <div className="text-muted small mb-1">Pratinjau Bukti:</div>
                     <img
+                      loading="lazy"
                       src={proofPreview}
                       alt="Preview Bukti Transfer"
                       style={{ maxHeight: "200px", maxWidth: "100%", borderRadius: "8px" }}

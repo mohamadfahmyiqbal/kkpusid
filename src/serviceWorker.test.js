@@ -23,7 +23,7 @@ function createWorker(initialCaches = {}, { failOpen = false } = {}) {
       };
     },
   };
-  const fetch = vi.fn();
+  const fetch = vi.fn((url) => Promise.resolve(new Response(`installed ${key(url)}`)));
   const self = {
     location: new URL('https://app.example'),
     addEventListener: (type, callback) => { listeners[type] = callback; },
@@ -70,12 +70,13 @@ describe('service worker updates', () => {
     await worker.lifecycle('activate');
     expect(worker.self.skipWaiting).toHaveBeenCalledOnce();
     expect(worker.self.clients.claim).toHaveBeenCalledOnce();
-    expect([...worker.stores.keys()].sort()).toEqual(['another-app', 'koperasi-static-v2', 'static-v2']);
+    expect([...worker.stores.keys()].sort()).toEqual(['another-app', 'koperasi-static-v3', 'static-v2']);
   });
 
   test('fetches fresh navigations and falls back to the installed shell only when offline', async () => {
     const worker = createWorker();
     await worker.lifecycle('install');
+    worker.fetch.mockClear();
     worker.fetch.mockResolvedValueOnce(new Response('fresh shell'))
       .mockResolvedValueOnce(new Response('server error', { status: 500 }))
       .mockRejectedValueOnce(new Error('offline'));
@@ -126,7 +127,7 @@ describe('service worker updates', () => {
   test('loads static assets from the network when cache storage is unavailable', async () => {
     const worker = createWorker({}, { failOpen: true });
     worker.fetch.mockResolvedValueOnce(new Response('logo'));
-    expect(await (await worker.request('/assets/icons/PUSlogo.png').response).text()).toBe('logo');
+    expect(await (await worker.request('/icon-192.png').response).text()).toBe('logo');
   });
 
   test('leaves APIs, cross-origin and personalized requests to the browser', () => {

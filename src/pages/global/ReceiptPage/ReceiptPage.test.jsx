@@ -22,7 +22,7 @@ let outputPdf;
 let revokeObjectURL;
 
 beforeEach(() => {
-  localStorage.setItem("token", "test-token");
+  sessionStorage.setItem("token", "test-token");
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
     ok: true,
     json: async () => ({ data: {
@@ -41,7 +41,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
-  localStorage.removeItem("token");
+  sessionStorage.removeItem("token");
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });

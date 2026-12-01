@@ -31,7 +31,7 @@ function SplashPage({ delay = DEFAULT_SPLASH_DELAY, className = "" }) {
   useEffect(() => {
     const interval = setInterval(() => {
       setMessageIndex((prev) => (prev + 1) % LOADING_MESSAGES.length);
-    }, 1200);
+    }, 3000);
     return () => clearInterval(interval);
   }, []);
 
@@ -83,6 +83,9 @@ function SplashPage({ delay = DEFAULT_SPLASH_DELAY, className = "" }) {
             className="splashx-loading-container"
             role="progressbar"
             aria-valuetext="Memuat aplikasi"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.min(100, Math.max(0, (messageIndex + 1) * 25))}
           >
             <div className="splashx-loading-bar">
               <div className="splashx-loading-progress" aria-hidden="true" />

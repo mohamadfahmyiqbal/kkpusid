@@ -12,14 +12,14 @@ const buttonName = /Konfirmasi Dana Diterima/i;
 
 beforeEach(() => {
   vi.resetAllMocks();
-  localStorage.setItem('token', 'member-token');
+  sessionStorage.setItem('token', 'member-token');
   vi.stubEnv('VITE_API_URL', 'https://example.test/custom-api');
   axios.get.mockResolvedValue(status);
 });
 
 afterEach(() => {
   cleanup();
-  localStorage.removeItem('token');
+  sessionStorage.removeItem('token');
   vi.unstubAllEnvs();
 });
 
