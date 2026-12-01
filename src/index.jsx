@@ -54,17 +54,9 @@ if ("serviceWorker" in navigator) {
         .then((reg) => {
           // Cek update SW secara berkala (setiap navigasi)
           reg.update();
-          // Saat SW baru tersedia, minta skipWaiting lalu reload
-          reg.addEventListener("updatefound", () => {
-            const installing = reg.installing;
-            if (!installing) return;
-            installing.addEventListener("statechange", () => {
-              if (installing.state === "installed" && navigator.serviceWorker.controller) {
-                // SW baru menunggu → minta skipWaiting
-                installing.postMessage({ type: "SKIP_WAITING" });
-              }
-            });
-          });
+          // Deteksi update SW didelegasikan ke UpdateNotification.jsx
+          // (menampilkan Swal konfirmasi sebelum skipWaiting/reload).
+          // Di sini hanya cek update secara berkala.
         })
         .catch((err) => {
           console.error("Registrasi Service Worker gagal:", err);
