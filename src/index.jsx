@@ -21,7 +21,7 @@ import App from "./App";
 import reportWebVitals from "./reportWebVitals";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-const APP_VERSION = "1.0.3"; // Ubah versi ini setiap kali ada update besar
+const APP_VERSION = import.meta.env.VITE_APP_VERSION || "1.0.3"; // Otomatis dari build timestamp
 
 if (localStorage.getItem("appVersion") !== APP_VERSION) {
   const clearAndReload = () => {
