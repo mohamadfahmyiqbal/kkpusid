@@ -72,10 +72,6 @@
   .pbs-login-v2 .input-group > * {
     min-width: 0;
   }
-  .pbs-login-v2 .input-group .form-control {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
 }
 .pbs-login-v2 .form-label {
   color: #475569;
@@ -113,6 +109,8 @@
 .pbs-login-v2 .input-group .form-control {
   border-radius: 0 12px 12px 0;
   border-left: none;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 .pbs-login-v2 .input-group:focus-within .input-group-text {
   border-color: #2563eb;
