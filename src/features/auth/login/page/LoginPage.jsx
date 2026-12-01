@@ -38,9 +38,11 @@ export default function LoginPage() {
   } = useLoginForm();
 
   const [showPassword, setShowPassword] = useState(false);
-
   return (
     <div className="pbs-login-v2">
+      <a href="#main-content-area" className="skip-link">
+        Langsung ke konten utama
+      </a>
       {/* Header Topbar */}
       <header className="pbs-login-topbar" id="header-topbar">
         <Container fluid="lg">
@@ -64,7 +66,6 @@ export default function LoginPage() {
             </div>
 
             <div className="pbs-topbar-login d-flex align-items-center gap-3">
-              <span className="d-none d-sm-inline text-white-50 small">Belum punya akun?</span>
               <a href={REGISTER_PATH} className="pbs-topbar-register-btn">
                 Daftar
               </a>
@@ -126,8 +127,8 @@ export default function LoginPage() {
                       <FaHeadset className="pbs-support-icon" aria-hidden="true" />
                     </div>
                     <div>
-                      <small className="d-block text-muted">Butuh bantuan?</small>
-                      <span className="text-dark fw-bold small">
+                      <small className="d-block text-white-50">Butuh bantuan?</small>
+                      <span className="text-white fw-bold small">
                         Hubungi kami di 0812-3456-7890
                       </span>
                     </div>
@@ -137,7 +138,7 @@ export default function LoginPage() {
             </Col>
 
             {/* RIGHT SIDE - Login Form */}
-            <Col lg={6} md={10} xs={12} id="right-side-login-form" name="right-side-login-form">
+            <Col lg={6} md={10} xs={12} id="right-side-login-form">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -162,7 +163,7 @@ export default function LoginPage() {
                         aria-live="assertive"
                         aria-atomic="true"
                       >
-                        <div className="bg-danger bg-opacity-10 p-2 rounded-circle d-flex align-items-center justify-content-center pbs-login-error-icon-wrap">
+                        <div className="bg-danger bg-opacity-10 p-2 rounded-circle d-flex align-items-center justify-content-center pbs-login-error-icon-wrap" aria-hidden="true">
                           <span className="fw-bold">!</span>
                         </div>
                         <span className="small fw-semibold">{error}</span>
@@ -201,6 +202,7 @@ export default function LoginPage() {
                               Lupa Password?
                             </a>
                           </div>
+                          <InputGroup>
                             <Form.Control
                               id="login-password"
                               value={password}
@@ -229,6 +231,7 @@ export default function LoginPage() {
                             <Form.Control.Feedback type="invalid" id="password-error">
                               {AUTH_CONSTANTS.ERROR_MESSAGES.PASSWORD_REQUIRED}
                             </Form.Control.Feedback>
+                          </InputGroup>
                         </Col>
 
                         <Col md={12} className="mt-4 pt-2">

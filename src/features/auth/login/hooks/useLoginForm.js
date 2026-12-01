@@ -11,7 +11,6 @@ const { ERROR_MESSAGES } = AUTH_CONSTANTS;
 export const useLoginForm = () => {
   const [emailHp, setEmailHp] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [emailHpInvalid, setEmailHpInvalid] = useState(false);
@@ -34,7 +33,6 @@ export const useLoginForm = () => {
   const resetForm = () => {
     setEmailHp("");
     setPassword("");
-    setShowPassword(false);
     setError(null);
     setEmailHpInvalid(false);
     setPasswordInvalid(false);
@@ -105,14 +103,12 @@ export const useLoginForm = () => {
   return {
     emailHp,
     password,
-    showPassword,
     error,
     loading,
     emailHpInvalid,
     passwordInvalid,
     setEmailHp,
     setPassword,
-    setShowPassword,
     handleLogin,
     handleEmailBlur,
     handlePasswordBlur,
