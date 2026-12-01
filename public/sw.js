@@ -1,7 +1,7 @@
 // Enhanced Service Worker for PWA Features
-const CACHE_NAME = 'koperasi-v1.0.1';
-const STATIC_CACHE = 'static-v1.0.1';
-const DYNAMIC_CACHE = 'dynamic-v1.0.1';
+const STATIC_CACHE = 'koperasi-static-v2';
+const DYNAMIC_CACHE = 'koperasi-dynamic-v2';
+const LEGACY_CACHES = ['koperasi-v1.0.1', 'static-v1.0.1', 'dynamic-v1.0.1'];
 
 const STATIC_ASSETS = [
   '/',
@@ -18,7 +18,9 @@ self.addEventListener('install', (event) => {
     caches.open(STATIC_CACHE)
       .then((cache) => {
         console.log('Service Worker: Caching static assets');
-        return cache.addAll(STATIC_ASSETS);
+        return cache.addAll(STATIC_ASSETS.map((asset) =>
+          new Request(new URL(asset, self.location.origin), { cache: 'reload' })
+        ));
       })
       .then(() => self.skipWaiting())
   );
@@ -33,7 +35,10 @@ self.addEventListener('activate', (event) => {
       .then((cacheNames) => {
         return Promise.all(
           cacheNames.map((cacheName) => {
-            if (cacheName !== STATIC_CACHE && cacheName !== DYNAMIC_CACHE) {
+            const owned = LEGACY_CACHES.includes(cacheName) ||
+              cacheName.startsWith('koperasi-static-v') ||
+              cacheName.startsWith('koperasi-dynamic-v');
+            if (owned && cacheName !== STATIC_CACHE && cacheName !== DYNAMIC_CACHE) {
               console.log('Service Worker: Deleting old cache:', cacheName);
               return caches.delete(cacheName);
             }
@@ -65,21 +70,19 @@ self.addEventListener('fetch', (event) => {
   // Jangan pernah intercept request API (mis. GET /api/files/* yang butuh header
   // Authorization / cookie auth_token). Biarkan browser menanganinya secara native
   // agar status asli (200/401/404) tidak tertutup fallback 503 "Offline" palsu.
-  if (url.pathname.startsWith("/api/")) {
+  if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
     return;
   }
 
   // Handle different request types
   if (url.origin === self.location.origin) {
-    if (STATIC_ASSETS.includes(url.pathname)) {
-      // Static assets - Cache First
-      event.respondWith(cacheFirst(request));
-    } else if (url.pathname.startsWith('/api/')) {
-      // API requests - Network First with fallback
+    if (request.mode === 'navigate' || request.destination === 'document' ||
+        url.pathname.endsWith('.html') || request.headers.get('accept')?.includes('text/html')) {
       event.respondWith(networkFirst(request));
-    } else {
-      // Other same-origin requests - Stale While Revalidate
-      event.respondWith(staleWhileRevalidate(request));
+    } else if (STATIC_ASSETS.includes(url.pathname)) {
+      event.respondWith(cacheFirst(request));
+    } else if (['script', 'style', 'font'].includes(request.destination)) {
+      event.respondWith(networkFirstAsset(request));
     }
   }
   // Cross-origin requests (mis. API/file di origin berbeda) TIDAK di-intercept.
@@ -91,18 +94,24 @@ self.addEventListener('fetch', (event) => {
 
 // Cache First Strategy
 async function cacheFirst(request) {
-  const cachedResponse = await caches.match(request);
-  
-  if (cachedResponse) {
-    return cachedResponse;
+  let cache;
+  try {
+    cache = await caches.open(STATIC_CACHE);
+    const cachedResponse = await cache.match(request);
+    if (cachedResponse) return cachedResponse;
+  } catch (error) {
+    console.warn('Static cache unavailable:', error);
+    cache = null;
   }
-  
   try {
     const networkResponse = await fetch(request);
     
-    if (networkResponse.ok) {
-      const cache = await caches.open(STATIC_CACHE);
-      cache.put(request, networkResponse.clone());
+    if (networkResponse.ok && cache) {
+      try {
+        await cache.put(request, networkResponse.clone());
+      } catch (error) {
+        console.warn('Static cache update failed:', error);
+      }
     }
     
     return networkResponse;
@@ -118,48 +127,54 @@ async function cacheFirst(request) {
 // Network First Strategy
 async function networkFirst(request) {
   try {
-    const networkResponse = await fetch(request);
-    
-    if (networkResponse.ok) {
-      const cache = await caches.open(DYNAMIC_CACHE);
-      cache.put(request, networkResponse.clone());
+    const response = await fetch(request, { cache: 'no-cache' });
+    const url = new URL(request.url);
+    if (response.ok && (url.pathname === '/' || url.pathname === '/index.html') &&
+        response.headers.get('content-type')?.includes('text/html')) {
+      try {
+        const cache = await caches.open(STATIC_CACHE);
+        await cache.put('/index.html', response.clone());
+      } catch (error) {
+        console.warn('App shell cache update failed:', error);
+      }
     }
-    
-    return networkResponse;
+    return response;
   } catch (error) {
-    console.warn('Network First failed (falling back to cache):', error);
-    
-    const cachedResponse = await caches.match(request);
-    if (cachedResponse) {
-      return cachedResponse;
-    }
-    
-    return new Response('Offline', { 
-      status: 503, 
-      statusText: 'Service Unavailable' 
+    console.warn('Network First failed (falling back to app shell):', error);
+    const cache = await caches.open(STATIC_CACHE);
+    const cachedResponse = await cache.match('/index.html') || await cache.match('/');
+    return cachedResponse || new Response('Offline', {
+      status: 503,
+      statusText: 'Service Unavailable'
     });
   }
 }
 
-// Stale While Revalidate Strategy
-async function staleWhileRevalidate(request) {
-  const cachedResponse = await caches.match(request);
-  
-  const fetchPromise = fetch(request).then(async (networkResponse) => {
-    if (networkResponse.ok) {
-      const cache = await caches.open(DYNAMIC_CACHE);
-      cache.put(request, networkResponse.clone());
+// Fetch scripts, styles and fonts from the server first; use their own cache offline.
+async function networkFirstAsset(request) {
+  let cache;
+  try {
+    cache = await caches.open(DYNAMIC_CACHE);
+  } catch (error) {
+    console.warn('Asset cache unavailable:', error);
+  }
+  try {
+    const response = await fetch(request, { cache: 'no-cache' });
+    if (response.ok && cache) {
+      try {
+        await cache.put(request, response.clone());
+      } catch (error) {
+        console.warn('Asset cache update failed:', error);
+      }
     }
-    return networkResponse;
-  }).catch((error) => {
-    console.warn('Fetch failed in staleWhileRevalidate:', error);
-    return new Response('Offline', { 
-      status: 503, 
-      statusText: 'Service Unavailable' 
+    return response;
+  } catch (error) {
+    console.warn('Asset fetch failed:', error);
+    return (cache && await cache.match(request)) || new Response('Offline', {
+      status: 503,
+      statusText: 'Service Unavailable'
     });
-  });
-  
-  return cachedResponse || fetchPromise;
+  }
 }
 
 // Background Sync for offline actions

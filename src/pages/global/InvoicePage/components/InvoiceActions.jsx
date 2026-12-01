@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Button,
   Spinner,
@@ -50,6 +50,13 @@ const InvoiceActions = ({
   const [senderAccountNo, setSenderAccountNo] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copySuccess, setCopySuccess] = useState("");
+  const copyRequest = useRef(0);
+
+  useEffect(() => {
+    return () => {
+      if (proofPreview) URL.revokeObjectURL(proofPreview);
+    };
+  }, [proofPreview]);
 
   // Local state hasil submission agar langsung berganti tampilan ke summary detail
   const [submittedData, setSubmittedData] = useState(null);
@@ -87,10 +94,35 @@ const InvoiceActions = ({
     fetchBanks();
   }, []);
 
-  const handleCopy = (text, bankId) => {
-    navigator.clipboard.writeText(text);
-    setCopySuccess(bankId);
-    setTimeout(() => setCopySuccess(""), 2000);
+  useEffect(() => {
+    if (copySuccess === "") return;
+    const timer = setTimeout(() => setCopySuccess(""), 2000);
+    return () => clearTimeout(timer);
+  }, [copySuccess]);
+
+  const handleCopy = async (text, bankId) => {
+    const request = ++copyRequest.current;
+    setCopySuccess("");
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Clipboard unavailable");
+      }
+      await navigator.clipboard.writeText(text);
+      if (request === copyRequest.current) setCopySuccess(bankId);
+    } catch (err) {
+      if (request !== copyRequest.current) return;
+      Swal.fire({
+        icon: "warning",
+        title: "Gagal Menyalin Nomor Rekening",
+        text: "Silakan pilih dan salin nomor rekening berikut secara manual.",
+        input: "text",
+        inputValue: text,
+        inputAttributes: { readOnly: true, "aria-label": "Nomor rekening" },
+        confirmButtonText: "Tutup",
+        confirmButtonColor: "#007bff",
+        didOpen: () => Swal.getInput()?.select(),
+      });
+    }
   };
 
   const handleFileChange = (e) => {

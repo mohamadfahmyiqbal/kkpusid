@@ -1,26 +1,40 @@
-import React, { useState, useEffect } from 'react';
-import { useProfile } from '../../../components/layout/contexts';
+import React, { useState, useEffect, useRef } from 'react';
 import { Button, Card, Spinner, Alert, Row, Col } from 'react-bootstrap';
 import { FaCheckCircle } from "react-icons/fa";
-import { apiClient } from '../../../utils/api';
+import axios from 'axios';
+
+const requestConfig = () => {
+  const token = localStorage.getItem('token');
+  return {
+    baseURL: import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || 'https://localhost:3445/api',
+    timeout: 10000,
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  };
+};
 
 const TerminationProgressPage = () => {
-  const { fetchUserProfile } = useProfile();
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
   const [error, setError] = useState('');
   const [termination, setTermination] = useState(null);
+  const [fetchError, setFetchError] = useState('');
+  const [confirmed, setConfirmed] = useState(false);
+  const submitting = useRef(false);
 
   useEffect(() => {
     const fetchStatus = async () => {
       try {
         setFetching(true);
-        const res = await apiClient.get('/anggota/berhenti-keanggotaan/status');
+        const res = await axios.get('/anggota/berhenti-keanggotaan/status', requestConfig());
+        if (res.data?.status === false || res.data?.success === false) {
+          setFetchError(res.data.message || 'Gagal memuat status pengajuan. Silakan coba lagi nanti.');
+          return;
+        }
         if (res.data?.data) {
           setTermination(res.data.data);
         }
       } catch (err) {
-        console.error("Gagal memuat status pengajuan", err);
+        setFetchError(err.response?.data?.message || 'Gagal memuat status pengajuan. Silakan coba lagi nanti.');
       } finally {
         setFetching(false);
       }
@@ -36,6 +50,18 @@ const TerminationProgressPage = () => {
       </div>
     );
   }
+  if (fetchError) {
+    return <div className="container mt-5"><Alert variant="danger">{fetchError}</Alert></div>;
+  }
+
+  if (confirmed) {
+    return (
+      <div className="container mt-5">
+        <Alert variant="success">Konfirmasi dana diterima berhasil dikirim. Status akun belum diperbarui di halaman ini.</Alert>
+      </div>
+    );
+  }
+
 
   if (!termination) {
     return (
@@ -46,14 +72,27 @@ const TerminationProgressPage = () => {
   }
 
   const handleConfirm = async () => {
+    if (submitting.current) return;
+    submitting.current = true;
     setLoading(true);
     setError('');
+    if (navigator.onLine === false) {
+      setError('Tidak ada koneksi internet. Transaksi tidak dapat diproses saat offline.');
+      submitting.current = false;
+      setLoading(false);
+      return;
+    }
     try {
-      await apiClient.post('/anggota/berhenti-keanggotaan/konfirmasi');
-      await fetchUserProfile(); // Fetch profile again (will likely result in unauth or non-aktif state handled by layout)
+      const res = await axios.post('/anggota/berhenti-keanggotaan/konfirmasi', undefined, requestConfig());
+      if (res.data?.success === false) {
+        setError(res.data.message || 'Gagal melakukan konfirmasi');
+        return;
+      }
+      setConfirmed(true);
     } catch (err) {
       setError(err.response?.data?.message || 'Gagal melakukan konfirmasi');
     } finally {
+      submitting.current = false;
       setLoading(false);
     }
   };

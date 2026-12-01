@@ -8,12 +8,15 @@ import Alert from "./SwalAlert";
 
 export default function NotificationPrompt({ memberId }) {
   const [showPrompt, setShowPrompt] = useState(false);
+  const [subscriptionFailed, setSubscriptionFailed] = useState(false);
+  const [subscribing, setSubscribing] = useState(false);
 
   useEffect(() => {
     // Cek apakah browser mendukung notifikasi dan belum pernah meminta izin
     if (
       "Notification" in window &&
       "serviceWorker" in navigator &&
+      typeof window.PushManager !== "undefined" &&
       Notification.permission === "default"
     ) {
       // Tampilkan prompt setelah delay 2 detik agar tidak terlalu intrusif
@@ -21,21 +24,40 @@ export default function NotificationPrompt({ memberId }) {
         setShowPrompt(true);
       }, 2000);
       return () => clearTimeout(timer);
-    } else {
-      // Jika izin sudah granted, langsung subscribe
-      if (Notification.permission === "granted") {
-        subscribeUser(memberId);
-      }
+    } else if (
+      "Notification" in window &&
+      "serviceWorker" in navigator &&
+      typeof window.PushManager !== "undefined" &&
+      Notification.permission === "granted" &&
+      memberId
+    ) {
+      let cancelled = false;
+      Promise.resolve(subscribeUser(memberId)).then((success) => {
+        if (!cancelled && !success) {
+          setSubscriptionFailed(true);
+          setShowPrompt(true);
+        }
+      });
+      return () => { cancelled = true; };
     }
   }, [memberId]);
 
   const handleEnable = async () => {
-    setShowPrompt(false);
-    // Memicu prompt asli browser
-    const permission = await Notification.requestPermission();
-    if (permission === "granted") {
-      // 1. Subscribe user first to ensure subscription exists in backend
-      await subscribeUser(memberId);
+    setSubscribing(true);
+    try {
+      const permission = Notification.permission === "granted"
+        ? "granted"
+        : await Notification.requestPermission();
+      if (permission !== "granted") {
+        setShowPrompt(false);
+        return;
+      }
+      if (!(await subscribeUser(memberId))) {
+        setSubscriptionFailed(true);
+        return;
+      }
+      setSubscriptionFailed(false);
+      setShowPrompt(false);
 
       // 2. Send test notification
       try {
@@ -52,6 +74,11 @@ export default function NotificationPrompt({ memberId }) {
           error,
         );
       }
+    } catch (error) {
+      console.error("❌ [NotificationPrompt] Failed to enable notifications:", error);
+      setSubscriptionFailed(true);
+    } finally {
+      setSubscribing(false);
     }
   };
 
@@ -76,8 +103,9 @@ export default function NotificationPrompt({ memberId }) {
           <div>
             <h6 className="fw-bold mb-1">Aktifkan Notifikasi Real-time</h6>
             <p className="small mb-0 opacity-75">
-              Dapatkan info status persetujuan pendaftaran langsung di perangkat
-              Anda.
+              {subscriptionFailed
+                ? "Notifikasi belum dapat diaktifkan. Periksa koneksi Anda dan coba lagi."
+                : "Dapatkan info status persetujuan pendaftaran langsung di perangkat Anda."}
             </p>
           </div>
         </div>
@@ -86,9 +114,10 @@ export default function NotificationPrompt({ memberId }) {
             variant="primary"
             size="sm"
             className="fw-bold px-4 rounded-pill"
+            disabled={subscribing}
             onClick={handleEnable}
           >
-            Aktifkan
+            {subscriptionFailed ? "Coba lagi" : "Aktifkan"}
           </Button>
           <Button
             variant="link"

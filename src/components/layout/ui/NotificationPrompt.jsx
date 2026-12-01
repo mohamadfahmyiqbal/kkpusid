@@ -13,6 +13,7 @@ export default function NotificationPrompt({ memberId }) {
     if (
       "Notification" in window &&
       "serviceWorker" in navigator &&
+      typeof window.PushManager !== "undefined" &&
       Notification.permission === "default"
     ) {
       // Tampilkan prompt setelah delay 2 detik agar tidak terlalu intrusif
@@ -26,6 +27,7 @@ export default function NotificationPrompt({ memberId }) {
     if (
       "Notification" in window &&
       "serviceWorker" in navigator &&
+      typeof window.PushManager !== "undefined" &&
       Notification.permission === "granted" &&
       memberId
     ) {
