@@ -44,7 +44,7 @@ export default function LoginPage() {
         Langsung ke konten utama
       </a>
       {/* Header Topbar */}
-      <header className="pbs-login-topbar" id="header-topbar">
+      <header className="pbs-login-topbar" id="header-topbar" role="banner" aria-label="Header halaman masuk">
         <Container fluid="lg">
           <div className="pbs-topbar-wrap py-3 d-flex justify-content-between align-items-center">
             <div className="pbs-topbar-brand">
@@ -54,7 +54,8 @@ export default function LoginPage() {
               >
                 <img
                   src="/assets/icons/PUSlogo.png"
-                  alt="Paguyuban Usaha Sukses logo"
+                  alt=""
+                  aria-hidden="true"
                   className="pbs-brand-logo"
                 />
                 <div>
@@ -170,7 +171,7 @@ export default function LoginPage() {
                       </motion.div>
                     )}
 
-                    <Form onSubmit={handleLogin} noValidate>
+                    <Form onSubmit={handleLogin} noValidate aria-label="Form masuk akun">
                       <Row className="g-4">
                         <Col md={12}>
                           <Form.Label htmlFor="login-email-phone" className="form-label">Email atau Nomor WhatsApp</Form.Label>
@@ -235,7 +236,7 @@ export default function LoginPage() {
                         </Col>
 
                         <Col md={12} className="mt-4 pt-2">
-                          <Button
+                          <Button aria-label="Masuk Sekarang"
                             type="submit"
                             disabled={loading}
                             aria-busy={loading}
