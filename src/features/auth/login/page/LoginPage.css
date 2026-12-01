@@ -62,10 +62,30 @@
   .pbs-login-card-body {
     padding: 30px 20px;
   }
-}
-
-/* Mobile: prevent InputGroup text/icon from truncating form-control */
-@media (max-width: 576px) {
+  .pbs-topbar-wrap {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .pbs-topbar-brand {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .pbs-topbar-brand a {
+    min-width: 0;
+  }
+  .pbs-topbar-brand strong {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pbs-brand-logo {
+    width: 32px;
+  }
+  .pbs-topbar-login {
+    flex-shrink: 0;
+  }
+  /* Mobile: prevent InputGroup text/icon from truncating form-control */
   .pbs-login-v2 .input-group {
     flex-wrap: nowrap;
   }
