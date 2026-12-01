@@ -114,6 +114,19 @@ button:focus-visible,
   height: 24px;
 }
 
+/* Smooth collapse/expand animation */
+.pbs-navbar .navbar-collapse {
+  transition: height 0.3s ease, opacity 0.3s ease;
+}
+.pbs-navbar .navbar-collapse.collapsing {
+  height: auto !important;
+  display: block;
+  opacity: 0;
+}
+.pbs-navbar .navbar-collapse.show {
+  opacity: 1;
+}
+
 /* HERO */
 .pbs-hero {
   padding: 160px 0 100px;

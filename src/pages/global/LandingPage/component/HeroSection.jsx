@@ -104,4 +104,6 @@ const HeroSection = () => {
       </Container>
     </section>
   );
+}
+
 export default HeroSection;
