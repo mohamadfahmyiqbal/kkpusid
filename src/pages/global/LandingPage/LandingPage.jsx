@@ -13,20 +13,6 @@ const ArticleSection = lazy(() => import("./component/ArticleSection"));
 const CallToActionSection = lazy(() => import("./component/CallToActionSection"));
 const LandingFooter = lazy(() => import("./component/LandingFooter"));
 
-let landingDataPromise = null;
-
-function fetchLandingDataOnce(signal) {
-  if (!landingDataPromise) {
-    landingDataPromise = Promise.all([
-      api.get("/landing/services", { signal }),
-      api.get("/landing/stats", { signal }),
-      api.get("/landing/about", { signal }),
-      api.get("/landing/contact", { signal }),
-    ]);
-  }
-  return landingDataPromise;
-}
-
 export default function LandingPage() {
   const [services, setServices] = useState([]);
   const [stats, setStats] = useState(null);
@@ -39,9 +25,23 @@ export default function LandingPage() {
 
     const load = async () => {
       try {
-        const [servicesRes, statsRes, aboutRes, contactRes] = await fetchLandingDataOnce(controller.signal);
+        const [
+          servicesRes,
+          statsRes,
+          aboutRes,
+          contactRes,
+        ] = await Promise.all([
+          api.get("/landing/services", { signal: controller.signal }),
+          api.get("/landing/stats", { signal: controller.signal }),
+          api.get("/landing/about", { signal: controller.signal }),
+          api.get("/landing/contact", { signal: controller.signal }),
+        ]);
 
-        setServices(Array.isArray(servicesRes?.data?.data) ? servicesRes.data.data : []);
+        setServices(
+          Array.isArray(servicesRes?.data?.data)
+            ? servicesRes.data.data
+            : []
+        );
         setStats(statsRes?.data?.data || null);
         setAbout(aboutRes?.data?.data || null);
         setContact(contactRes?.data?.data || null);
@@ -49,17 +49,39 @@ export default function LandingPage() {
         if (err.name === "CanceledError" || err.name === "AbortError") return;
         console.error("Error fetching landing data:", err);
         setServices([
-          { id: 1, title: "Pinjaman Lunak", description: "Pembiayaan sesuai syariah.", icon: "FaHandHoldingUsd", color: "#2F80ED" },
-          { id: 2, title: "Pelatihan Usaha", description: "Tingkatkan kapasitas bisnis.", icon: "FaChalkboardTeacher", color: "#00B894" },
+          {
+            id: 1,
+            title: "Pinjaman Lunak",
+            description: "Pembiayaan sesuai syariah.",
+            icon: "FaHandHoldingUsd",
+            color: "#2F80ED",
+          },
+          {
+            id: 2,
+            title: "Pelatihan Usaha",
+            description: "Tingkatkan kapasitas bisnis.",
+            icon: "FaChalkboardTeacher",
+            color: "#00B894",
+          },
         ]);
-        setStats({ active_members: 1250, financed_businesses: 850, satisfaction_rate: 98, cities: 25 });
+        setStats({
+          active_members: 1250,
+          financed_businesses: 850,
+          satisfaction_rate: 98,
+          cities: 25,
+        });
         setAbout({
           title: "Membangun Ekonomi Umat",
-          description: "Paguyuban Usaha Sukses hadir sebagai wadah koperasi modern.",
+          description:
+            "Paguyuban Usaha Sukses hadir sebagai wadah koperasi modern.",
           vision: "Menjadi koperasi syariah terpercaya.",
           mission: "Memberdayakan usaha anggota.",
         });
-        setContact({ phone: "0812-3456-7890", email: "info@pbs.co.id", address: "Jakarta" });
+        setContact({
+          phone: "0812-3456-7890",
+          email: "info@pbs.co.id",
+          address: "Jakarta",
+        });
       } finally {
         setLoading(false);
       }
@@ -71,7 +93,9 @@ export default function LandingPage() {
 
   return (
     <div className="pbs-page">
-      <a href="#main-content" className="pbs-skip-link">Langsung ke konten utama</a>
+      <a href="#main-content" className="pbs-skip-link">
+        Langsung ke konten utama
+      </a>
 
       <LandingHeader />
 

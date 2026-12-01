@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Container, Row, Col, Button } from "react-bootstrap";
 import { FaCheckCircle, FaShieldAlt, FaHandshake } from "react-icons/fa";
-import masjidImage from "../../../../assets/images/masjid.png";
+import masjidWebp from "/assets/images/masjid.webp";
+import masjidPng from "/assets/images/masjid-800.png";
 import { scrollToSection } from "../hooks/useScroll";
 
 const HeroSection = () => {
@@ -85,22 +86,22 @@ const HeroSection = () => {
             className="text-center text-lg-end d-none d-lg-block"
           >
             <div className="pbs-hero-img-wrapper">
-              <img
-                ref={imgRef}
-                src={masjidImage}
-                alt="Masjid Paguyuban Usaha Sukses"
-                className={`pbs-hero-img ${imageLoaded ? "is-loaded" : ""}`}
-                loading="lazy"
-                width="600"
-                height="500"
-                decoding="async"
-              />
+              <picture>
+                <source srcSet={masjidWebp} type="image/webp" />
+                <img
+                  ref={imgRef}
+                  src={masjidPng}
+                  alt="Masjid Paguyuban Usaha Sukses"
+                  className={`pbs-hero-img ${imageLoaded ? "is-loaded" : ""}`}
+                  width="600"
+                  height="500"
+                  decoding="async"
+                />
+              </picture>
             </div>
           </Col>
         </Row>
       </Container>
     </section>
   );
-};
-
 export default HeroSection;
