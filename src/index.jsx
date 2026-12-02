@@ -19,75 +19,10 @@ import ReactDOM from "react-dom/client";
 import "./index.css";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals";
+import { registerServiceWorker } from "./serviceWorkerRegistration";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-const APP_VERSION = import.meta.env.VITE_APP_VERSION || "1.0.3"; // Otomatis dari build timestamp
-
-if (localStorage.getItem("appVersion") !== APP_VERSION) {
-  const clearAndReload = () => {
-    localStorage.removeItem("app_version");
-    localStorage.removeItem("push_vapid_used");
-    localStorage.setItem("appVersion", APP_VERSION);
-    window.location.reload(true);
-  };
-  if ("caches" in window) {
-    caches.keys()
-      .then((names) => Promise.all(names.map(name => caches.delete(name))))
-      .then(clearAndReload, clearAndReload);
-  } else {
-    clearAndReload();
-  }
-}
-
-// ── 1. VERSI APLIKASI (satu sumber kebenaran) ────────────────────────────
-// APP_VERSION di src/index.jsx adalah master. Nilai ini disimpan di localStorage
-// dengan kunci "appVersion" dan dibandingkan setiap kali app dimuat.
-// Jika berubah → hapus semua cache SW + localStorage (kecuali token sesi) → reload.
-// Komponen lain (SplashPage, dll) TIDAK BOLEH mengelola versi sendiri.
-
-// ── 2. REGISTRASI SERVICE WORKER ─────────────────────────────────────────
-if ("serviceWorker" in navigator) {
-  if (import.meta.env.MODE === "production") {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker
-        .register("/sw.js")
-        .then((reg) => {
-          // Cek update SW secara berkala (setiap navigasi)
-          reg.update();
-          // Deteksi update SW didelegasikan ke UpdateNotification.jsx
-          // (menampilkan Swal konfirmasi sebelum skipWaiting/reload).
-          // Di sini hanya cek update secara berkala.
-        })
-        .catch((err) => {
-          console.error("Registrasi Service Worker gagal:", err);
-        });
-    });
-  } else {
-    // Development: hapus cache lama, tapi tetap daftarkan SW untuk testing push
-    if (window.caches) {
-      window.caches.keys().then((names) => {
-        Promise.all(names.map(name => window.caches.delete(name)));
-      });
-    }
-    window.addEventListener("load", () => {
-      navigator.serviceWorker
-        .register("/sw.js")
-        .then((reg) => {
-          reg.update();
-        })
-        .catch((err) => {
-          console.error("Registrasi Service Worker gagal di development:", err);
-        });
-    });
-  }
-}
-
-// Reload otomatis saat SW baru mengambil alih kontrol
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    window.location.reload();
-  });
-}
+registerServiceWorker();
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(

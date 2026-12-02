@@ -26,9 +26,6 @@ function SplashPage({ delay = DEFAULT_SPLASH_DELAY, className = "" }) {
     setLogoError(true);
   }, []);
 
-  // ── Versi aplikasi dikelola terpusat di src/index.jsx (APP_VERSION) ────────
-  // Komponen ini TIDAK mengelola versi/cache sendiri untuk menghindari konflik.
-  // Cek versi hanya untuk logging diagnostik (tidak menghapus data).
 
   // Efek untuk merotasi pesan loading
   useEffect(() => {

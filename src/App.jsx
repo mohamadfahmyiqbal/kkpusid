@@ -16,7 +16,6 @@ import { ProfileProvider } from "./components/layout/contexts";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import EnhancedErrorBoundary from "./components/ui/EnhancedErrorBoundary";
 import OfflineIndicator from "./components/pwa/OfflineIndicator";
-import UpdateNotification from "./components/ui/UpdateNotification";
 import PWAInstallPrompt from "./components/ui/PWAInstallPrompt";
 
 // Socket.io
@@ -219,7 +218,6 @@ const App = () => {
           />
 
           <OfflineIndicator />
-          <UpdateNotification />
           <PWAInstallPrompt />
           <RouterProvider
             router={routerConfig}
