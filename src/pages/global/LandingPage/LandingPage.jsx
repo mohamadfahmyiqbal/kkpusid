@@ -18,6 +18,7 @@ export default function LandingPage() {
   const [stats, setStats] = useState(null);
   const [about, setAbout] = useState(null);
   const [contact, setContact] = useState(null);
+  const [hero, setHero] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -30,11 +31,13 @@ export default function LandingPage() {
           statsRes,
           aboutRes,
           contactRes,
+          contentRes,
         ] = await Promise.all([
           api.get("/landing/services", { signal: controller.signal }),
           api.get("/landing/stats", { signal: controller.signal }),
           api.get("/landing/about", { signal: controller.signal }),
           api.get("/landing/contact", { signal: controller.signal }),
+          api.get("/landing/content", { signal: controller.signal }),
         ]);
 
         setServices(
@@ -45,6 +48,7 @@ export default function LandingPage() {
         setStats(statsRes?.data?.data || null);
         setAbout(aboutRes?.data?.data || null);
         setContact(contactRes?.data?.data || null);
+        setHero(contentRes?.data?.data?.hero || null);
       } catch (err) {
         if (err.name === "CanceledError" || err.name === "AbortError") return;
         console.error("Error fetching landing data:", err);
@@ -100,7 +104,7 @@ export default function LandingPage() {
       <LandingHeader />
 
       <main id="main-content">
-        <HeroSection />
+        <HeroSection hero={hero} />
 
         {loading ? (
           <div className="text-center py-5 text-white-50">

@@ -19,12 +19,14 @@ import Header from "../../comp/global/header/Header";
 import Sidebar from "../../comp/global/Sidebar";
 import { jwtEncode } from "../../routes/helpers";
 import UTransaksi from "../../utils/UTransaksi";
-import USimpanan from "../../utils/USimpanan";
+import USimpanan from "../../utils/api/USimpanan";
+import moment from "moment";
 
 export default function PencairanSimpananScreen() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(false);
   const [nominal, setNominal] = useState(50000);
+  const [minimalPencairan, setMinimalPencairan] = useState(50000);
   const [error, setError] = useState(null);
   const [transactions, setTransactions] = useState([]);
 
@@ -67,6 +69,26 @@ export default function PencairanSimpananScreen() {
     getSukarela();
   }, [getSukarela]);
 
+  useEffect(() => {
+    const fetchMinimal = async () => {
+      try {
+        const res = await USimpanan.getConfig();
+        const configs = res?.data?.data || [];
+        const sukarela = configs.find(c => c.bill_code === "SS_SUKARELA");
+        if (sukarela?.minimal_amount !== null && sukarela?.minimal_amount !== undefined) {
+          const val = Number(sukarela.minimal_amount);
+          if (!isNaN(val)) {
+            setMinimalPencairan(val);
+            setNominal(val);
+          }
+        }
+      } catch (err) {
+        console.warn("Gagal fetch minimal pencairan, pakai default:", err);
+      }
+    };
+    fetchMinimal();
+  }, []);
+
   /** 🔹 Aksi Navigasi dan Transaksi */
   const handleClick = useCallback(
     async (action, data) => {
@@ -77,8 +99,8 @@ export default function PencairanSimpananScreen() {
 
         /** 🔴 Penarikan: koperasi membayar ke anggota */
         case "withdraw": {
-          if (!nominal || nominal < 50000) {
-            alert("Minimal pencairan adalah Rp 50.000");
+          if (!nominal || nominal < minimalPencairan) {
+            alert(`Minimal pencairan adalah Rp ${minimalPencairan.toLocaleString("id-ID")}`);
             return;
           }
           const res = await USimpanan.reqPencairanSimpanan({
@@ -138,7 +160,7 @@ export default function PencairanSimpananScreen() {
           break;
       }
     },
-    [navigate, back, token, nominal]
+    [navigate, back, token, nominal, minimalPencairan]
   );
 
   /** 🔹 Loading user */
@@ -199,11 +221,14 @@ export default function PencairanSimpananScreen() {
                 <Form.Control
                   type="number"
                   placeholder="Masukkan nominal pencairan"
-                  min={50000}
-                  step={50000}
+                  min={minimalPencairan}
+                  step={minimalPencairan}
                   value={nominal}
                   onChange={(e) => setNominal(Number(e.target.value))}
                 />
+                <Form.Text className="text-muted">
+                  Minimal pencairan Rp {minimalPencairan.toLocaleString("id-ID")}
+                </Form.Text>
               </Form.Group>
 
               <Form.Group controlId="nama-nasabah" className="mb-3">
@@ -280,39 +305,29 @@ export default function PencairanSimpananScreen() {
                         </div>
                         <div className="fw-semibold text-danger">
                           - Rp.{" "}
-                          {Number(
-                            trx.invoiceTrans?.total_amount || 0
-                          ).toLocaleString("id-ID")}
+                          {Number(trx?.total_amount || 0).toLocaleString(
+                            "id-ID"
+                          )}
                         </div>
-                        <small className="text-muted">
-                          {new Date(
-                            trx.invoiceTrans?.updatedAt
-                          ).toLocaleDateString("id-ID", {
-                            day: "2-digit",
-                            month: "long",
-                            year: "numeric",
-                          })}
-                        </small>
+                        <div className="text-muted small">
+                          {trx?.created_at
+                            ? moment(trx.created_at).format(
+                                "DD MMM YYYY, HH:mm"
+                              )
+                            : "-"}
+                        </div>
                       </Col>
                       <Col xs="auto">
-                        <Button
-                          variant={
-                            trx.payment_status === "Pembayaran Selesai"
-                              ? "success"
-                              : "warning"
-                          }
-                          size="sm"
-                          disabled
-                        >
+                        <span className="badge bg-success">
                           <FaCheck className="me-1" />
-                          {trx.payment_status || "Diproses"}
-                        </Button>
+                          Berhasil
+                        </span>
                       </Col>
                     </Row>
                   ))
               ) : (
-                <div className="text-center text-muted py-3">
-                  Belum ada data pencairan sukarela.
+                <div className="text-center text-muted py-4">
+                  Belum ada riwayat pencairan.
                 </div>
               )}
             </CardBody>

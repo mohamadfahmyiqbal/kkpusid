@@ -62,6 +62,12 @@ class USimpanan {
     return http.get(`/simpanan/penarikan/detail/${withdrawalId}`);
   }
 
+  /**
+   * Mengambil konfigurasi simpanan (nominal default & minimal)
+   */
+  getConfig() {
+    return http.get("/simpanan/config");
+  }
 }
 
 const uSimpanan = new USimpanan();

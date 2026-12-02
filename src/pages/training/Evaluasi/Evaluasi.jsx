@@ -9,6 +9,7 @@ import {
   ProgressBar} from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { jwtDecodePage, jwtEncode } from "../../../utils/helpers";
+import api from "../../../utils/api/common";
 import TrainingService from "../../../services/training.service";
 import { FaCheckCircle, FaArrowLeft, FaTrophy, FaChevronRight, FaChevronLeft, FaExclamationTriangle } from "react-icons/fa";
 import "./Evaluasi.css";
@@ -27,7 +28,21 @@ const Evaluasi = () => {
   const [showResult, setShowResult] = useState(false);
   const [score, setScore] = useState(0);
   const [passed, setPassed] = useState(false);
+  const [passingGrade, setPassingGrade] = useState(70);
 
+  useEffect(() => {
+    const fetchConfig = async () => {
+      try {
+        const res = await api.get("/config/config/passing_grade");
+        if (res.data?.success && res.data.value !== undefined) {
+          setPassingGrade(res.data.value);
+        }
+      } catch (err) {
+        /* keep default 70 */
+      }
+    };
+    fetchConfig();
+  }, []);
   useEffect(() => {
     const pathParts = window.location.pathname.split("/");
     const lastPart = pathParts[pathParts.length - 1];
@@ -193,7 +208,7 @@ const Evaluasi = () => {
                     <p className="text-muted mb-0 lead-sm">
                       {passed
                         ? `Luar biasa! Anda telah menyelesaikan seluruh materi dan evaluasi ini dengan hasil yang sangat memuaskan.`
-                        : `Jangan patah semangat! Nilai minimum untuk lulus adalah 70%. Silakan tinjau kembali materi pembelajaran dan coba lagi saat Anda sudah siap.`}
+                        : `Jangan patah semangat! Nilai minimum untuk lulus adalah ${passingGrade}%. Silakan tinjau kembali materi pembelajaran dan coba lagi saat Anda sudah siap.`}
                     </p>
                   </div>
 
