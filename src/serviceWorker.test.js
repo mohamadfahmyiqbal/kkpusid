@@ -28,7 +28,7 @@ function createWorker(initialCaches = {}, { failOpen = false } = {}) {
     location: new URL('https://app.example'),
     addEventListener: (type, callback) => { listeners[type] = callback; },
     skipWaiting: vi.fn(async () => {}),
-    clients: { claim: vi.fn(async () => {}) },
+    clients: { claim: vi.fn(async () => {}), matchAll: vi.fn(async () => []) },
   };
   runInNewContext(workerSource, { self, caches, fetch, URL, Request, Response, console });
   async function lifecycle(type) {
@@ -53,11 +53,25 @@ function createWorker(initialCaches = {}, { failOpen = false } = {}) {
     });
     return { response, pending };
   }
-  return { stores, fetch, self, lifecycle, request };
+  return { stores, fetch, self, lifecycle, request, listeners };
 }
 
 describe('service worker updates', () => {
-  test('activates automatically and deletes only obsolete app caches', async () => {
+  test('calls skipWaiting only via SKIP_WAITING message, not automatically during activate', async () => {
+    const worker = createWorker();
+    await worker.lifecycle('install');
+    await worker.lifecycle('activate');
+    // activate must NOT auto-call skipWaiting; it is sent by the registration module.
+    expect(worker.self.skipWaiting).not.toHaveBeenCalled();
+    // The message event handler must call skipWaiting when type matches.
+    worker.listeners.message({ data: { type: 'SKIP_WAITING' } });
+    expect(worker.self.skipWaiting).toHaveBeenCalledOnce();
+    // Unrecognised message types must be ignored.
+    worker.listeners.message({ data: { type: 'OTHER' } });
+    expect(worker.self.skipWaiting).toHaveBeenCalledOnce();
+  });
+
+  test('deletes only obsolete app caches on activation and claims clients', async () => {
     const worker = createWorker({
       'static-v1.0.1': {},
       'dynamic-v1.0.1': {},
@@ -68,7 +82,6 @@ describe('service worker updates', () => {
     });
     await worker.lifecycle('install');
     await worker.lifecycle('activate');
-    expect(worker.self.skipWaiting).toHaveBeenCalledOnce();
     expect(worker.self.clients.claim).toHaveBeenCalledOnce();
     expect([...worker.stores.keys()].sort()).toEqual(['another-app', 'koperasi-static-v3', 'static-v2']);
   });
