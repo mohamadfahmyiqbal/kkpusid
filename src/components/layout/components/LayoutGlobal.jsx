@@ -19,7 +19,7 @@ import { jwtEncode } from "../../../utils/helpers";
 const NotificationPrompt = lazy(() => import("../../ui/NotificationPrompt"));
 
 // Extracted Component for cleaner code
-const UnauthorizedState = ({ error, isTransitioning, handleLogout }) => (
+const UnauthorizedState = ({ error, isTransitioning, handleLogout, retryProfile }) => (
   <div className="py-5 text-center">
     <div className="error-access-card animate-error-shake">
       <div className="error-icon-wrapper mb-3">
@@ -29,6 +29,11 @@ const UnauthorizedState = ({ error, isTransitioning, handleLogout }) => (
       <p className="text-muted mb-4">
         {error || "Sesi Anda telah berakhir. Silakan login kembali."}
       </p>
+      {error && sessionStorage.getItem("token") && (
+        <button className="btn btn-outline-primary w-100" onClick={retryProfile}>
+          Coba Lagi
+        </button>
+      )}
       <button
         className="btn btn-primary w-100 mt-3 fw-bold btn-hover-lift"
         onClick={handleLogout}
@@ -54,7 +59,7 @@ const UnauthorizedState = ({ error, isTransitioning, handleLogout }) => (
 const LayoutGlobal = ({ children, pageName: propPageName, title }) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { userData, loading, error, logout } = useProfile();
+  const { userData, loading, error, logout, retryProfile } = useProfile();
 
   const { dataTheme } = useTheme();
 
@@ -172,6 +177,7 @@ const LayoutGlobal = ({ children, pageName: propPageName, title }) => {
               error={error} 
               isTransitioning={isTransitioning} 
               handleLogout={handleLogout} 
+              retryProfile={retryProfile}
             />
           ) : (
             <EnhancedErrorBoundary>

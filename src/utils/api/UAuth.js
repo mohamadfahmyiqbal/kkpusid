@@ -11,8 +11,8 @@ class UAuth {
     return http.post("/auth/accountLogin", data);
   }
 
-  getProfile() {
-    return http.get("/anggota/profil");
+  getProfile(config) {
+    return http.get("/anggota/profil", config);
   }
 
   logout() {
