@@ -9,6 +9,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || process.env.REACT_APP_
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
   timeout: 10000,
+  withCredentials: true,
   headers: {
     "Content-Type": "application/json",
   },
@@ -32,7 +33,7 @@ apiClient.interceptors.request.use(
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    if (error.response?.status === 401 && error.response?.data?.code !== "CURRENT_PASSWORD_INCORRECT") {
       // Token expired atau invalid, redirect ke login
       sessionStorage.removeItem("authToken");
       sessionStorage.removeItem("token");
@@ -74,6 +75,15 @@ export const profileService = {
    * @param {string} profileData.address - Alamat
    * @returns {Promise} Promise yang resolve dengan data yang diupdate
    */
+  changePassword: async (passwordData) => {
+    try {
+      const response = await apiClient.put("/anggota/profil/password", passwordData);
+      return response.data;
+    } catch (error) {
+      throw new Error(error.response?.data?.message || "Gagal mengubah password. Silakan coba lagi.");
+    }
+  },
+
   updateProfile: async (profileData) => {
     try {
       const response = await apiClient.put("/anggota/profil", profileData);

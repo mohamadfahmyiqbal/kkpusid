@@ -240,22 +240,20 @@ export default function AccountPage() {
 
   const handlePasswordSubmit = async (e) => {
     e.preventDefault();
+    if (isChangingPassword) return;
     if (!validatePasswordForm()) return;
 
     try {
       setIsChangingPassword(true);
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      setPasswordData({
-        currentPassword: "",
-        newPassword: "",
-        confirmPassword: "",
-      });
+      const response = await profileService.changePassword(passwordData);
+      if (response?.success !== true) throw new Error(response?.message || "Gagal mengubah password");
+      setPasswordData({ currentPassword: "", newPassword: "", confirmPassword: "" });
       setPasswordErrors({});
       setShowPasswordModal(false);
-      showNotification("Password berhasil diubah!", "success");
+      showNotification(response.message || "Password berhasil diubah!", "success");
     } catch (err) {
       console.error("Error changing password:", err);
-      showNotification("Gagal mengubah password. Silakan coba lagi.", "danger");
+      showNotification(err.message || "Gagal mengubah password. Silakan coba lagi.", "danger");
     } finally {
       setIsChangingPassword(false);
     }
