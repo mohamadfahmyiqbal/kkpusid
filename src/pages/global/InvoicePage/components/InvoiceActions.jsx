@@ -311,7 +311,7 @@ const InvoiceActions = ({
 
           {/* TABEL RINCIAN PEMBAYARAN YANG DIKIRIM */}
           <h6 className="fw-bold text-secondary mb-3">Ringkasan Bukti Pembayaran:</h6>
-          <Table responsive bordered hover className="align-middle mb-4">
+          <Table responsive bordered hover className="align-middle mb-4" aria-label="Tabel data">
             <tbody>
               <tr>
                 <td className="bg-light fw-semibold text-muted" style={{ width: "35%" }}>
