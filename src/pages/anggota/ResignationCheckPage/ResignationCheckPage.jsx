@@ -131,7 +131,7 @@ export default function ResignationCheckPage() {
         });
 
         const token =
-          localStorage.getItem("authToken") || localStorage.getItem("token");
+          sessionStorage.getItem("authToken") || sessionStorage.getItem("token");
         const res = await fetch(
           `${
             import.meta.env.VITE_API_BASE_URL || "https://localhost:3445/api"

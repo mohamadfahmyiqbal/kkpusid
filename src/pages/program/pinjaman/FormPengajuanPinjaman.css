@@ -394,7 +394,7 @@
 }
 
 /* Responsive Overrides */
-@media (max-width: 991.98px) {
+@media (max-width: 992px) {
   .sticky-summary-column {
     position: static;
     margin-top: 24px;

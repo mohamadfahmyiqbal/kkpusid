@@ -1,15 +1,12 @@
-import React, { memo, useCallback } from "react";
+import React, { memo } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import { FaEye, FaBullseye } from "react-icons/fa";
+import { scrollToSection } from "../hooks/useScroll";
 
 const AboutUsSection = ({ about = null }) => {
-  const handleScrollToContact = useCallback((e) => {
-    e.preventDefault();
-    const contactSection = document.getElementById("kontak");
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth" });
-    }
-  }, []);
+  const handleScrollToContact = () => {
+    scrollToSection("kontak");
+  };
 
   if (!about) return null;
 
@@ -20,17 +17,23 @@ const AboutUsSection = ({ about = null }) => {
           <Col xs={12} lg={6}>
             <span className="pbs-badge">Tentang Kami</span>
 
-            <h2 className="pbs-title-section mt-3">{about?.title || "Membangun Ekonomi Umat"}</h2>
+            <h2 className="pbs-title-section mt-3">
+              {about?.title || "Membangun Ekonomi Umat"}
+            </h2>
 
             <p className="pbs-subtitle-section text-start m-0 mt-3 mb-4">
-              {about?.description || "Paguyuban Usaha Sukses hadir sebagai wadah koperasi modern yang berfokus pada pemberdayaan ekonomi umat."}
+              {about?.description ||
+                "Paguyuban Usaha Sukses hadir sebagai wadah koperasi modern yang berfokus pada pemberdayaan ekonomi umat."}
             </p>
 
             <div className="mt-4 pt-2">
               <a
                 href="#kontak"
                 className="pbs-btn-primary"
-                onClick={handleScrollToContact}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleScrollToContact();
+                }}
               >
                 Hubungi Kami
               </a>
@@ -46,7 +49,10 @@ const AboutUsSection = ({ about = null }) => {
                   </div>
                   <div>
                     <h5 className="fw-bold text-white mb-2">Visi</h5>
-                    <p className="mb-0 text-white-50 lh-base">{about?.vision || "Menjadi koperasi syariah terpercaya dalam membangun kemandirian ekonomi umat."}</p>
+                    <p className="mb-0 text-white-50 lh-base">
+                      {about?.vision ||
+                        "Menjadi koperasi syariah terpercaya dalam membangun kemandirian ekonomi umat."}
+                    </p>
                   </div>
                 </div>
 
@@ -56,7 +62,10 @@ const AboutUsSection = ({ about = null }) => {
                   </div>
                   <div>
                     <h5 className="fw-bold text-white mb-2">Misi</h5>
-                    <p className="mb-0 text-white-50 lh-base">{about?.mission || "Memberikan layanan pembiayaan syariah yang adil dan memberdayakan usaha anggota."}</p>
+                    <p className="mb-0 text-white-50 lh-base">
+                      {about?.mission ||
+                        "Memberikan layanan pembiayaan syariah yang adil dan memberdayakan usaha anggota."}
+                    </p>
                   </div>
                 </div>
               </div>

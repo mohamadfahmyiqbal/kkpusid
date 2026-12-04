@@ -25,7 +25,27 @@ const FormPendanaanSyariah = () => {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState(null);
+  const [globalConfig, setGlobalConfig] = useState({
+    minOmsetTahunan: 10000000,
+    minTargetDana: 5000000,
+  });
 
+  useEffect(() => {
+    const fetchConfig = async () => {
+      try {
+        const res = await api.get("/config/config");
+        if (res.data?.success && res.data.config) {
+          setGlobalConfig({
+            minOmsetTahunan: res.data.config["pendanaan.min_omset_tahunan"] || 10000000,
+            minTargetDana: res.data.config["pendanaan.min_target_dana"] || 5000000,
+          });
+        }
+      } catch (err) {
+        /* keep defaults */
+      }
+    };
+    fetchConfig();
+  }, []);
   useEffect(() => {
     const fetchProfile = async () => {
       try {
@@ -89,13 +109,13 @@ const FormPendanaanSyariah = () => {
     if (!formData.pemilikUsaha)
       newErrors.pemilikUsaha = "Pemilik usaha wajib diisi";
     if (!formData.alamat) newErrors.alamat = "Alamat wajib diisi";
-    if (!formData.omsetTahunan || omsetTahunan < 10000000) {
-      newErrors.omsetTahunan = "Minimal omset tahunan: Rp 10.000.000";
+    if (!formData.omsetTahunan || omsetTahunan < globalConfig.minOmsetTahunan) {
+      newErrors.omsetTahunan = `Minimal omset tahunan: Rp ${globalConfig.minOmsetTahunan.toLocaleString("id-ID")}`;
     }
     if (!formData.tujuanPendanaan)
       newErrors.tujuanPendanaan = "Tujuan pendanaan wajib diisi";
-    if (!formData.targetDana || targetDana < 5000000) {
-      newErrors.targetDana = "Minimal target dana: Rp 5.000.000";
+    if (!formData.targetDana || targetDana < globalConfig.minTargetDana) {
+      newErrors.targetDana = `Minimal target dana: Rp ${globalConfig.minTargetDana.toLocaleString("id-ID")}`;
     }
     if (!formData.bagiHasil) newErrors.bagiHasil = "Bagi hasil wajib diisi";
     if (!formData.buktiKepemilikan)
@@ -105,7 +125,7 @@ const FormPendanaanSyariah = () => {
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
-  }, [formData]);
+  }, [formData, globalConfig]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

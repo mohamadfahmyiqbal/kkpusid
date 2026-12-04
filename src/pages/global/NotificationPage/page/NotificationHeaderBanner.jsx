@@ -43,7 +43,7 @@ export default function NotificationHeaderBanner({ unreadCount }) {
 
       {/* 3D Bell Illustration */}
       <div className="np-bell-illustration-wrapper">
-        <img src={bellImg} alt="Ilustrasi Notifikasi" className="np-bell-illustration" />
+        <img src={bellImg} alt="Ilustrasi Notifikasi" className="np-bell-illustration" loading="lazy" />
       </div>
     </div>
   );

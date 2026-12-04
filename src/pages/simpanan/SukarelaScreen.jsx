@@ -19,15 +19,16 @@ import Header from "../../comp/global/header/Header";
 import Sidebar from "../../comp/global/Sidebar";
 import { jwtEncode } from "../../routes/helpers";
 import UTransaksi from "../../utils/UTransaksi";
-import moment from "moment";
+import USimpanan from "../../utils/api/USimpanan";
+
 
 export default function SukarelaScreen() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(false);
   const [nominal, setNominal] = useState(50000);
+  const [minimalSetoran, setMinimalSetoran] = useState(50000);
   const [error, setError] = useState(null);
   const [transactions, setTransactions] = useState([]);
-
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -63,6 +64,25 @@ export default function SukarelaScreen() {
     getSukarela();
   }, [getSukarela]);
 
+  useEffect(() => {
+    const fetchMinimal = async () => {
+      try {
+        const res = await USimpanan.getConfig();
+        const configs = res?.data?.data || [];
+        const sukarela = configs.find(c => c.bill_code === "SS_SUKARELA");
+        if (sukarela?.minimal_amount !== null && sukarela?.minimal_amount !== undefined) {
+          const val = Number(sukarela.minimal_amount);
+          if (!isNaN(val)) {
+            setMinimalSetoran(val);
+            setNominal(val);
+          }
+        }
+      } catch (err) {
+        console.warn("Gagal fetch minimal setoran, pakai default:", err);
+      }
+    };
+    fetchMinimal();
+  }, []);
   // 🔹 Navigasi dan aksi
   const handleClick = useCallback(
     (action, data = null) => {
@@ -72,8 +92,8 @@ export default function SukarelaScreen() {
           break;
 
         case "pay":
-          if (!nominal || nominal < 50000) {
-            alert("Minimal setoran adalah Rp 50.000");
+          if (!nominal || nominal < minimalSetoran) {
+            alert(`Minimal setoran adalah Rp ${minimalSetoran.toLocaleString("id-ID")}`);
             return;
           }
           navigate(`/${jwtEncode({ page: "invoice" })}`, {
@@ -117,7 +137,7 @@ export default function SukarelaScreen() {
           break;
       }
     },
-    [navigate, back, token, nominal]
+    [navigate, back, token, nominal, minimalSetoran]
   );
 
   // 🔹 Buat daftar transaksi (selalu dipanggil)
@@ -239,14 +259,14 @@ export default function SukarelaScreen() {
                 <Form.Label>Nominal Setoran</Form.Label>
                 <Form.Control
                   type="number"
-                  min={50000}
-                  step={50000}
+                  min={minimalSetoran}
+                  step={minimalSetoran}
                   placeholder="Masukkan nominal setoran"
                   value={nominal}
                   onChange={(e) => setNominal(Number(e.target.value))}
                 />
                 <Form.Text className="text-muted">
-                  Minimal setoran Rp 50.000
+                  Minimal setoran Rp {minimalSetoran.toLocaleString("id-ID")}
                 </Form.Text>
               </Form.Group>
             </CardBody>

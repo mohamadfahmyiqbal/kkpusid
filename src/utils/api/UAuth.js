@@ -16,7 +16,7 @@ class UAuth {
   }
 
   logout() {
-    localStorage.removeItem("token");
+    sessionStorage.removeItem("token");
     localStorage.removeItem("userData");
     window.location.href = "/";
   }

@@ -104,7 +104,7 @@ const InvoiceCard = ({ billData, totalAmount, isPaid }) => {
 
           {/* Table Styling */}
           <div className="table-responsive-custom mb-5">
-            <Table borderless className="align-middle">
+            <Table borderless className="align-middle" aria-label="Tabel data">
               <thead>
                 <tr className="border-bottom border-2 border-light">
                   <th

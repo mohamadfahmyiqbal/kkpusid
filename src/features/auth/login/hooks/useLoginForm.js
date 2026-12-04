@@ -11,7 +11,6 @@ const { ERROR_MESSAGES } = AUTH_CONSTANTS;
 export const useLoginForm = () => {
   const [emailHp, setEmailHp] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [emailHpInvalid, setEmailHpInvalid] = useState(false);
@@ -34,10 +33,17 @@ export const useLoginForm = () => {
   const resetForm = () => {
     setEmailHp("");
     setPassword("");
-    setShowPassword(false);
     setError(null);
     setEmailHpInvalid(false);
     setPasswordInvalid(false);
+  };
+
+  const handleEmailBlur = () => {
+    if (emailHp.trim()) setEmailHpInvalid(false);
+  };
+
+  const handlePasswordBlur = () => {
+    if (password.trim()) setPasswordInvalid(false);
   };
 
   const handleLogin = async (e) => {
@@ -72,7 +78,7 @@ export const useLoginForm = () => {
 
       if (response.status === 200 && response.data.success) {
         const { token, user } = response.data.data;
-        localStorage.setItem("token", token);
+        sessionStorage.setItem("token", token);
         localStorage.setItem("userData", JSON.stringify(user));
         window.dispatchEvent(new Event("storage_sync"));
 
@@ -88,7 +94,7 @@ export const useLoginForm = () => {
       const errorMessage =
         apiError.response?.data?.message || ERROR_MESSAGES.SERVER_ERROR;
       setError(errorMessage);
-      logger.error("Login error:", apiError);
+      logger.error("Login error:", { message: errorMessage, status: apiError.response?.status });
     } finally {
       setLoading(false);
     }
@@ -97,15 +103,15 @@ export const useLoginForm = () => {
   return {
     emailHp,
     password,
-    showPassword,
     error,
     loading,
     emailHpInvalid,
     passwordInvalid,
     setEmailHp,
     setPassword,
-    setShowPassword,
     handleLogin,
+    handleEmailBlur,
+    handlePasswordBlur,
     resetForm,
   };
 };

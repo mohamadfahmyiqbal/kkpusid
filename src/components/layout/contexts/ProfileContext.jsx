@@ -44,7 +44,7 @@ export const ProfileProvider = ({ children }) => {
   const [userData, setUserData] = useState(null);
   const [notifications, setNotifications] = useState([]);
   const [bills, setBills] = useState([]);
-  const [loading, setLoading] = useState(() => !!localStorage.getItem("token"));
+  const [loading, setLoading] = useState(() => !!sessionStorage.getItem("token"));
   const [socketConnected, setSocketConnected] = useState(false);
   const socketRef = useRef(null);
 
@@ -62,7 +62,7 @@ export const ProfileProvider = ({ children }) => {
   }, []);
 
   const fetchNotifications = useCallback(async () => {
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
     if (!token) return;
 
     try {
@@ -89,7 +89,7 @@ export const ProfileProvider = ({ children }) => {
   }, []);
 
   const connectSocket = useCallback(() => {
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
 
     if (!token) {
       setUserData(null);
@@ -196,7 +196,7 @@ export const ProfileProvider = ({ children }) => {
     });
 
     socket.on("auth:fail", () => {
-      localStorage.removeItem("token");
+      sessionStorage.removeItem("token");
       setUserData(null);
       setLoading(false);
     });
@@ -236,7 +236,7 @@ export const ProfileProvider = ({ children }) => {
   }, [connectSocket, fetchBills]);
 
   const logout = useCallback(() => {
-    localStorage.removeItem("token");
+    sessionStorage.removeItem("token");
     localStorage.removeItem("userData");
     setUserData(null);
     if (socketRef.current) {
