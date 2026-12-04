@@ -4,6 +4,8 @@ const DYNAMIC_CACHE = 'koperasi-dynamic-v3';
 const LEGACY_CACHES = ['koperasi-v1.0.1', 'static-v1.0.1', 'dynamic-v1.0.1',
   'koperasi-v1.0.3', 'static-v1.0.3', 'dynamic-v1.0.3'];
 
+self.__WB_MANIFEST;
+
 const STATIC_ASSETS = [
   '/',
   '/index.html',
