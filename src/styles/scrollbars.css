@@ -1,0 +1,26 @@
+/* Preserve native scrolling and system colors in forced-colors mode. */
+html {
+  scrollbar-gutter: stable;
+}
+
+@media (forced-colors: none) {
+  @supports (scrollbar-color: auto) {
+    * {
+      scrollbar-color: #94a3b8 #f1f5f9;
+      scrollbar-width: thin;
+    }
+  }
+
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar { width: 12px; height: 12px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border: 3px solid #f1f5f9;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    ::-webkit-scrollbar-thumb:active { background: #475569; }
+    ::-webkit-scrollbar-corner { background: #f1f5f9; }
+  }
+}
