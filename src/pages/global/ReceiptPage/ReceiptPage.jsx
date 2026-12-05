@@ -105,7 +105,7 @@ export default function ReceiptPage({ decodedToken }) {
           title: "Gagal Memuat Resi",
           text: error.message,
           confirmButtonText: "Kembali",
-          confirmButtonColor: "#dc3545",
+          confirmButtonColor: "#ef4444",
         }).then(() => {
           navigate(`/${jwtEncode({ page: "programPage" })}`);
         });
@@ -165,7 +165,7 @@ export default function ReceiptPage({ decodedToken }) {
 
   if (isLoading) {
     return (
-      <div className="d-flex justify-content-center align-items-center vh-100 bg-light">
+      <div className="page-state-fill">
         <div className="text-center">
           <Spinner animation="grow" variant="primary" />
           <p className="mt-3 text-muted fw-semibold">Menyiapkan Resi Anda...</p>

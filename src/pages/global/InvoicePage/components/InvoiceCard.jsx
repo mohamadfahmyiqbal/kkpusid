@@ -38,8 +38,8 @@ const InvoiceCard = ({ billData, totalAmount, isPaid }) => {
           } text-white`}
           style={{
             background: isPaid
-              ? "linear-gradient(45deg, #28a745, #20c997)"
-              : "linear-gradient(45deg, #007bff, #6610f2)",
+              ? "linear-gradient(45deg, #065f46, #10b981)"
+              : "linear-gradient(45deg, #0ea5e9, #075985)",
             zIndex: 1,
           }}
         >
@@ -192,8 +192,8 @@ const InvoiceCard = ({ billData, totalAmount, isPaid }) => {
       {/* Custom Styles for this component */}
       <style>{`
         .ls-1 { letter-spacing: 1px; }
-        .bg-gradient-primary { background: linear-gradient(135deg, #007bff 0%, #6610f2 100%); }
-        .bg-gradient-success { background: linear-gradient(135deg, #28a745 0%, #20c997 100%); }
+        .bg-gradient-primary { background: linear-gradient(135deg, #0ea5e9 0%, #075985 100%); }
+        .bg-gradient-success { background: linear-gradient(135deg, #065f46 0%, #10b981 100%); }
         .table-responsive-custom { border-radius: 12px; }
       `}</style>
     </motion.div>

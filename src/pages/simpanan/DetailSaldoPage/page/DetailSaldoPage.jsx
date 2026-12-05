@@ -1,6 +1,6 @@
 import React, { useCallback } from "react";
 import { Button, Spinner,  Row, Col } from "react-bootstrap";
-import { FaArrowLeft, FaDownload } from "react-icons/fa";
+import { FaDownload } from "react-icons/fa";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
 import { jwtEncode } from "../../../../utils/helpers";
@@ -31,28 +31,8 @@ const DetailSaldoPage = ({ decodedToken }) => {
     setTransactionType,
     categoryCode,
     displayName,
-    returnPage,
     fetchData,
   } = useDetailSaldo(decodedToken);
-
-  const handleBack = useCallback(() => {
-    try {
-      const token = jwtEncode({ page: returnPage });
-      navigate(`/${token}`);
-    } catch (error) {
-      console.error("Back navigation error:", error);
-      const fallbackPages = ["simpananPage", "dashboard", "landingPage"];
-      for (const page of fallbackPages) {
-        try {
-          const fallbackToken = jwtEncode({ page });
-          navigate(`/${fallbackToken}`);
-          break;
-        } catch {
-          continue;
-        }
-      }
-    }
-  }, [returnPage, navigate]);
 
   const handleExport = useCallback(() => {
     Swal.fire({ title: 'Perhatian', text: "Fitur export akan segera tersedia", icon: 'info' });
@@ -108,7 +88,7 @@ const DetailSaldoPage = ({ decodedToken }) => {
 
   if (loading) {
     return (
-      <div className="vh-100 d-flex flex-column justify-content-center align-items-center bg-white">
+      <div className="page-state-fill">
         <Spinner animation="border" variant="primary" />
         <p className="mt-2 text-muted small">Memuat detail saldo...</p>
       </div>
@@ -117,20 +97,7 @@ const DetailSaldoPage = ({ decodedToken }) => {
 
   return (
     <div className="container-fluid py-4 bg-light min-vh-100">
-      <div className="d-flex align-items-center justify-content-between mb-4">
-        <div className="d-flex align-items-center">
-          <Button
-            variant="light"
-            onClick={handleBack}
-            className="rounded-circle me-3 shadow-sm"
-          >
-            <FaArrowLeft />
-          </Button>
-          <div>
-            <h5 className="fw-bold mb-0">Detail Saldo</h5>
-            <small className="text-muted">{displayName}</small>
-          </div>
-        </div>
+      <div className="d-flex justify-content-end mb-3">
         <Button
           variant="outline-primary"
           onClick={handleExport}

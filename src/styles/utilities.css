@@ -85,6 +85,32 @@
   overflow-y: auto;
 }
 
+/* 3b. Layout-aware full page states (loading / empty / error) */
+/* LayoutGlobal offsets its main content by the fixed header height. Using
+   100vh for an inner state therefore overflows by that offset. This variable
+   mirrors LayoutGlobal's paddingTop so states fill the space below it. */
+:root {
+  --layout-top-offset: 64px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --layout-top-offset: 112px;
+  }
+}
+
+.page-state-fill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: calc(100vh - var(--layout-top-offset));
+  background-color: #f8fafc;
+  padding: 1.5rem;
+  text-align: center;
+}
+
 /* 4. Typography Utilities */
 .font-outfit {
   font-family: "Outfit", "Inter", sans-serif !important;

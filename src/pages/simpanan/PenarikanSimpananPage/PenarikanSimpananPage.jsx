@@ -35,7 +35,7 @@ const PenarikanSimpananPage = ({ decodedToken }) => {
 
 
   return (
-    <Container fluid className="p-0 bg-light min-vh-100">
+    <Container fluid className="p-0 bg-light">
       <div
         className="bg-white pb-4 px-3 pt-2 shadow-sm mb-4"
         style={{ borderRadius: "0 0 30px 30px" }}

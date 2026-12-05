@@ -165,6 +165,7 @@ const LayoutGlobal = ({ children, pageName: propPageName, title }) => {
               subtitle={pageConfig.subtitle}
               icon={pageConfig.icon}
               breadcrumbs={pageConfig.breadcrumbs}
+              breadcrumbsOnly={pageConfig.breadcrumbsOnly}
               customBackAction={handleBack}
               aria-label={ACCESSIBILITY_LABELS.PAGE_NAVIGATION}
             />

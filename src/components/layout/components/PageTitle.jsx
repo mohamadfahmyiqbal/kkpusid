@@ -63,6 +63,7 @@ const PageTitle = ({
   customBackAction,
   className = "",
   breadcrumbs = [],
+  breadcrumbsOnly = false,
 }) => {
   const navigate = useNavigate();
 
@@ -76,6 +77,72 @@ const PageTitle = ({
 
   const resolvedIcon = useMemo(() => resolveIcon(icon), [icon]);
 
+  const breadcrumbNav = breadcrumbs.length > 0 && (
+    <nav aria-label="breadcrumb" className="mb-2">
+      <ol
+        className="d-flex flex-wrap align-items-center list-unstyled p-0 m-0"
+        style={{
+          fontSize: "11px",
+          fontWeight: "600",
+          letterSpacing: "0.2px",
+        }}
+      >
+        {breadcrumbs.map((crumb, index) => (
+          <React.Fragment key={index}>
+            <li
+              className={
+                index === breadcrumbs.length - 1 ? "text-dark fw-bold" : ""
+              }
+            >
+              {index === breadcrumbs.length - 1 ? (
+                crumb.label
+              ) : (
+                <button
+                  className="btn btn-link p-0 text-decoration-none text-primary fw-semibold"
+                  style={{
+                    fontSize: "11px",
+                    border: "none",
+                    background: "none",
+                    verticalAlign: "baseline",
+                    color: "#2563eb",
+                  }}
+                  onClick={() => navigate(crumb.path)}
+                >
+                  {crumb.label}
+                </button>
+              )}
+            </li>
+            {index < breadcrumbs.length - 1 && (
+              <span
+                className="text-muted mx-2"
+                style={{ fontSize: "9px", opacity: 0.7 }}
+              >
+                {'>'}
+              </span>
+            )}
+          </React.Fragment>
+        ))}
+      </ol>
+    </nav>
+  );
+
+  // Hero-style pages render their own large title. Render only the breadcrumb
+  // trail here to avoid a duplicated page heading above the hero.
+  if (breadcrumbsOnly) {
+    return (
+      <div
+        className={`page-header page-header-breadcrumbs-only ${className}`}
+        style={{
+          paddingBottom: "12px",
+          borderBottom: "1.5px solid #f1f5f9",
+          marginBottom: "20px",
+        }}
+      >
+        {breadcrumbNav}
+      </div>
+    );
+  }
+
   return (
     <div
       className={`page-header ${className}`}
@@ -86,56 +153,7 @@ const PageTitle = ({
       }}
     >
       {/* Breadcrumbs */}
-      {breadcrumbs.length > 0 && (
-        <nav aria-label="breadcrumb" className="mb-2">
-          <ol
-            className="d-flex flex-wrap align-items-center list-unstyled p-0 m-0"
-            style={{
-              fontSize: "11px",
-              fontWeight: "600",
-              letterSpacing: "0.2px",
-            }}
-          >
-            {breadcrumbs.map((crumb, index) => (
-              <React.Fragment key={index}>
-                <li
-                  className={
-                    index === breadcrumbs.length - 1
-                      ? "text-dark fw-bold"
-                      : ""
-                  }
-                >
-                  {index === breadcrumbs.length - 1 ? (
-                    crumb.label
-                  ) : (
-                    <button
-                      className="btn btn-link p-0 text-decoration-none text-primary fw-semibold"
-                      style={{
-                        fontSize: "11px",
-                        border: "none",
-                        background: "none",
-                        verticalAlign: "baseline",
-                        color: "#2563eb",
-                      }}
-                      onClick={() => navigate(crumb.path)}
-                    >
-                      {crumb.label}
-                    </button>
-                  )}
-                </li>
-                {index < breadcrumbs.length - 1 && (
-                  <span
-                    className="text-muted mx-2"
-                    style={{ fontSize: "9px", opacity: 0.7 }}
-                  >
-                    {'>'}
-                  </span>
-                )}
-              </React.Fragment>
-            ))}
-          </ol>
-        </nav>
-      )}
+      {breadcrumbNav}
 
       <div className="d-flex align-items-center mt-3">
         {/* Back Button */}

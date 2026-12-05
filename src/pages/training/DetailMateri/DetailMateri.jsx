@@ -154,7 +154,7 @@ const DetailMateri = () => {
 
   if (loading) {
     return (
-      <div className="d-flex flex-column justify-content-center align-items-center vh-100 bg-white">
+      <div className="page-state-fill">
         <Spinner animation="border" variant="primary" size="lg" />
         <p className="mt-3 text-muted fw-medium">Menyiapkan materi belajar...</p>
       </div>

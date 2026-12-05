@@ -129,8 +129,7 @@ const Ranking = () => {
       <LoadingState
         size="lg"
         message="Memuat papan peringkat..."
-        minHeight="100vh"
-        className="bg-white"
+        minHeight="calc(100vh - var(--layout-top-offset))"
       />
     );
   }

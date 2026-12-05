@@ -173,22 +173,6 @@ const NotificationDetailPage = ({ decodedToken }) => {
 
   return (
     <div>
-      <div className="row page-titles">
-        <div className="col-md-8 col-12 align-self-center">
-          <h3 className="text-themecolor mb-0 mt-0">
-            <span
-              role="button"
-              onClick={handleBack}
-              className="me-3 text-primary"
-              style={{ cursor: "pointer" }}
-            >
-              <FaArrowLeft className="me-2" />
-            </span>
-            Detail Notifikasi
-          </h3>
-        </div>
-      </div>
-
       <Card className="shadow-sm notification-detail-card hover:shadow-lg transition-shadow duration-300">
         <Card.Header className="d-flex justify-content-between align-items-center py-3">
           <div className="d-flex align-items-center flex-wrap flex-grow-1">

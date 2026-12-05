@@ -78,7 +78,7 @@ const PendanaanSyariah = () => {
   }
 
   return (
-    <div className="investasi-wrapper pb-5 bg-light min-vh-100">
+    <div className="investasi-wrapper pb-5 bg-light">
      
       <Container fluid className="px-0 mt-4 font-outfit">
         <Row>

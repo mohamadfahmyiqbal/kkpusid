@@ -128,7 +128,7 @@ const InvoiceActions = ({
         inputValue: text,
         inputAttributes: { readOnly: true, "aria-label": "Nomor rekening" },
         confirmButtonText: "Tutup",
-        confirmButtonColor: "#007bff",
+        confirmButtonColor: "#0ea5e9",
         didOpen: () => Swal.getInput()?.select(),
       });
     }
@@ -207,7 +207,7 @@ const InvoiceActions = ({
           icon: "success",
           title: "Bukti Pembayaran Terkirim!",
           text: "Data pembayaran berhasil disimpan dan diteruskan ke Bendahara Koperasi untuk verifikasi.",
-          confirmButtonColor: "#007bff",
+          confirmButtonColor: "#0ea5e9",
         });
 
         if (onPaymentSubmitted) {
