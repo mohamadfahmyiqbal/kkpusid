@@ -75,11 +75,13 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   background-color: #f8fafc;
 }
 
 .page-scroll-content {
   flex: 1;
+  min-width: 0;
   overflow-y: auto;
 }
 
