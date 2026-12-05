@@ -4,13 +4,17 @@ All notable released changes are documented here. Format follows [Keep a Changel
 
 ## Unreleased
 
-### Added
-
-- [CHANGE]
-
 ### Fixed
 
 - Validasi pada tahap 8 (Ringkasan Permohonan) sebelum tombol "Kirim Sekarang" diaktifkan — tombol kini hanya aktif setelah commitment dicentang **dan** seluruh tahap 1–7 valid.
+- **react-select dropdown clipping** — added `menuPortalTarget={document.body}` and `menuPosition="fixed"` to all 9 `react-select` instances that render inside Bootstrap Modals or multi-step form containers (`TabPribadiAlamat`, `Step1PersonalData`, `Step2Account`, `PinjamanReport`). Menus now render above overlay backdrop instead of clipping behind it.
+- **Cascading region label persistence** — `TabPribadiAlamat` onChange handlers now also persist `province_name`, `city_name`, `district_name`, and `subdistrict_name` alongside their ID fields; downstream cascade resets include the name fields.
+- **Duplicate profile form submission** — `AccountPage` now uses a `submittingRef` guard so concurrent clicks on "Save" fire only one API request; the guard resets on success or failure to allow retry.
+
+### Added
+
+- Regression test `AccountPage.submit.test.jsx` — verifies submission guard suppresses concurrent submits and permits retry after failure.
+- Regression test `TabPribadiAlamat.dropdown.test.jsx` — verifies portal rendering is configured and that province selection clears and labels dependent cascade fields correctly.
 
 ## [0.1.0] - YYYY-MM-DD
 
