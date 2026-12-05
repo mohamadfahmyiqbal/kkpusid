@@ -11,14 +11,14 @@ import Alert from "../../../../components/ui/SwalAlert";
  */
 const SimpananSkeleton = () => (
   <div className="animate-pulse">
-    <div className="simpanan-tabs-container mb-4 px-2">
+    <div className="simpanan-tabs-container mb-4">
       <div className="d-flex flex-column flex-md-row gap-2 overflow-hidden pb-2 simpanan-scroll-hide">
         {[1, 2, 3].map((i) => (
           <div key={i} className="bg-light rounded-pill simpanan-skeleton-tab" style={{ border: '1px solid #f1f5f9' }} />
         ))}
       </div>
     </div>
-    <div className="px-2">
+    <div>
       <div 
         className="w-100 shadow-sm" 
         style={{ 
@@ -113,7 +113,7 @@ const SimpananPage = ({ decodedToken }) => {
       ) : (
         <>
           {/* Tabs Navigation */}
-          <div className="simpanan-tabs-container mb-4 px-2">
+          <div className="simpanan-tabs-container mb-4">
             <div className="d-flex flex-column flex-md-row gap-2 overflow-auto pb-2 simpanan-scroll-hide">
               {categories.map((cat) => {
                 const isActive = activeTab.code === cat.product_code;
@@ -132,7 +132,7 @@ const SimpananPage = ({ decodedToken }) => {
           </div>
 
           {/* Active Content */}
-          <div className="px-2 animate-fade-in">
+          <div className="animate-fade-in">
             {activeTab.code ? (
               <>
                 <InformasiRekeningCard

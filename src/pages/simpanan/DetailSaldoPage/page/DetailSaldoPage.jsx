@@ -96,7 +96,7 @@ const DetailSaldoPage = ({ decodedToken }) => {
   }
 
   return (
-    <div className="container-fluid py-4 bg-light min-vh-100">
+    <div className="py-3">
       <div className="d-flex justify-content-end mb-3">
         <Button
           variant="outline-primary"

@@ -254,7 +254,7 @@ const FormPendanaanSyariah = () => {
 
   return (
     <div className="pb-5">
-      <Container fluid className="px-3 px-md-4 mt-4">
+      <Container fluid className="px-0 mt-4">
         <Row className="justify-content-center">
           <Col xl={10} className="mx-auto">
             {/* Progress Bar */}
