@@ -45,6 +45,7 @@ const WithdrawalForm = ({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
 
     // 1. Sanitasi amount: Pastikan menjadi angka murni sebelum divalidasi dan dikirim
     const numericAmount = Number(parseRawNumber(formData.amount)) || 0;
@@ -155,9 +156,9 @@ const WithdrawalForm = ({
         disabled={loading}
         className="w-100 fw-bold py-3 mt-3 border-0"
         style={{
-          backgroundColor: "#1565C0",
+          backgroundColor: "#2563eb",
           borderRadius: "12px",
-          boxShadow: "0 4px 12px rgba(21, 101, 192, 0.2)",
+          boxShadow: "0 4px 12px rgba(37, 99, 235, 0.2)",
         }}
       >
         {loading ? (

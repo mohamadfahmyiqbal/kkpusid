@@ -22,7 +22,7 @@ function PWAInstallPrompt() {
       showCancelButton: true,
       confirmButtonText: "Pasang",
       cancelButtonText: "Nanti",
-      confirmButtonColor: "#0d47a1",
+      confirmButtonColor: "#2563eb",
       cancelButtonColor: "#6c757d",
       allowOutsideClick: false,
     }).then((result) => {
@@ -44,7 +44,7 @@ function PWAInstallPrompt() {
           title: "Berhasil!",
           text: "Aplikasi berhasil dipasang di perangkat Anda.",
           icon: "success",
-          confirmButtonColor: "#0d47a1",
+          confirmButtonColor: "#2563eb",
           timer: 3000,
           timerProgressBar: true,
         });
@@ -76,7 +76,7 @@ function PWAInstallPrompt() {
       `,
       icon: "info",
       confirmButtonText: "Mengerti",
-      confirmButtonColor: "#0d47a1",
+      confirmButtonColor: "#2563eb",
       allowOutsideClick: true,
     });
   }, [isInstalled]);
@@ -115,7 +115,7 @@ function PWAInstallPrompt() {
         title: "Terpasang!",
         text: "Aplikasi berhasil dipasang di perangkat Anda.",
         icon: "success",
-        confirmButtonColor: "#0d47a1",
+        confirmButtonColor: "#2563eb",
         timer: 3000,
         timerProgressBar: true,
       });

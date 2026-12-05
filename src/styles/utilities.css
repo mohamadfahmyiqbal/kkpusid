@@ -128,6 +128,19 @@
   font-size: 0.75rem !important; /* ~12px */
 }
 
+.text-dark-blue {
+  color: #0f172a !important;
+}
+
+.fw-black {
+  font-weight: 900 !important;
+}
+
+.max-w-md {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
 /* 5. Decorative Card Circles / Bubbles */
 .card-deco-circle-1 {
   position: absolute;

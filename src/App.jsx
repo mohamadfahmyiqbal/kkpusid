@@ -89,7 +89,7 @@ const App = () => {
               text: `Pengajuan pencairan simpanan Anda berhasil disetujui pada tahap (${roleName}).`,
               icon: 'info',
               showCancelButton: true,
-              confirmButtonColor: '#0d6efd',
+              confirmButtonColor: '#2563eb',
               cancelButtonColor: '#6c757d',
               confirmButtonText: 'Cek Detail',
               cancelButtonText: 'Tutup'
@@ -118,7 +118,7 @@ const App = () => {
             text: 'Status pengajuan Anda telah diperbarui oleh pengurus.',
             icon: 'info',
             showCancelButton: true,
-            confirmButtonColor: '#0d6efd',
+            confirmButtonColor: '#2563eb',
             confirmButtonText: 'Cek Sekarang',
             cancelButtonText: 'Tutup'
           }).then((result) => {
@@ -139,7 +139,7 @@ const App = () => {
             text: 'Status permohonan keanggotaan Anda telah diperbarui oleh pengurus.',
             icon: 'success',
             showCancelButton: true,
-            confirmButtonColor: '#0d6efd',
+            confirmButtonColor: '#2563eb',
             confirmButtonText: 'Lihat Detail',
             cancelButtonText: 'Tutup'
           }).then((result) => {
@@ -168,7 +168,7 @@ const App = () => {
               text: data.content || 'Ada pembaruan pada status pengajuan Anda.',
               icon: 'success',
               showCancelButton: true,
-              confirmButtonColor: '#0d6efd',
+              confirmButtonColor: '#2563eb',
               cancelButtonColor: '#6c757d',
               confirmButtonText: 'Lihat Detail',
               cancelButtonText: 'Tutup'
@@ -184,7 +184,7 @@ const App = () => {
               title: data.title || 'Notifikasi Baru',
               text: data.content || '',
               confirmButtonText: 'OK',
-              confirmButtonColor: '#0d6efd'
+              confirmButtonColor: '#2563eb'
             });
           }
         });

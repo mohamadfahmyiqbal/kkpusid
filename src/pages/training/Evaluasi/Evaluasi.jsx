@@ -108,6 +108,7 @@ const Evaluasi = () => {
   }, [currentQuestion]);
 
   const handleSubmit = async () => {
+    if (submitting) return;
     const answeredCount = Object.keys(answers).length;
     if (answeredCount < questions.length) {
       setError(

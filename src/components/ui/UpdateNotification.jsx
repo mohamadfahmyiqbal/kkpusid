@@ -22,7 +22,7 @@ function UpdateNotification() {
       showCancelButton: true,
       confirmButtonText: "Muat Ulang",
       cancelButtonText: "Nanti",
-      confirmButtonColor: "#0d47a1",
+      confirmButtonColor: "#2563eb",
       cancelButtonColor: "#6c757d",
       allowOutsideClick: false,
     }).then((result) => {

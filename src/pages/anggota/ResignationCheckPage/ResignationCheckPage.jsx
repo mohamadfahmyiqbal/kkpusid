@@ -111,7 +111,7 @@ export default function ResignationCheckPage() {
       text: "Apakah Anda sangat yakin ingin mengajukan penghentian keanggotaan? Tindakan ini bersifat permanen dan tidak dapat dibatalkan.",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#dc3545",
+      confirmButtonColor: "#ef4444",
       cancelButtonColor: "#6c757d",
       confirmButtonText: "Ya, Hentikan Keanggotaan",
       cancelButtonText: "Batal",
