@@ -33,7 +33,7 @@ export const useDetailSaldo = (decodedToken) => {
       const signal = abortControllerRef.current.signal;
 
       const [balanceRes, historyRes] = await Promise.all([
-        USimpanan.getAccountDetail(categoryCode, { signal }),
+        USimpanan.getAccountDetail({ category: categoryCode }, { signal }),
         USimpanan.getSavingsHistory(
           {
             category: categoryCode,
