@@ -100,7 +100,10 @@ const UserDropdown = memo(function UserDropdown({
     if (!isDropdownOpen) return;
 
     const onKey = (e) => {
-      if (e.key === "Escape") setIsDropdownOpen(false);
+      if (e.key === "Escape") {
+        setIsDropdownOpen(false);
+        btnRef.current?.focus();
+      }
     };
 
     const updatePos = () => {
