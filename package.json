@@ -95,6 +95,11 @@
       "last 1 safari version"
     ]
   },
+  "overrides": {
+    "engine.io-client": {
+      "ws": "8.23.1"
+    }
+  },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@testing-library/dom": "^10.4.0",
