@@ -114,7 +114,7 @@ const DetailSaldoPage = ({ decodedToken }) => {
         </Alert>
       )}
 
-      <Row className="mb-4">
+      <Row className="mb-4 mx-0">
         <Col lg={8}>
           <InformasiRekeningCard
             activeType={categoryCode}

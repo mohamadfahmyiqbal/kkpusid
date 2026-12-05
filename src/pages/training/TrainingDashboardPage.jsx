@@ -179,7 +179,7 @@ const TrainingDashboardPage = () => {
 
   return (
     <Container fluid className="px-0 py-3 fade-in">
-      <Row>
+      <Row className="mx-0">
         <Col xs={12}>
             {error && (
               <Alert variant="danger" className="mb-4">

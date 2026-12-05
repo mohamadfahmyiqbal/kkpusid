@@ -81,7 +81,7 @@ const PendanaanSyariah = () => {
     <div className="investasi-wrapper pb-5 bg-light">
      
       <Container fluid className="px-0 mt-4 font-outfit">
-        <Row>
+        <Row className="mx-0">
           <Col lg={12}>
             {error && (
               <Alert variant="danger" className="mb-4 shadow-sm border-0 rounded-4 d-flex align-items-center justify-content-between p-4">

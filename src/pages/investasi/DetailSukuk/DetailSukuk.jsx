@@ -146,7 +146,7 @@ const DetailSukuk = () => {
   return (
     <div className="sukuk-detail-wrapper pb-5 px-0">
       <Container fluid className="px-0 mt-4 font-outfit">
-        <Row className="g-4">
+        <Row className="g-4 mx-0">
           <Col lg={7} xl={8}>
             <motion.div
               initial={{ opacity: 0, x: -20 }}

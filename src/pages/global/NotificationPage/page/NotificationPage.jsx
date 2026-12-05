@@ -235,7 +235,7 @@ export default function NotificationPage() {
         />
       ) : (
         <Container fluid className="px-0">
-        <Row className="g-4">
+        <Row className="g-4 mx-0">
           {/* Kolom Kiri: Notifikasi & Filter */}
           <Col lg={8} md={12}>
             <NotificationSearchFilter
