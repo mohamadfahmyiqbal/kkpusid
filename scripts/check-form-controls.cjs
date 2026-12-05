@@ -64,6 +64,12 @@ const route = (page) => `${encode({ alg: "none", typ: "JWT", ver: "1.0" })}.${en
         return { gap: input.x + parseFloat(getComputedStyle(element).paddingLeft) - icon.right, vertical: Math.abs((input.top + input.bottom - icon.top - icon.bottom) / 2) };
       });
       assert.ok(iconAlignment.gap >= 0 && iconAlignment.vertical < 3, JSON.stringify(iconAlignment));
+      await currency.evaluate((element) => {
+        element.style.setProperty("transition", "none", "important");
+        element.classList.add("is-invalid");
+      });
+      await currency.focus();
+      assert.equal(await currency.evaluate((element) => getComputedStyle(element).borderColor), "rgb(220, 53, 69)");
       await page.getByText("Pencairan Tunai", { exact: true }).click();
       const date = page.locator('input[type="date"]');
       await date.waitFor();

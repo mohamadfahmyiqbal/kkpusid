@@ -129,7 +129,12 @@
   box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15) !important;
 }
 
-.custom-flat-input[readonly] {
+.custom-flat-input.is-invalid,
+.custom-flat-input.is-invalid:focus {
+  border-color: #dc3545 !important;
+}
+
+.custom-flat-input[readonly]:not(.is-invalid) {
   background-color: #f1f5f9 !important;
   border-color: #e2e8f0 !important;
   color: #475569 !important;

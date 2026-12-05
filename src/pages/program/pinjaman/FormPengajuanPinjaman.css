@@ -400,3 +400,8 @@
     margin-top: 24px;
   }
 }
+
+.custom-flat-input.is-invalid,
+.custom-flat-input.is-invalid:focus {
+  border-color: #dc3545 !important;
+}
