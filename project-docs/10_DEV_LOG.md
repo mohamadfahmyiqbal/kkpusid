@@ -11,6 +11,46 @@
 
 ---
 
+## [2026-12-05] — page-layout-consistency
+
+**Status:** DONE (first layout batch)
+**Branch:** rollback/2026-11-02
+**Commits:** `1f5bd38` (page wrapper min-width), `14fbb4a` (constrained containers + grid wrappers), `4b9d7a5` (loading/error states)
+
+### Outcome
+
+Removed unintended half-width containers and grid wrappers that narrowed authenticated pages on desktop, fixed a horizontal-overflow risk in the notification grid, and normalised loading/error states so they no longer inherit fixed Bootstrap container widths. All changes are CSS/JSX structural only — no data, API, auth, or business logic touched.
+
+### Requirements and decisions
+
+- **Requirements:** content should reach intended parent edges with consistent padding; remove unintended horizontal overflow; preserve intentional multi-column layouts and mobile stacking.
+- **Decisions:**
+  - `utilities.css`: added `min-width: 0` to `.page-wrapper` and `.page-scroll-content` so flex children can shrink below content width.
+  - `ArisanPage`: replaced `Col xl=10 lg=11` with `Col xs=12` (content now full width; the tabs/list had no reason to be 83% wide).
+  - `DetailTabungan`: dropped `maxWidth: 900` on main content wrapper; loading/error states keep their flex-centred 800px skeleton.
+  - `NotificationPage`: wrapped the `Row` in `Container fluid` so the negative gutter margins are offset (removes ~24px horizontal overflow risk on narrow viewports).
+  - `PinjamanReport`: replaced a single-card `Row` (with `Card` as a direct child — invalid grid usage) with a plain `div` wrapper.
+  - `ResignationCheckPage`: replaced the top-level Bootstrap `Container` with a `div`; the intended 900px card is centred with `margin-inline: auto`.
+  - `PelunasanPage`, `DetailMateri` (error), `FormPengajuanTabungan` (loading): full-width states instead of fixed containers.
+  - **Deliberately left as-is:** `LoginPage` (`Container fluid="lg"` auth design), `SetoranTabungan` (`Col lg=10 xl=9` payment form), `FormPendanaanSyariah` (`Col xl=10` form), `Evaluasi` result card (`Col lg=8 xl=7` celebration card), `BillingPage` custom CSS grid.
+
+### Implementation impact
+
+- **Files changed:** `src/styles/utilities.css`, `src/pages/program/arisan/ArisanPage.jsx`, `src/pages/tabungan/DetailTabungan/DetailTabungan.jsx`, `src/pages/global/NotificationPage/page/NotificationPage.jsx`, `src/pages/pinjaman/PinjamanReport.jsx`, `src/pages/anggota/ResignationCheckPage/ResignationCheckPage.jsx`, `src/pages/anggota/ResignationCheckPage/ResignationCheckPage.css`, `src/pages/jualBeli/PelunasanPage.jsx`, `src/pages/training/DetailMateri/DetailMateri.jsx`, `src/pages/tabungan/FormPengajuanTabungan/FormPengajuanTabungan.jsx`
+- **Database / API / Auth:** None.
+
+### Verification
+
+| Check | Command | Result |
+|-------|---------|--------|
+| Lint | `npm run lint` | 0 errors; 457 warnings (baseline 458) |
+| Build | `npm run build` | Clean; PWA precache 148 entries |
+| Full test suite | `npm run test:ci` | 32 files, 152 tests PASS |
+| Secret scan (staged) | gitleaks 8.18.4 `protect --staged` | No leaks found |
+| npm audit | `npm audit --audit-level=high` | 0 high/critical; 9 moderate pre-existing |
+
+---
+
 ## [2026-12-05] — form-dropdown-portal / submission-guard
 
 **Status:** DONE  

@@ -6,6 +6,7 @@ All notable released changes are documented here. Format follows [Keep a Changel
 
 ### Fixed
 
+- **Page layout width/overflow** — removed unintended half-width containers and grid wrappers that narrowed authenticated pages on desktop, and prevented horizontal overflow in the notification grid. `.page-wrapper` / `.page-scroll-content` now allow flex children to shrink (`min-width: 0`); `ArisanPage`, `DetailTabungan`, `NotificationPage`, `PinjamanReport`, and `ResignationCheckPage` now span the intended width; loading/error states (`PelunasanPage`, `DetailMateri`, `FormPengajuanTabungan`) render full-width instead of inside fixed Bootstrap containers.
 - Validasi pada tahap 8 (Ringkasan Permohonan) sebelum tombol "Kirim Sekarang" diaktifkan — tombol kini hanya aktif setelah commitment dicentang **dan** seluruh tahap 1–7 valid.
 - **react-select dropdown clipping** — added `menuPortalTarget={document.body}` and `menuPosition="fixed"` to all 9 `react-select` instances that render inside Bootstrap Modals or multi-step form containers (`TabPribadiAlamat`, `Step1PersonalData`, `Step2Account`, `PinjamanReport`). Menus now render above overlay backdrop instead of clipping behind it.
 - **Cascading region label persistence** — `TabPribadiAlamat` onChange handlers now also persist `province_name`, `city_name`, `district_name`, and `subdistrict_name` alongside their ID fields; downstream cascade resets include the name fields.
