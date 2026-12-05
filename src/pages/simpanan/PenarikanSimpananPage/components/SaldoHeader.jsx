@@ -6,9 +6,9 @@ const SaldoHeader = ({ balance, loading }) => (
   <div
     className="p-4 text-white position-relative overflow-hidden"
     style={{
-      background: "linear-gradient(135deg, #0D47A1 0%, #1976D2 100%)",
+      background: "linear-gradient(135deg, #075985 0%, #0ea5e9 100%)",
       borderRadius: "24px",
-      boxShadow: "0 10px 30px rgba(13, 71, 161, 0.25)",
+      boxShadow: "0 10px 30px rgba(7, 89, 133, 0.25)",
     }}
   >
     {/* Decorative Circle Background */}

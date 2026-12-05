@@ -93,6 +93,9 @@ const PageTitle = ({
               className={
                 index === breadcrumbs.length - 1 ? "text-dark fw-bold" : ""
               }
+              aria-current={
+                index === breadcrumbs.length - 1 ? "page" : undefined
+              }
             >
               {index === breadcrumbs.length - 1 ? (
                 crumb.label
@@ -116,6 +119,7 @@ const PageTitle = ({
               <span
                 className="text-muted mx-2"
                 style={{ fontSize: "9px", opacity: 0.7 }}
+                aria-hidden="true"
               >
                 {'>'}
               </span>

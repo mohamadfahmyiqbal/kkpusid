@@ -194,10 +194,10 @@ const SimpananPage = ({ decodedToken }) => {
         }
 
         .simpanan-tab-btn.active {
-          background: #005a8d;
-          border-color: #005a8d;
+          background: #075985;
+          border-color: #075985;
           color: white;
-          box-shadow: 0 4px 12px rgba(0, 90, 141, 0.2);
+          box-shadow: 0 4px 12px rgba(7, 89, 133, 0.2);
         }
 
         .animate-pulse {
