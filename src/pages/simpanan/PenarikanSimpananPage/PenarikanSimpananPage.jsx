@@ -16,7 +16,7 @@ const PenarikanSimpananPage = ({ decodedToken }) => {
     [categoryCode],
   );
 
-  const { balance, history, loading, refreshHistory, userData } =
+  const { balance, history, loading, error, refreshHistory, userData } =
     useWithdrawalData(effectiveCategory);
   const { validate } = useWithdrawalValidation();
 
@@ -40,7 +40,8 @@ const PenarikanSimpananPage = ({ decodedToken }) => {
         className="bg-white pb-4 px-3 pt-2 shadow-sm mb-4"
         style={{ borderRadius: "0 0 30px 30px" }}
       >
-        <SaldoHeader balance={balance} loading={loading.balance} />
+        <SaldoHeader balance={balance} loading={loading.balance} unavailable={Boolean(error)} />
+        {error && <div role="alert" className="mt-3">{error} <button type="button" onClick={refreshHistory}>Coba lagi</button></div>}
       </div>
 
       <div className="px-3">
@@ -66,6 +67,7 @@ const PenarikanSimpananPage = ({ decodedToken }) => {
                   validate={validate}
                   onSuccess={refreshHistory}
                   userData={userData}
+                  dataAvailable={!error && !loading.balance && Number.isFinite(balance)}
                 />
               </Card.Body>
             </Card>
@@ -85,11 +87,11 @@ const PenarikanSimpananPage = ({ decodedToken }) => {
                 </div>
               </Card.Header>
               <Card.Body className="px-4 pb-4">
-                <HistoryList
+                {!error && <HistoryList
                   history={history}
                   loading={loading.history}
                   onItemClick={handleItemClick}
-                />
+                />}
               </Card.Body>
             </Card>
           </Col>

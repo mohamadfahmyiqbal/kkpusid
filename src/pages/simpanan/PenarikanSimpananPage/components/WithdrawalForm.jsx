@@ -18,6 +18,7 @@ const WithdrawalForm = ({
   validate,
   onSuccess,
   userData,
+  dataAvailable,
 }) => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
@@ -45,7 +46,7 @@ const WithdrawalForm = ({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (loading) return;
+    if (loading || !dataAvailable || !Number.isFinite(balance) || balance < 0) return;
 
     // 1. Sanitasi amount: Pastikan menjadi angka murni sebelum divalidasi dan dikirim
     const numericAmount = Number(parseRawNumber(formData.amount)) || 0;
@@ -153,7 +154,7 @@ const WithdrawalForm = ({
 
       <Button
         type="submit"
-        disabled={loading}
+        disabled={loading || !dataAvailable || !Number.isFinite(balance) || balance < 0}
         className="w-100 fw-bold py-3 mt-3 border-0"
         style={{
           backgroundColor: "#2563eb",

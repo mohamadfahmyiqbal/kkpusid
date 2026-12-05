@@ -5,7 +5,9 @@ import { profileService } from "../../../../services/profileService";
 
 export const useWithdrawalData = (categoryCode) => {
   const [history, setHistory] = useState([]);
-  const [balance, setBalance] = useState(0);
+  const [balance, setBalance] = useState(null);
+  const [error, setError] = useState(null);
+  const [attempt, setAttempt] = useState(0);
   const [loading, setLoading] = useState({
     balance: true,
     history: true,
@@ -35,45 +37,55 @@ export const useWithdrawalData = (categoryCode) => {
     return userData?.bank_info || fallbackBankInfo || null;
   }, [userData?.bank_info, fallbackBankInfo]);
 
-  const requestWithdrawals = useCallback(() => {
-    if (socket?.connected) {
-      socket.emit("withdrawals:request", {
-        category: categoryCode || "SS_SUKARELA",
-      });
-    } else {
-      console.warn("Socket belum terhubung");
-    }
-  }, [socket, categoryCode]);
+  const requestWithdrawals = useCallback(() => setAttempt((n) => n + 1), []);
 
   useEffect(() => {
-    if (socket) {
-      const handleWithdrawalsUpdate = (data) => {
-        if (data.category === categoryCode) {
-          setHistory(data.withdrawals || []);
-          setBalance(data.balance || 0);
-          setLoading((prev) => ({ ...prev, history: false, balance: false }));
-        }
-      };
-
-      socket.on("withdrawals:update", handleWithdrawalsUpdate);
-
-      if (socket.connected) {
-        requestWithdrawals();
-      } else {
-        socket.once("connect", requestWithdrawals);
-      }
-
-      return () => {
-        socket.off("withdrawals:update", handleWithdrawalsUpdate);
-        socket.off("connect", requestWithdrawals);
-      };
-    }
-  }, [socket, categoryCode, requestWithdrawals]);
+    let active = true;
+    let timer;
+    const unavailable = () => {
+      if (!active) return;
+      setBalance(null);
+      setHistory([]);
+      setLoading({ balance: false, history: false });
+      setError("Data penarikan tidak tersedia. Silakan coba lagi.");
+    };
+    const start = () => {
+      clearTimeout(timer);
+      setBalance(null);
+      setHistory([]);
+      setError(null);
+      setLoading({ balance: true, history: true });
+      timer = setTimeout(unavailable, 10000);
+      if (socket?.connected) socket.emit("withdrawals:request", { category: categoryCode });
+    };
+    const update = (data) => {
+      if (!active || !socket?.connected || data?.category !== categoryCode) return;
+      const validBalance = (typeof data.balance === "number" || (typeof data.balance === "string" && data.balance.trim() !== "")) && Number.isFinite(Number(data.balance)) && Number(data.balance) >= 0;
+      if (!validBalance || !Array.isArray(data.withdrawals)) { clearTimeout(timer); unavailable(); return; }
+      clearTimeout(timer);
+      setBalance(Number(data.balance));
+      setHistory(data.withdrawals);
+      setError(null);
+      setLoading({ balance: false, history: false });
+    };
+    socket?.on("withdrawals:update", update);
+    socket?.on("connect", start);
+    socket?.on("disconnect", unavailable);
+    start();
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      socket?.off("withdrawals:update", update);
+      socket?.off("connect", start);
+      socket?.off("disconnect", unavailable);
+    };
+  }, [socket, categoryCode, attempt]);
 
   return {
     balance,
     history,
     loading,
+    error,
     userData: {
       ...userData,
       bank_info: bankInfo,
