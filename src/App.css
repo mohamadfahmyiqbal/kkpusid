@@ -4055,6 +4055,10 @@ header.topbar .dropdown-menu,
     z-index: 1;
   }
 
+  .dashboard-main-content {
+    min-width: 0;
+  }
+
   .dashboard-footer {
     position: static;
     background-color: #ffffff;

@@ -154,7 +154,7 @@ const LayoutGlobal = ({ children, pageName: propPageName, title }) => {
       >
         <main
           id="main-content"
-          className={`container-fluid flex-grow-1 fade-in px-2 px-md-3 ${isTransitioning ? "page-transitioning" : ""}`}
+          className={`container-fluid flex-grow-1 dashboard-main-content fade-in px-2 px-md-3 ${isTransitioning ? "page-transitioning" : ""}`}
           data-theme={dataTheme}
           tabIndex={-1}
           aria-label={ACCESSIBILITY_LABELS.MAIN_CONTENT}
