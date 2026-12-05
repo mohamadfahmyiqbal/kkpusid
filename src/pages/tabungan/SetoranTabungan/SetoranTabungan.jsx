@@ -163,7 +163,7 @@ const SetoranTabungan = () => {
           category: "TABUNGAN_DEPOSIT",
           return: "setoranTabungan",
           product: productType,
-          id: accountData.member_saving_target_id,
+          id: accountData.memberSavingTargetId,
         });
         navigate(`/${token}`);
       } else {
