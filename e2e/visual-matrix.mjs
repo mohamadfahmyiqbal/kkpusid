@@ -916,7 +916,7 @@ const ROUTES = [
       displayName: "Simpanan Sukarela",
       return: "simpananPage",
     },
-    root: 'h5:has-text("Detail Saldo")',
+    root: 'input[placeholder="Cari transaksi..."]',
   },
   {
     name: "penarikanSimpananPage",
