@@ -53,8 +53,10 @@ Removed unintended half-width containers and grid wrappers that narrowed authent
 
 ## [2026-12-05] — form-dropdown-portal / submission-guard
 
-**Status:** DONE  
-**Branch:** rollback/2026-11-02  
+**Status:** DONE
+
+**Branch:** rollback/2026-11-02
+
 **Commits:** `6cfea52` (dropdown portal + submission guard), preceded by `f973fd8` (disabled/inactive input states), `02b8ea4` (invalid borders), `2b5431d` (browser coverage), `2add6f4` (input baseline)
 
 ### Outcome
