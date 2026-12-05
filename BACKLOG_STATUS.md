@@ -65,14 +65,21 @@
 | Secret scan (staged) | `gitleaks protect --staged` | No leaks found |
 | npm audit | `npm audit --audit-level=high` | 0 high/critical; 9 moderate pre-existing |
 
-### Browser verification (Playwright)
-- **Pending.** The 1440px project is commented out in `playwright.config.mjs`; needs re-enable or `--project` override.
-- Planned checks at 375px + 1440px: container widths reach parent edges, no horizontal scrollbar, dropdown portals render above modals, responsive stacking intact.
+### Browser verification (Playwright) — DONE
+- Probe: `e2e/layout-probe.mjs` (Chromium, `channel: chrome`), run against the Vite dev server on `http://localhost:5000` (no backend; data pages render empty/error states, shell + wrappers still lay out).
+- Viewports: **375×812** (mobile) and **1440×900** (desktop).
+- Result: **14/14 checks pass — 0 horizontal overflow, 0 errors.**
+  - `.page-wrapper` measures 1430px inside a 1440px viewport and 365px inside a 375px viewport (10px difference = scrollbar) → content reaches parent edges with consistent padding.
+  - `documentElement.scrollWidth − clientWidth` ≤ 0 on every page/viewport (no horizontal scrollbar).
+- Pages verified: `arisanPage`, `detailTabungan`, `notificationPage`, `resignationCheck`, `pelunasanPage`, `detailMateri`, `formPengajuanTabungan`.
+- Screenshots: `e2e/screenshots/layout-probe/{mobile-375,desktop-1440}__*.png` (14 files).
+- Note: `PinjamanReport.jsx` is **not imported by any route** (dead code, like `WelcomeGreeting`); its fix is harmless cleanup but cannot be browser-verified. A route-wired equivalent would need wiring first.
+- Not covered here: dropdown-portal and submission-interaction checks require the backend API (`localhost:3000`) and an authenticated fixture; tracked as outstanding.
 
 ---
 
 ## Outstanding Work
 
-1. Playwright authenticated visual verification at 375px + 1440px (screenshots to be attached here).
+1. Authenticated dropdown-portal + submission-interaction checks — require backend API (`localhost:3000`) and an authenticated fixture (not available in this environment).
 2. Deep visual pass on remaining pages: typography, colours, spacing, borders, radius, buttons, reusable visual elements — GROUP 1 (public), GROUP 4 (simpanan), GROUP 8 (investasi), GROUP 9 (training).
 3. Standardise breadcrumb / back button / top bar / cards / tables / forms / dialogs across route groups where inconsistent.

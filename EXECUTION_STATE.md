@@ -128,8 +128,8 @@ Application-wide page layout and visual consistency across all 9 route groups.
 | 2add6f4 | fix: shared input sizing and password controls |
 
 ## Next Action
-1. Re-enable the 1440px Playwright project (currently commented out in `playwright.config.mjs`) or run with a `--project` override.
-2. Run authenticated Playwright layout checks at 375px and 1440px covering: ArisanPage, DetailTabungan, NotificationPage, PinjamanReport, ResignationCheckPage, PelunasanPage, DetailMateri, FormPengajuanTabungan.
-3. Capture before/after screenshots into `BACKLOG_STATUS.md`.
-4. Continue the deep visual pass on remaining pages (GROUP 1 public pages, GROUP 4 simpanan, GROUP 8 investasi, GROUP 9 training) for typography/colour/spacing/border/radius/button standardisation.
+1. DONE: Playwright layout probe (`e2e/layout-probe.mjs`) — 14/14 checks pass at 375px + 1440px, 0 horizontal overflow. Screenshots in `e2e/screenshots/layout-probe/`.
+2. DONE: results recorded in `BACKLOG_STATUS.md`.
+3. Continue the deep visual pass on remaining pages (GROUP 1 public pages, GROUP 4 simpanan, GROUP 8 investasi, GROUP 9 training) for typography/colour/spacing/border/radius/button standardisation.
+4. Authenticated dropdown-portal + submission checks remain BLOCKED on backend API (`localhost:3000`) availability.
 5. Run full gate suite after each further group commit; update `BACKLOG_STATUS.md`.
