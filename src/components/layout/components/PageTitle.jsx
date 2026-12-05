@@ -89,7 +89,7 @@ const PageTitle = ({
       {breadcrumbs.length > 0 && (
         <nav aria-label="breadcrumb" className="mb-2">
           <ol
-            className="d-flex align-items-center list-unstyled p-0 m-0"
+            className="d-flex flex-wrap align-items-center list-unstyled p-0 m-0"
             style={{
               fontSize: "11px",
               fontWeight: "600",
@@ -183,7 +183,7 @@ const PageTitle = ({
           </div>
         )}
 
-        <div className="flex-grow-1">
+        <div className="flex-grow-1" style={{ minWidth: 0, overflowWrap: "anywhere" }}>
           <h1
             className="h4 mb-0 fw-bold"
             style={{
