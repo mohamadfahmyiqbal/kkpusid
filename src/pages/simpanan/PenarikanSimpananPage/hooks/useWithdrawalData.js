@@ -2,7 +2,6 @@
 import { useEffect, useState, useCallback, useMemo } from "react";
 import { useProfile, useSocket } from "../../../../components/layout/contexts";
 import { profileService } from "../../../../services/profileService";
-import USimpanan from "../../../../utils/api/USimpanan";
 
 export const useWithdrawalData = (categoryCode) => {
   const [history, setHistory] = useState([]);
@@ -45,36 +44,6 @@ export const useWithdrawalData = (categoryCode) => {
       console.warn("Socket belum terhubung");
     }
   }, [socket, categoryCode]);
-
-  /**
-   * REST fallback: the balance and history used to arrive only through the
-   * socket, so a disconnected or unavailable socket left the page on a
-   * permanent spinner. Load once over HTTP and let later socket updates
-   * override the values.
-   */
-  const fetchWithdrawalData = useCallback(async () => {
-    try {
-      const [balanceRes, historyRes] = await Promise.all([
-        USimpanan.getAccountDetail({ category: categoryCode }),
-        USimpanan.getWithdrawalHistory({ category: categoryCode }),
-      ]);
-
-      if (balanceRes.data?.status) {
-        setBalance(Number(balanceRes.data.data?.balance) || 0);
-      }
-      if (historyRes.data?.status) {
-        setHistory(historyRes.data.data || []);
-      }
-    } catch (err) {
-      console.warn("Fallback fetch withdrawal data:", err.message);
-    } finally {
-      setLoading({ balance: false, history: false });
-    }
-  }, [categoryCode]);
-
-  useEffect(() => {
-    fetchWithdrawalData();
-  }, [fetchWithdrawalData]);
 
   useEffect(() => {
     if (socket) {
