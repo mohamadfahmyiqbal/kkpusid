@@ -127,15 +127,22 @@ export default function TabPribadiAlamat({
               setFormData((prev) => ({
                 ...prev,
                 province_id: opt?.value || "",
+                province_name: opt?.label || "",
                 city_id: "",
+                city_name: "",
                 district_id: "",
+                district_name: "",
                 subdistrict_id: "",
+                subdistrict_name: "",
               }));
             }}
             value={
               provinces.find((p) => p.value === formData.province_id) || null
             }
             isDisabled={isSubmitting}
+            menuPortalTarget={document.body}
+            menuPosition="fixed"
+            styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}
           />
         </Col>
         <Col md={6}>
@@ -150,11 +157,17 @@ export default function TabPribadiAlamat({
               setFormData((prev) => ({
                 ...prev,
                 city_id: opt?.value || "",
+                city_name: opt?.label || "",
                 district_id: "",
+                district_name: "",
                 subdistrict_id: "",
+                subdistrict_name: "",
               }));
             }}
             value={regencies.find((r) => r.value === formData.city_id) || null}
+            menuPortalTarget={document.body}
+            menuPosition="fixed"
+            styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}
           />
         </Col>
       </Row>
@@ -170,12 +183,17 @@ export default function TabPribadiAlamat({
               setFormData((prev) => ({
                 ...prev,
                 district_id: opt?.value || "",
+                district_name: opt?.label || "",
                 subdistrict_id: "",
+                subdistrict_name: "",
               }));
             }}
             value={
               districts.find((d) => d.value === formData.district_id) || null
             }
+            menuPortalTarget={document.body}
+            menuPosition="fixed"
+            styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}
           />
         </Col>
         <Col md={6}>
@@ -188,11 +206,15 @@ export default function TabPribadiAlamat({
               setFormData((prev) => ({
                 ...prev,
                 subdistrict_id: opt?.value || "",
+                subdistrict_name: opt?.label || "",
               }));
             }}
             value={
               villages.find((v) => v.value === formData.subdistrict_id) || null
             }
+            menuPortalTarget={document.body}
+            menuPosition="fixed"
+            styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}
           />
         </Col>
       </Row>

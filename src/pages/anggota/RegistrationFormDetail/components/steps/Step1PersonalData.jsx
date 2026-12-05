@@ -128,6 +128,7 @@ const Step1PersonalData = ({
       overflow: "hidden",
       boxShadow: "0 .5rem 1rem rgba(0,0,0,.15)",
     }),
+    menuPortal: (base) => ({ ...base, zIndex: 9999 }),
   };
 
   return (
@@ -285,6 +286,8 @@ const Step1PersonalData = ({
               value={
                 provinces.find((p) => p.value === formData.province_id) || null
               }
+              menuPortalTarget={document.body}
+              menuPosition="fixed"
             />
             {errors.province_id && (
               <div
@@ -316,6 +319,8 @@ const Step1PersonalData = ({
               value={
                 regencies.find((r) => r.value === formData.city_id) || null
               }
+              menuPortalTarget={document.body}
+              menuPosition="fixed"
             />
             {errors.city_id && (
               <div
@@ -350,6 +355,8 @@ const Step1PersonalData = ({
               value={
                 districts.find((d) => d.value === formData.district_id) || null
               }
+              menuPortalTarget={document.body}
+              menuPosition="fixed"
             />
             {errors.district_id && (
               <div
@@ -389,6 +396,8 @@ const Step1PersonalData = ({
                 villages.find((v) => v.value === formData.subdistrict_id) ||
                 null
               }
+              menuPortalTarget={document.body}
+              menuPosition="fixed"
             />
             {errors.subdistrict_id && (
               <div

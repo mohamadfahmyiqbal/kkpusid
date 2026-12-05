@@ -143,6 +143,9 @@ export default function PinjamanReport() {
                           placeholder="Pilih Tahun"
                           className="react-select-container"
                           classNamePrefix="react-select"
+                          menuPortalTarget={document.body}
+                          menuPosition="fixed"
+                          styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}
                         />
                       </Form.Group>
                     </Col>
@@ -164,6 +167,9 @@ export default function PinjamanReport() {
                           placeholder="Pilih Tahun"
                           className="react-select-container"
                           classNamePrefix="react-select"
+                          menuPortalTarget={document.body}
+                          menuPosition="fixed"
+                          styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}
                         />
                       </Form.Group>
                     </Col>

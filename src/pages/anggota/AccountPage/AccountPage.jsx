@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback, useEffect, useRef } from "react";
 import { Button } from "react-bootstrap";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
@@ -54,6 +54,7 @@ export default function AccountPage() {
   });
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const submittingRef = useRef(false);
 
   // State modal ubah password
   const [showPasswordModal, setShowPasswordModal] = useState(false);
@@ -185,8 +186,10 @@ export default function AccountPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submittingRef.current) return;
     if (!validateForm()) return;
 
+    submittingRef.current = true;
     try {
       setIsSubmitting(true);
       const backendData = profileService.mapFrontendToBackend(formData);
@@ -206,6 +209,7 @@ export default function AccountPage() {
       console.error("Error updating profile:", err);
       showNotification(err.message || "Terjadi kesalahan saat memperbarui profil", "danger");
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   };
