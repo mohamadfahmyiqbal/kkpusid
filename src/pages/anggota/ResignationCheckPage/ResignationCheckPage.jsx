@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import {
   Card,
-  Container,
 } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
@@ -177,7 +176,7 @@ export default function ResignationCheckPage() {
     pendingBills.length > 0 || jualBeliBill > 0 || hasProgramBill;
 
   return (
-    <Container className="rcp-container py-4">
+    <div className="rcp-container py-4">
       <Card className="rcp-main-card border-0 shadow-sm">
         <Card.Body className="p-4 p-md-5">
           {loading ? (
@@ -222,6 +221,6 @@ export default function ResignationCheckPage() {
           )}
         </Card.Body>
       </Card>
-    </Container>
+    </div>
   );
 }

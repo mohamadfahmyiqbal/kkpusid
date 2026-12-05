@@ -210,8 +210,8 @@ export default function ArisanPage() {
   return (
     <div className="arisan-page-container pb-5 font-outfit">
       <Container fluid className="mt-4 px-3 px-md-4">
-        <Row className="justify-content-center">
-          <Col xl={10} lg={11} md={12}>
+        <Row>
+          <Col xs={12}>
             <ArisanProgramTabs
               activeTab={activeTab}
               onTabChange={handleTabChange}
