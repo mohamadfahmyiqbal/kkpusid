@@ -16,6 +16,8 @@ let clipboardDescriptor;
 
 beforeEach(() => {
   clipboardDescriptor = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+  UBilling.getCooperativeBanks.mockReset();
+  UBilling.submitManualPayment.mockReset();
   UBilling.getCooperativeBanks.mockResolvedValue({
     data: {
       status: true,
