@@ -5,7 +5,7 @@ import UBilling from "../../../../utils/api/UBilling";
 import Swal from "sweetalert2";
 
 vi.mock("../../../../utils/api/UBilling", () => ({
-  default: { getCooperativeBanks: vi.fn() },
+default: { getCooperativeBanks: vi.fn(), submitManualPayment: vi.fn() },
 }));
 vi.mock("sweetalert2", () => ({
   default: { fire: vi.fn(), getInput: vi.fn() },
@@ -22,6 +22,42 @@ beforeEach(() => {
       data: [{ id: 1, bank_code: "TEST", bank_name: "Test Bank", account_number: accountNumber, account_holder: "Cooperative" }],
     },
   });
+});
+
+it("offers retry when destination accounts cannot be loaded", async () => {
+  UBilling.getCooperativeBanks.mockReset();
+  UBilling.getCooperativeBanks.mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce({
+    data: { status: true, data: [{ id: 2, bank_name: "Bank Test", account_number: "987654", account_holder: "Koperasi" }] },
+  });
+  render(<InvoiceActions isPaid={false} billData={{}} totalAmount={1000} />);
+  fireEvent.click(await screen.findByRole("button", { name: /coba lagi/i }));
+  expect(await screen.findByText("Bank Test")).toBeInTheDocument();
+});
+
+it("selects a cooperative destination by keyboard and submits its bank_id", async () => {
+  UBilling.getCooperativeBanks.mockResolvedValueOnce({ data: { status: true, data: [
+    { id: 1, bank_name: "First Bank", account_number: "1111", account_holder: "Cooperative" },
+    { id: 2, bank_name: "Second Bank", account_number: "2222", account_holder: "Cooperative" },
+  ] } });
+  UBilling.submitManualPayment.mockResolvedValueOnce({ data: { status: true, data: {} } });
+  render(<InvoiceActions isPaid={false} billData={{ bill_id: "bill-1" }} totalAmount={1000} />);
+  const second = (await screen.findAllByRole("radio"))[1];
+  fireEvent.keyDown(second, { key: " " });
+  expect(second).toHaveAttribute("aria-checked", "true");
+  fireEvent.change(screen.getByLabelText(/nama pengirim/i), { target: { value: "Member" } });
+  fireEvent.change(screen.getByLabelText(/unggah bukti struk/i), { target: { files: [new File(["proof"], "proof.pdf", { type: "application/pdf" })] } });
+  fireEvent.submit(screen.getByLabelText(/unggah bukti struk/i).closest("form"));
+  await waitFor(() => expect(UBilling.submitManualPayment).toHaveBeenCalled());
+  expect(UBilling.submitManualPayment.mock.calls[0][0].get("bank_id")).toBe("2");
+});
+
+it("rejects submission when the cooperative account list is empty", async () => {
+  UBilling.getCooperativeBanks.mockResolvedValueOnce({ data: { status: true, data: [] } });
+  render(<InvoiceActions isPaid={false} billData={{}} totalAmount={1000} />);
+  expect(await screen.findByText(/belum ada rekening tujuan tersedia/i)).toBeInTheDocument();
+  fireEvent.submit(screen.getByLabelText(/unggah bukti struk/i).closest("form"));
+  expect(UBilling.submitManualPayment).not.toHaveBeenCalled();
+  expect(Swal.fire).toHaveBeenCalledWith(expect.objectContaining({ title: "Rekening Tujuan Diperlukan" }));
 });
 
 afterEach(() => {

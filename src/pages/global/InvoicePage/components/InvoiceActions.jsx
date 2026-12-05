@@ -41,6 +41,8 @@ const InvoiceActions = ({
   const [bankAccounts, setBankAccounts] = useState([]);
   const [loadingBanks, setLoadingBanks] = useState(true);
   const [selectedBankId, setSelectedBankId] = useState(null);
+  const [bankError, setBankError] = useState(false);
+  const [bankAttempt, setBankAttempt] = useState(0);
 
   // Form State
   const [proofFile, setProofFile] = useState(null);
@@ -74,25 +76,32 @@ const InvoiceActions = ({
 
   // Fetch daftar rekening koperasi dari database
   useEffect(() => {
+    let active = true;
     const fetchBanks = async () => {
       try {
         setLoadingBanks(true);
+        setBankError(false);
+        setBankAccounts([]);
+        setSelectedBankId(null);
         const res = await UBilling.getCooperativeBanks();
+        if (!active) return;
         if (res.data?.status && Array.isArray(res.data.data)) {
           setBankAccounts(res.data.data);
           if (res.data.data.length > 0) {
             setSelectedBankId(res.data.data[0].id);
           }
-        }
+        } else throw new Error("Invalid bank response");
       } catch (err) {
         console.error("Gagal memuat rekening koperasi:", err);
+        if (active) setBankError(true);
       } finally {
-        setLoadingBanks(false);
+        if (active) setLoadingBanks(false);
       }
     };
 
     fetchBanks();
-  }, []);
+    return () => { active = false; };
+  }, [bankAttempt]);
 
   useEffect(() => {
     if (copySuccess === "") return;
@@ -147,6 +156,11 @@ const InvoiceActions = ({
 
   const handleSubmitProof = async (e) => {
     e.preventDefault();
+
+    if (loadingBanks || bankError || !bankAccounts.some((bank) => bank.id === selectedBankId)) {
+      Swal.fire({ icon: "warning", title: "Rekening Tujuan Diperlukan", text: "Silakan pilih rekening resmi koperasi sebelum mengirim bukti." });
+      return;
+    }
 
     if (!proofFile) {
       Swal.fire({
@@ -215,7 +229,7 @@ const InvoiceActions = ({
   };
 
   const selectedBank =
-    bankAccounts.find((b) => b.id === selectedBankId) || bankAccounts[0];
+    bankAccounts.find((b) => b.id === selectedBankId);
 
   return (
     <motion.div
@@ -439,6 +453,10 @@ const InvoiceActions = ({
               <Spinner animation="border" variant="primary" size="sm" />
               <div className="small text-muted mt-2">Memuat rekening tujuan...</div>
             </div>
+          ) : bankError ? (
+            <div role="alert" className="mb-4">Gagal memuat rekening tujuan. <Button variant="link" onClick={() => setBankAttempt((attempt) => attempt + 1)}>Coba lagi</Button></div>
+          ) : bankAccounts.length === 0 ? (
+            <div role="status" className="mb-4">Belum ada rekening tujuan tersedia.</div>
           ) : (
             <Row className="g-3 mb-4">
               {bankAccounts.map((bank) => {
@@ -450,6 +468,10 @@ const InvoiceActions = ({
                       whileHover={{ scale: 1.01 }}
                       whileTap={{ scale: 0.99 }}
                       onClick={() => setSelectedBankId(bank.id)}
+                      role="radio"
+                      aria-checked={isSelected}
+                      tabIndex={0}
+                      onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedBankId(bank.id); } }}
                       className={`cursor-pointer border-2 transition-all rounded-3 ${
                         isSelected
                           ? "border-primary bg-primary bg-opacity-10 shadow-sm"
