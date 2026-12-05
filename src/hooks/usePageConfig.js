@@ -90,6 +90,7 @@ export const usePageConfig = (propPageName, title) => {
         title: "Pusat Notifikasi",
         subtitle: "Pantau semua informasi dan aktivitas akun Anda",
         icon: "FaBell",
+        breadcrumbsOnly: true,
         breadcrumbs: [
           { label: "Beranda", path: dashboardPath },
           { label: "Pusat Notifikasi" },
@@ -99,6 +100,7 @@ export const usePageConfig = (propPageName, title) => {
         title: baseTitle,
         subtitle: "Pembayaran simpanan pokok, wajib, dan sukarela",
         icon: "FaFileInvoiceDollar",
+        breadcrumbsOnly: true,
         breadcrumbs: [
           { label: "Beranda", path: dashboardPath },
           { label: baseTitle },

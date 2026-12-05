@@ -175,7 +175,13 @@ export default function ReceiptPage({ decodedToken }) {
   }
 
   if (!receiptData) {
-    return null;
+    return (
+      <div className="page-state-fill">
+        <p className="text-muted fw-semibold mb-0">
+          Resi tidak tersedia. Mengalihkan...
+        </p>
+      </div>
+    );
   }
 
   const approvalFlags = receiptData.approval_status || receiptData || {};

@@ -39,13 +39,13 @@
 .custom-training-tabs.nav-pills .nav-link.active,
 .custom-training-pills.nav-pills .nav-link.active {
   color: #fff;
-  background: #005a8d;
-  border-color: #005a8d;
-  box-shadow: 0 4px 12px rgba(0, 90, 141, 0.2);
+  background: #075985;
+  border-color: #075985;
+  box-shadow: 0 4px 12px rgba(7, 89, 133, 0.2);
 }
 
 .custom-training-tabs.nav-pills .nav-link.active:hover {
-  background: #004d7a;
+  background: #064e6f;
 }
 
 .custom-training-pills.nav-pills .nav-link {
@@ -56,9 +56,9 @@
 }
 
 .custom-training-pills.nav-pills .nav-link.active {
-  background: #3b82f6;
-  border-color: #3b82f6;
-  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.2);
+  background: #2563eb;
+  border-color: #2563eb;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
 }
 
 /* Training Card Styles */

@@ -181,7 +181,7 @@ const TransactionDetailPage = ({ decodedToken }) => {
     : "penarikan";
 
   return (
-    <div className="bg-light min-vh-100 pb-5">
+    <div className="bg-light pb-5">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

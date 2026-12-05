@@ -71,7 +71,7 @@ const PendanaanSyariah = () => {
     return (
       <LoadingState
         message="Memuat data pendanaan..."
-        minHeight="100vh"
+        minHeight="calc(100vh - var(--layout-top-offset))"
         className="bg-light"
       />
     );
