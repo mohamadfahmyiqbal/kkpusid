@@ -106,6 +106,15 @@ export const usePageConfig = (propPageName, title) => {
           { label: baseTitle },
         ],
       },
+      invoicePage: {
+        title: "Invoice",
+        subtitle: "Rincian tagihan dan status pembayaran Anda",
+        icon: "FaFileInvoiceDollar",
+        breadcrumbs: [
+          { label: "Beranda", path: dashboardPath },
+          { label: "Invoice" },
+        ],
+      },
       accountPage: {
         title: "Profil Saya",
         subtitle: "Kelola informasi akun dan pengaturan profil Anda.",
