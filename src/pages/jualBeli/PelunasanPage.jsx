@@ -72,18 +72,18 @@ const PelunasanPage = ({ decodedToken }) => {
 
   if (loading) {
     return (
-      <Container className="py-5 text-center">
+      <div className="py-5 text-center">
         <Spinner animation="border" variant="primary" />
-      </Container>
+      </div>
     );
   }
 
   if (!data) {
     return (
-      <Container className="py-5 text-center">
+      <div className="py-5 text-center">
         <h5 className="text-muted">Data tidak ditemukan</h5>
         <Button variant="link" onClick={handleBack}>Kembali</Button>
-      </Container>
+      </div>
     );
   }
 

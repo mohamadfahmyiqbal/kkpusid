@@ -244,7 +244,7 @@ const FormPengajuanTabungan = () => {
 
   if (!programData) {
     return (
-      <Container className="py-5 text-center">
+      <Container fluid className="py-5 text-center px-3">
         <Spinner animation="border" />
         <p className="mt-3">Memuat Data Program...</p>
       </Container>

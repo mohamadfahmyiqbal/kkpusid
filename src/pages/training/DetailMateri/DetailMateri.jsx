@@ -163,7 +163,7 @@ const DetailMateri = () => {
 
   if (error) {
     return (
-      <Container className="mt-5 text-center">
+      <Container fluid className="mt-5 px-3 px-md-4 text-center">
         <Alert variant="danger" className="rounded-4 shadow-sm border-0 py-4">
            <h5 className="fw-bold mb-3">{error}</h5>
            <Button variant="danger" className="rounded-pill px-4" onClick={handleBack}>Kembali ke Dashboard</Button>
