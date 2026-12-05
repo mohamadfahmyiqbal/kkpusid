@@ -218,7 +218,7 @@ const Ranking = () => {
                    <Badge bg="primary" className="rounded-pill px-3">{rankingList.length} Peserta Aktif</Badge>
                 </div>
                 <div className="table-responsive">
-                  <Table hover className="rank-table align-middle mb-0">
+                  <Table hover className="rank-table align-middle mb-0" aria-label="Tabel data">
                     <thead>
                       <tr>
                         <th className="ps-4">Rank</th>

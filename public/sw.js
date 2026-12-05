@@ -10,6 +10,8 @@ const LEGACY_CACHES = [
 ];
 const APP_CACHE_PREFIXES = ['koperasi-static-v', 'koperasi-dynamic-v'];
 
+self.__WB_MANIFEST;
+
 const STATIC_ASSETS = [
   '/',
   '/index.html',
