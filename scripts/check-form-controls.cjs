@@ -70,6 +70,9 @@ const route = (page) => `${encode({ alg: "none", typ: "JWT", ver: "1.0" })}.${en
       });
       await currency.focus();
       assert.equal(await currency.evaluate((element) => getComputedStyle(element).borderColor), "rgb(220, 53, 69)");
+      await currency.evaluate((element) => { element.disabled = true; });
+      assert.equal(await currency.evaluate((element) => getComputedStyle(element).backgroundColor), "rgb(241, 245, 249)");
+      await currency.evaluate((element) => { element.disabled = false; });
       await page.getByText("Pencairan Tunai", { exact: true }).click();
       const date = page.locator('input[type="date"]');
       await date.waitFor();

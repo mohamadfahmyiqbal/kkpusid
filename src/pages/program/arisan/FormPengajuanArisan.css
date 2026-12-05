@@ -134,6 +134,7 @@
   border-color: #dc3545 !important;
 }
 
+.custom-flat-input:disabled:not(.is-invalid),
 .custom-flat-input[readonly]:not(.is-invalid) {
   background-color: #f1f5f9 !important;
   border-color: #e2e8f0 !important;

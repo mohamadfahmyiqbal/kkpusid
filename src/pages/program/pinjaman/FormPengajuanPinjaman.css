@@ -405,3 +405,9 @@
 .custom-flat-input.is-invalid:focus {
   border-color: #dc3545 !important;
 }
+
+.custom-flat-input:disabled,
+.custom-flat-input[readonly] {
+  background-color: #f1f5f9 !important;
+  color: #475569 !important;
+}
