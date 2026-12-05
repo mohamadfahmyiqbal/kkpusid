@@ -58,7 +58,27 @@ const route = (page) => `${encode({ alg: "none", typ: "JWT", ver: "1.0" })}.${en
         return { type: element.type, width: rect.width, height: rect.height };
       }));
       assert.ok(dimensions.length >= 3 && dimensions.every((item) => item.width > 0 && item.height >= 44));
+      const iconAlignment = await currency.evaluate((element) => {
+        const input = element.getBoundingClientRect();
+        const icon = element.parentElement.querySelector("svg").getBoundingClientRect();
+        return { gap: input.x + parseFloat(getComputedStyle(element).paddingLeft) - icon.right, vertical: Math.abs((input.top + input.bottom - icon.top - icon.bottom) / 2) };
+      });
+      assert.ok(iconAlignment.gap >= 0 && iconAlignment.vertical < 3, JSON.stringify(iconAlignment));
+      await page.getByText("Pencairan Tunai", { exact: true }).click();
+      const date = page.locator('input[type="date"]');
+      await date.waitFor();
+      await date.fill("2026-12-15");
+      assert.equal(await date.inputValue(), "2026-12-15");
+      assert.ok((await date.boundingBox()).height >= 44);
       console.log(JSON.stringify({ width, route: "formPengajuanPinjaman", dimensions }));
+      await page.goto(`${origin}/${route("formPendanaanSyariah")}`);
+      const area = page.locator("textarea.form-control").first();
+      await area.waitFor();
+      await area.fill("Alamat uji sintetis");
+      assert.equal(await area.inputValue(), "Alamat uji sintetis");
+      const areaBox = await area.boundingBox();
+      assert.ok(areaBox.height >= 88 && areaBox.width > 0);
+      console.log(JSON.stringify({ width, route: "formPendanaanSyariah", textarea: areaBox }));
       await page.close();
     }
   } finally {
