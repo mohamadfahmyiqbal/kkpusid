@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Card, Row, Col, Button } from "react-bootstrap";
 import {
-  FaArrowLeft,
   FaFileInvoiceDollar,
   FaUser,
   FaIdCard,
@@ -104,26 +103,6 @@ export default function RegistrationSummary({
 
   return (
     <div className="container-fluid py-4 bg-light min-vh-100">
-      {/* HEADER SECTION */}
-      <div className="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
-        <div className="d-flex align-items-center">
-          <div className="icon-box bg-soft-primary text-primary me-3 d-flex align-items-center justify-content-center" style={{ width: "48px", height: "48px", borderRadius: "12px" }}>
-            <FaIdCard size={20} />
-          </div>
-          <div>
-            <h4 className="fw-bold mb-0 text-dark" style={{ fontSize: "18px" }}>Detail Pendaftaran</h4>
-            <small className="text-muted">Berikut adalah detail permohonan keanggotaan Anda.</small>
-          </div>
-        </div>
-        <Button
-          variant="outline-secondary"
-          className="px-4 py-2 rounded-12 fw-bold text-muted border-light bg-white shadow-sm d-flex align-items-center"
-          onClick={onBackToDashboard}
-        >
-          <FaArrowLeft className="me-2" size={12} /> Kembali
-        </Button>
-      </div>
-
       {/* CARD 1: DATA PENDAFTAR */}
       <Card className="border-0 shadow-sm rounded-20 p-3 p-md-4 mb-3 mb-md-4" style={{ borderColor: "#f1f5f9" }}>
         <Row className="align-items-center">
