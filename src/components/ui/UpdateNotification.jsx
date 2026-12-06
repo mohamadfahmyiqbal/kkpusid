@@ -6,6 +6,18 @@ export default function UpdateNotification() {
   const [available, setAvailable] = useState(false);
   const [updating, setUpdating] = useState(false);
   const [error, setError] = useState("");
+  const [deferred, setDeferred] = useState(false);
+
+  useEffect(() => {
+    const inspect = () => setDeferred(Boolean(
+      window.__swReloadBlocked || document.querySelector('.modal.show, [role="dialog"][aria-modal="true"]')
+    ));
+    inspect();
+    const observer = new MutationObserver(inspect);
+    observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "role", "aria-modal"] });
+    const timer = setInterval(inspect, 250);
+    return () => { observer.disconnect(); clearInterval(timer); };
+  }, []);
 
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
@@ -63,7 +75,7 @@ export default function UpdateNotification() {
     }
   };
 
-  if (!available && !error) return null;
+  if (deferred || (!available && !error)) return null;
   return (
     <section role="status" aria-live="polite" style={{ position: "fixed", zIndex: 11000, inset: "auto 12px 12px", margin: "auto", maxWidth: 440, background: "white", color: "#14213d", borderRadius: 12, padding: 16, boxShadow: "0 4px 24px #0004" }}>
       <strong>Versi baru tersedia</strong>

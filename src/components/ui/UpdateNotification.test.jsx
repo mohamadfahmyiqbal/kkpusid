@@ -23,6 +23,19 @@ function setup({ controlled = true, waiting = true } = {}) {
 }
 
 describe("UpdateNotification", () => {
+  it("defers an available update while a modal is open and restores it after closing", async () => {
+    const modal = document.createElement("div");
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    document.body.appendChild(modal);
+    const { worker } = setup();
+    await act(async () => {});
+    expect(screen.queryByRole("button", { name: "Muat Ulang" })).toBeNull();
+    modal.remove();
+    const button = await screen.findByRole("button", { name: "Muat Ulang" });
+    fireEvent.click(button);
+    expect(worker.postMessage).toHaveBeenCalledWith({ type: "SKIP_WAITING" });
+  });
   it("does not prompt on first install", async () => {
     setup({ controlled: false });
     await act(async () => {});
