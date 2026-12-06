@@ -36,13 +36,13 @@ const SaldoHeader = ({ balance, loading, unavailable }) => (
       ) : unavailable ? (
         <p>Saldo tidak tersedia</p>
       ) : (
-        <h1
+          <p
           className="fw-bold mb-2"
-          style={{ fontSize: "2.4rem", letterSpacing: "-1px" }}
+            style={{ fontSize: "clamp(1.5rem, 6vw, 2.4rem)", letterSpacing: "-1px", overflowWrap: "anywhere" }}
         >
           <span style={{ fontSize: "1.5rem", marginRight: "4px" }}>Rp</span>
           {formatRupiah(balance)}
-        </h1>
+          </p>
       )}
 
       {!unavailable && !loading && <div className="d-inline-flex align-items-center px-2 py-1 bg-white bg-opacity-10 rounded-pill mt-2">

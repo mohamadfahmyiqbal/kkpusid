@@ -185,7 +185,7 @@ const TransactionDetailPage = ({ decodedToken }) => {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="container-fluid py-4 px-3 px-md-4"
+        className="container-fluid py-4 px-0"
       >
         <Row className="justify-content-center">
           <Col xs={12}>

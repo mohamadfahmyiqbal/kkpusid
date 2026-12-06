@@ -7,7 +7,7 @@ export default function NotificationHeaderBanner({ unreadCount }) {
     <div className="np-header-banner">
       <div className="text-start">
         <span className="np-badge-category">Pusat Notifikasi</span>
-        <h2 className="np-title">Notifikasi Akun Anda</h2>
+        <h1 className="np-title">Notifikasi Akun Anda</h1>
         <p className="np-subtitle">
           Pantau semua informasi penting terkait pengajuan, dokumen, jadwal, dan pembaruan akun Anda
           secara real-time.

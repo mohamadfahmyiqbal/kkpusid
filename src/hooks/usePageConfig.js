@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useParams } from "react-router-dom";
 import { jwtDecodePage, jwtEncode } from "../utils/helpers";
+import { DOCUMENT_TITLES } from "../routes/documentTitles";
 
 const PAGE_TITLES = {
   dashboard: "Dashboard",
@@ -51,7 +52,7 @@ export const usePageConfig = (propPageName, title) => {
     const notificationPagePath = `/${jwtEncode({ page: "notificationPage" })}`;
     const investasiPagePath = `/${jwtEncode({ page: "investasiPage" })}`;
 
-    let baseTitle = title || PAGE_TITLES[currentPage] || prettifyPageName(currentPage);
+    let baseTitle = title || PAGE_TITLES[currentPage] || DOCUMENT_TITLES[currentPage] || prettifyPageName(currentPage);
 
     // Custom logic untuk billingPage
     if (currentPage === "billingPage") {
@@ -360,7 +361,6 @@ export const usePageConfig = (propPageName, title) => {
         title: "Pendanaan Syariah",
         subtitle: "Dukung pertumbuhan usaha dengan prinsip bagi hasil",
         icon: "FaChartLine",
-        breadcrumbsOnly: true,
         breadcrumbs: [
           { label: "Beranda", path: dashboardPath },
           { label: "Investasi", path: investasiPagePath },

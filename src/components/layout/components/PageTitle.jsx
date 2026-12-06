@@ -78,7 +78,7 @@ const PageTitle = ({
   const resolvedIcon = useMemo(() => resolveIcon(icon), [icon]);
 
   const breadcrumbNav = breadcrumbs.length > 0 && (
-    <nav aria-label="breadcrumb" className="mb-2">
+    <nav aria-label="breadcrumb" className="mb-2" style={{ minWidth: 0, overflowWrap: "anywhere" }}>
       <ol
         className="d-flex flex-wrap align-items-center list-unstyled p-0 m-0"
         style={{
@@ -90,6 +90,7 @@ const PageTitle = ({
         {breadcrumbs.map((crumb, index) => (
           <React.Fragment key={index}>
             <li
+              style={{ minWidth: 0, overflowWrap: "anywhere" }}
               className={
                 index === breadcrumbs.length - 1 ? "text-dark fw-bold" : ""
               }
@@ -97,10 +98,11 @@ const PageTitle = ({
                 index === breadcrumbs.length - 1 ? "page" : undefined
               }
             >
-              {index === breadcrumbs.length - 1 ? (
+              {index === breadcrumbs.length - 1 || !crumb.path ? (
                 crumb.label
               ) : (
                 <button
+                  type="button"
                   className="btn btn-link p-0 text-decoration-none text-primary fw-semibold"
                   style={{
                     fontSize: "11px",
@@ -142,7 +144,7 @@ const PageTitle = ({
           marginBottom: "20px",
         }}
       >
-        <div className="d-flex align-items-center gap-2">
+        <div className="d-flex align-items-center gap-2" style={{ minWidth: 0 }}>
           {showBackButton && (
             <button type="button" className="btn btn-outline-secondary back-button" onClick={handleBack} aria-label="Kembali" style={{ minWidth: 44, minHeight: 44, flexShrink: 0 }}>
               <FaArrowLeft size={13} />

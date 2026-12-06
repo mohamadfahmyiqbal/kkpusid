@@ -107,7 +107,7 @@ const PelunasanPage = ({ decodedToken }) => {
     : Math.max(0, totalCicilan - cicilanTerbayar);
 
   return (
-    <Container fluid className="py-4 px-3 px-md-4 animate-fade-in">
+    <Container fluid className="py-4 px-0 animate-fade-in">
       <div>
         <div className="mb-4">
           <Card className="border-0 shadow-sm rounded-4">
@@ -156,7 +156,7 @@ const PelunasanPage = ({ decodedToken }) => {
                 <MdAccountBalanceWallet size={48} />
               </div>
               <h6 className="text-muted mb-2">Total Pembayaran Pelunasan</h6>
-              <h1 className="fw-bold text-primary mb-4">Rp {sisaTagihan.toLocaleString("id-ID")}</h1>
+              <p className="h1 fw-bold text-primary mb-4">Rp {sisaTagihan.toLocaleString("id-ID")}</p>
               
               <Button 
                 variant="primary" 
