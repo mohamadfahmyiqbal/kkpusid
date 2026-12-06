@@ -85,7 +85,7 @@ const ArticleSection = () => {
       {articles.length === 0 ? (
         <Row className="justify-content-center">
           <Col md={8} className="text-center py-5">
-            <div className="pbs-card-glass p-5">
+            <div className="pbs-card-glass p-3 p-md-5">
               <p className="lead text-white mb-0">
                 Belum ada artikel yang dipublikasikan saat ini.
               </p>
@@ -98,7 +98,7 @@ const ArticleSection = () => {
       ) : (
         <Row className="justify-content-center g-3 g-md-4">
           {articles.map((card, index) => (
-            <Col key={index} xs={6} md={6} lg={4}>
+            <Col key={index} xs={12} md={6} lg={4}>
               <Card className="article-card h-100 shadow-sm border-0">
                 {card.img ? (
                   <div className="article-image-wrapper">
@@ -116,7 +116,7 @@ const ArticleSection = () => {
                     <span className="text-muted">No Image</span>
                   </div>
                 )}
-                <CardBody className="p-4 d-flex flex-column">
+                <CardBody className="p-3 p-md-4 d-flex flex-column">
                   <Card.Title className="fw-bold">{card.title}</Card.Title>
                   <Card.Text className="flex-grow-1">{card.text}</Card.Text>
                   <a

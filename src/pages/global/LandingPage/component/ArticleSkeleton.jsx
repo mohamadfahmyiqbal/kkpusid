@@ -59,10 +59,10 @@ const ArticleSkeleton = () => {
           Artikel Terbaru
         </h2>
 
-        <Row className="justify-content-center">
+        <Row className="justify-content-center g-3 g-md-4">
           {[1, 2, 3].map((index) => (
-            <Col key={index} sm={12} md={8} lg={6} className="mb-4">
-              <Card className="shadow-lg border-0 mx-3 h-100 rounded-4">
+            <Col key={index} xs={12} md={6} lg={4}>
+              <Card className="shadow-lg border-0 h-100 rounded-4">
                 <CardBody>
                   <div className="skeleton skeleton-title mb-3"></div>
                   <div className="skeleton skeleton-text mb-2"></div>
