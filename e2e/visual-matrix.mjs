@@ -858,6 +858,7 @@ function fixtureFor(request) {
   }
   if (p === "/financial/history") return { status: true, data: [] };
   if (p.startsWith("/regions/")) return { status: true, data: [] };
+  if (p === "/content/articles") return { success: true, data: Array.from({ length: 6 }, (_, i) => ({ title: `Artikel contoh ${i + 1}`, text: "Konten sintetis untuk pengujian responsif." })) };
   if (p.startsWith("/content/")) return { success: true, data: [] };
 
   /* Fallback -------------------------------------------------------------- */
@@ -1505,6 +1506,13 @@ async function main() {
           const { rootFound, spinnerGone } = await settleRoute(page, routeDef);
           const measured = await measure(page, routeDef, navToken);
           Object.assign(record, measured, { rootFound, spinnerGone });
+          if (process.env.VM_ARTICLE_CHECK === "1" && routeDef.name === "landingPage") {
+            await page.locator("#artikel .article-card").first().waitFor({ state: "visible" });
+            record.articles = await page.locator("#artikel .article-card").evaluateAll((cards) => cards.map((card) => {
+              const r = card.getBoundingClientRect();
+              return { x: Math.round(r.x), y: Math.round(r.y), width: Math.round(r.width), right: Math.round(r.right) };
+            }));
+          }
           if (process.env.VM_NOTIFICATION_CHECK === "1" && routeDef.name === "accountPage") {
             const trigger = page.getByRole("button", { name: "Notifikasi", exact: true });
             await trigger.click();
