@@ -1078,6 +1078,8 @@ for (const name of AUTHENTICATED_ROUTES) {
   if (!ROUTES.some((route) => route.name === name)) {
     const payload = name === "formPengajuanTabungan"
       ? { page: name, program: { id: 1, name: "Tabungan Contoh", category: "Pendidikan" } }
+      : name === "penarikanTabunganPage" || name === "detailTabungan"
+      ? { page: name, tabunganId: 1, product: "Tabungan Contoh" }
       : { page: name };
     ROUTES.push({ name, payload, root: "#main-content" });
   }
