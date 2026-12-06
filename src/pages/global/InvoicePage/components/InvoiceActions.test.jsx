@@ -53,6 +53,21 @@ it("selects a cooperative destination by keyboard and submits its bank_id", asyn
   expect(UBilling.submitManualPayment.mock.calls[0][0].get("bank_id")).toBe("2");
 });
 
+it("requires an explicit cooperative rekening selection", async () => {
+  render(<InvoiceActions isPaid={false} billData={{ bill_id: "bill-1" }} totalAmount={1000} />);
+  const radios = await screen.findAllByRole("radio");
+  expect(radios.every((radio) => radio.getAttribute("aria-checked") === "false")).toBe(true);
+
+  fireEvent.change(screen.getByLabelText(/nama pengirim/i), { target: { value: "Member" } });
+  fireEvent.change(screen.getByLabelText(/unggah bukti struk/i), {
+    target: { files: [new File(["proof"], "proof.pdf", { type: "application/pdf" })] },
+  });
+  fireEvent.submit(screen.getByLabelText(/unggah bukti struk/i).closest("form"));
+
+  expect(UBilling.submitManualPayment).not.toHaveBeenCalled();
+  expect(Swal.fire).toHaveBeenCalledWith(expect.objectContaining({ title: "Rekening Tujuan Diperlukan" }));
+});
+
 it("rejects submission when the cooperative account list is empty", async () => {
   UBilling.getCooperativeBanks.mockResolvedValueOnce({ data: { status: true, data: [] } });
   render(<InvoiceActions isPaid={false} billData={{}} totalAmount={1000} />);

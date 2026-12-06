@@ -205,11 +205,22 @@ export const useInvoiceData = () => {
   }, [fetchBillDetail, stopPolling]);
 
   const totalAmount = useMemo(() => {
-    const amount =
+    // Kontrak backend: `submitManualPayment` memvalidasi nominal bukti terhadap
+    // `Bill.amount`. `prepareBillItems` menyusun BillItem dari nilai pokok,
+    // sedangkan `createPaymentBill` menambahkan biaya admin ke Bill/Transaction.
+    // Karena itu jumlah detail saja tidak cukup ketika ada biaya admin; nominal
+    // transaksi tagihan adalah angka yang benar-benar harus dibayar dan
+    // divalidasi. Detail tetap menjadi fallback untuk tagihan tanpa transaksi.
+    const transactionAmount = Number(billData?.transaction?.amount);
+    const detailAmount =
       billData?.details?.reduce(
         (sum, item) => sum + Number(item.amount || 0),
         0,
       ) || 0;
+    const amount =
+      Number.isFinite(transactionAmount) && transactionAmount > 0
+        ? transactionAmount
+        : detailAmount;
     return amount > 0 ? amount : 0.01;
   }, [billData]);
 

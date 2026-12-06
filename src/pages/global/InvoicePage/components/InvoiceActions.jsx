@@ -86,10 +86,10 @@ const InvoiceActions = ({
         const res = await UBilling.getCooperativeBanks();
         if (!active) return;
         if (res.data?.status && Array.isArray(res.data.data)) {
+          // Rekening tujuan harus dipilih eksplisit oleh anggota. Jangan
+          // memilih rekening pertama secara diam-diam; handleSubmitProof
+          // menolak pengiriman selama belum ada pilihan yang valid.
           setBankAccounts(res.data.data);
-          if (res.data.data.length > 0) {
-            setSelectedBankId(res.data.data[0].id);
-          }
         } else throw new Error("Invalid bank response");
       } catch (err) {
         console.error("Gagal memuat rekening koperasi:", err);

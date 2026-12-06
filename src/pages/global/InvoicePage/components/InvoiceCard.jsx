@@ -8,6 +8,12 @@ import {
 import { motion } from "framer-motion";
 
 const InvoiceCard = ({ billData, totalAmount, isPaid }) => {
+  const principalAmount = (billData?.details || []).reduce(
+    (sum, item) => sum + Number(item.amount || 0),
+    0,
+  );
+  const adminFee = Math.max(0, Number(totalAmount || 0) - principalAmount);
+
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
@@ -177,6 +183,18 @@ const InvoiceCard = ({ billData, totalAmount, isPaid }) => {
                 >
                   <FaRegFileAlt size={80} />
                 </div>
+                {adminFee > 0 && principalAmount > 0 && (
+                  <div className="mb-3">
+                    <div className="d-flex justify-content-between text-muted small mb-1">
+                      <span>Subtotal</span>
+                      <span>Rp {principalAmount.toLocaleString("id-ID")}</span>
+                    </div>
+                    <div className="d-flex justify-content-between text-muted small">
+                      <span>Biaya Admin</span>
+                      <span>Rp {adminFee.toLocaleString("id-ID")}</span>
+                    </div>
+                  </div>
+                )}
                 <p className="text-muted mb-2 fw-bold small text-uppercase ls-1">
                   Total Pembayaran
                 </p>

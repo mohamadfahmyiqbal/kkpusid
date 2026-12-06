@@ -9,8 +9,6 @@ import {
 
 const SetoranPaymentSummary = ({
   selectedTagihan,
-  flexibleAmount,
-  setFlexibleAmount,
   handleProsesSetoran,
   submitting,
   paymentMethods = [],
@@ -29,14 +27,6 @@ const SetoranPaymentSummary = ({
     const parsed = Number.parseFloat(selectedTagihan.amount);
     return Number.isFinite(parsed) ? parsed : 0;
   }, [selectedTagihan]);
-
-  const enteredAmount = useMemo(() => {
-    const parsed = Number.parseFloat(flexibleAmount);
-    return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
-  }, [flexibleAmount]);
-
-  const enteredDiffersFromBill =
-    enteredAmount !== null && enteredAmount !== billAmount;
 
   const selectedMethod = useMemo(
     () => paymentMethods.find((method) => method.paymentType === selectedPaymentType) || null,
@@ -89,24 +79,25 @@ const SetoranPaymentSummary = ({
                 <Form.Label className="fw-bold text-dark small d-flex justify-content-between">
                   Nominal Setoran
                   <span className="text-primary fw-medium">
-                    Min. Rp {formatCurrency(selectedTagihan.amount)}
+                    Sesuai tagihan
                   </span>
                 </Form.Label>
                 <div className="input-group input-group-lg shadow-sm rounded-3 overflow-hidden border">
                   <span className="input-group-text bg-light border-0 fw-bold text-secondary">
                     Rp
                   </span>
-                  <Form.Control
-                    type="number"
-                    value={flexibleAmount}
-                    onChange={(e) => setFlexibleAmount(e.target.value)}
-                    min={selectedTagihan.amount}
-                    className="border-0 fw-bold text-dark fs-5 shadow-none"
+                  <div
+                    className="form-control border-0 fw-bold text-dark fs-5 bg-white d-flex align-items-center"
                     style={{ paddingLeft: "10px" }}
-                  />
+                    aria-label="Nominal Setoran"
+                    data-testid="setoran-nominal"
+                  >
+                    {formatCurrency(billAmount)}
+                  </div>
                 </div>
                 <Form.Text className="text-muted small mt-2 d-block">
-                  Tagihan akan dibuat sebesar nominal tagihan yang dipilih.
+                  Tagihan dibuat sebesar nominal tagihan yang dipilih dan tidak
+                  dapat diubah dari halaman ini.
                 </Form.Text>
               </Form.Group>
 
@@ -182,9 +173,9 @@ const SetoranPaymentSummary = ({
                     Rp {formatCurrency(totalAmount)}
                   </h4>
                 </div>
-                {enteredDiffersFromBill && (
+                {paymentMethodsError && !selectedPaymentType && (
                   <div className="small text-muted mt-2">
-                    Total dihitung dari nominal tagihan.
+                    Biaya admin, jika ada, mengikuti konfigurasi backend.
                   </div>
                 )}
               </div>

@@ -69,7 +69,6 @@ const SetoranTabungan = () => {
   const [error, setError] = useState(null);
   const [showInvoice, setShowInvoice] = useState(false);
   const [invoiceData, setInvoiceData] = useState(null);
-  const [flexibleAmount, setFlexibleAmount] = useState("");
   const [paymentMethods, setPaymentMethods] = useState([]);
   const [paymentMethodsLoading, setPaymentMethodsLoading] = useState(true);
   const [paymentMethodsError, setPaymentMethodsError] = useState(false);
@@ -196,15 +195,15 @@ const SetoranTabungan = () => {
 
   const handleSelectTagihan = useCallback((tagihan) => {
     setSelectedTagihan(tagihan);
-    setFlexibleAmount(tagihan.amount.toString());
   }, []);
 
   const handleProsesSetoran = async () => {
     if (!selectedTagihan) return;
 
-    const paymentAmount = flexibleAmount
-      ? Number.parseFloat(flexibleAmount)
-      : Number.parseFloat(selectedTagihan.amount);
+    // `prepareBillItems` membangun tagihan TABUNGAN_DEPOSIT dari amount
+    // BillItem terpilih dan mengabaikan `amount` kiriman. Jangan tampilkan
+    // nominal yang dapat diedit seolah-olah memengaruhi tagihan.
+    const paymentAmount = Number.parseFloat(selectedTagihan.amount);
 
     if (!Number.isFinite(paymentAmount) || paymentAmount <= 0) {
       setError("Nominal setoran tidak valid.");
@@ -348,8 +347,6 @@ const SetoranTabungan = () => {
                 <motion.div variants={cardVariants} className="position-sticky" style={{ top: '2rem' }}>
                   <SetoranPaymentSummary
                     selectedTagihan={selectedTagihan}
-                    flexibleAmount={flexibleAmount}
-                    setFlexibleAmount={setFlexibleAmount}
                     handleProsesSetoran={handleProsesSetoran}
                     submitting={submitting}
                     paymentMethods={paymentMethods}
