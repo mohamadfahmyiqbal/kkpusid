@@ -1205,6 +1205,22 @@ async function measure(page, routeDef, navToken) {
       const pageHeaders = Array.from(
         document.querySelectorAll(".page-header"),
       ).filter(isVisible);
+      const header = pageHeaders[0];
+      const rect = (el) => {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { x: r.x, y: r.y, width: r.width, height: r.height };
+      };
+      const nav = header?.querySelector('nav[aria-label="breadcrumb"]');
+      const back = header?.querySelector(".back-button");
+      const breadcrumbButtons = Array.from(nav?.querySelectorAll("button") || []);
+      const sibling = header?.nextElementSibling;
+      const headerGeometry = {
+        header: rect(header), breadcrumb: rect(nav), back: rect(back),
+        breadcrumbButtons: breadcrumbButtons.map((button) => ({ text: button.innerText, ...rect(button) })),
+        main: rect(main), content: rect(sibling),
+        title: rect(main?.querySelector("h1")),
+      };
 
       const spinners = Array.from(
         document.querySelectorAll(spinnerSelector),
@@ -1265,6 +1281,7 @@ async function measure(page, routeDef, navToken) {
       }
 
       return {
+        headerGeometry,
         route: routeName,
         url: window.location.href,
         routeTokenMatched: urlToken === expectedToken,
