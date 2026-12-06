@@ -25,6 +25,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import http from "node:http";
 import { chromium, firefox, webkit } from "playwright";
 
 const BASE_URL = process.env.BASE_URL || "http://localhost:5000";
@@ -33,6 +34,7 @@ const OUT_DIR =
   path.join(os.tmpdir(), "kkpusid-visual-matrix");
 const SCREENSHOT_DIR = OUT_DIR;
 const REPORT_FILE = path.join(OUT_DIR, "report.json");
+const RESULTS_FILE = path.join(OUT_DIR, "results.jsonl");
 
 const JWT_HEADER = { alg: "none", typ: "JWT", ver: "1.0" };
 const TTL_MS = 24 * 60 * 60 * 1000;
@@ -897,6 +899,11 @@ async function installApiMock(context) {
   });
 }
 
+async function installIsolation(context) {
+  await context.routeWebSocket(/.*/, (socket) => socket.close());
+  await installApiMock(context);
+}
+
 /* -------------------------------------------------------------------------- */
 /* Route definitions                                                          */
 /* -------------------------------------------------------------------------- */
@@ -1049,6 +1056,27 @@ const ROUTES = [
     root: 'h1:has-text("Syarat & Ketentuan")',
   },
 ];
+
+// Additional registered authenticated routes, preserving the specialized
+// fixtures above when available. A shared layout marker is not proof that a
+// page's data-dependent content successfully rendered.
+const AUTHENTICATED_ROUTES = [
+  "accountPage", "registrationPage", "registrationFormDetail", "registrationSummary",
+  "resignationCheck", "detailPendaftaranAnggota", "dashboard", "notificationPage",
+  "notificationDetailPage", "billingPage", "invoicePage", "transactionDetailPage",
+  "receiptPage", "articleDetail", "termination_progress", "investasiPage",
+  "investasiHalal", "detailSukuk", "pendanaanSyariah", "formPendanaanSyariah",
+  "jualBeliPage", "formPengajuanTransaksi", "pelunasanPage", "programPage",
+  "formPengajuanPinjaman", "arisanPage", "arisanJoinPage", "arisanConfirmationPage",
+  "formPengajuanArisan", "simpananDetailSaldo", "simpananPage", "penarikanSimpananPage",
+  "tabunganPage", "formPengajuanTabungan", "detailTabungan", "setoranTabungan",
+  "penarikanTabunganPage", "trainingPage", "detailMateri", "evaluasi", "ranking", "bacaMateri",
+];
+for (const name of AUTHENTICATED_ROUTES) {
+  if (!ROUTES.some((route) => route.name === name)) {
+    ROUTES.push({ name, payload: { page: name }, root: "#main-content" });
+  }
+}
 
 const VIEWPORTS = [
   { width: 375, height: 812 },
@@ -1307,6 +1335,37 @@ async function main() {
   if (!["localhost", "127.0.0.1", "[::1]"].includes(base.hostname)) {
     throw new Error("BASE_URL must point to a local test server");
   }
+  if (process.env.VM_ISOLATION_TEST === "1") {
+    let hits = 0;
+    const server = http.createServer((_req, res) => { hits++; res.end("unexpected"); });
+    server.on("upgrade", (_req, socket) => { hits++; socket.destroy(); });
+    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const browser = await launchBrowser(BROWSERS[0]);
+    try {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      await installIsolation(context);
+      const page = await context.newPage();
+      const port = server.address().port;
+      await page.setContent("<html><body>Isolation test</body></html>");
+      const result = await page.evaluate(async (port) => {
+        const httpBlocked = await fetch(`http://127.0.0.1:${port}/probe`).then(() => false, () => true);
+        const wsBlocked = await new Promise((resolve) => {
+          const ws = new WebSocket(`ws://127.0.0.1:${port}/probe`);
+          ws.onopen = () => resolve(false);
+          ws.onclose = () => resolve(true);
+          ws.onerror = () => resolve(true);
+        });
+        return { httpBlocked, wsBlocked };
+      }, port);
+      await context.close();
+      console.log(JSON.stringify({ ...result, serverHits: hits }));
+      if (!result.httpBlocked || !result.wsBlocked || hits !== 0) throw new Error("Isolation self-test failed");
+    } finally {
+      await browser.close();
+      await new Promise((resolve) => server.close(resolve));
+    }
+    return;
+  }
   fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
 
   const selectedBrowsers = parseList(
@@ -1334,6 +1393,10 @@ async function main() {
 
   const token = authToken();
   const records = [];
+  const recordResult = (record) => {
+    records.push(record);
+    fs.appendFileSync(RESULTS_FILE, `${JSON.stringify(record)}\n`);
+  };
   const startedAt = new Date().toISOString();
 
   for (const engine of browsers) {
@@ -1344,7 +1407,7 @@ async function main() {
       console.error(`[${engine.name}] failed to launch: ${err.message}`);
       for (const routeDef of routes) {
         for (const viewport of selectedViewports) {
-          records.push({
+          recordResult({
             browser: engine.name,
             width: viewport.width,
             height: viewport.height,
@@ -1365,6 +1428,8 @@ async function main() {
         serviceWorkers: "block",
       });
 
+      await installIsolation(context);
+
       // Auth/session injection happens before any app script runs.
       await context.addInitScript(
         ({ tokenValue, profile }) => {
@@ -1378,8 +1443,6 @@ async function main() {
         },
         { tokenValue: token, profile: PROFILE.data },
       );
-
-      await installApiMock(context);
 
       const page = await context.newPage();
       page.setDefaultTimeout(20000);
@@ -1451,7 +1514,7 @@ async function main() {
           record.error = String(err && err.message ? err.message : err);
         }
 
-        records.push(record);
+        recordResult(record);
 
         const overflow = record.horizontalOverflow ?? "?";
         const h1Flag = record.duplicateHeader ? `h1dup(${record.headerCount})` : `h1=${record.headerCount ?? "?"}`;
