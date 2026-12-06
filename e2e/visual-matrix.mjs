@@ -1513,6 +1513,15 @@ async function main() {
               return { x: Math.round(r.x), y: Math.round(r.y), width: Math.round(r.width), right: Math.round(r.right) };
             }));
           }
+          if (process.env.VM_TITLE_CHECK === "1" && routeDef.name === "accountPage") {
+            record.titleNavigation = [{ url: page.url(), title: await page.title() }];
+            await page.locator('.page-header nav[aria-label="breadcrumb"] button').first().click();
+            await page.waitForTimeout(500);
+            record.titleNavigation.push({ url: page.url(), title: await page.title() });
+            await page.goBack({ waitUntil: "domcontentloaded" });
+            await page.waitForTimeout(500);
+            record.titleNavigation.push({ url: page.url(), title: await page.title() });
+          }
           if (process.env.VM_NOTIFICATION_CHECK === "1" && routeDef.name === "accountPage") {
             const trigger = page.getByRole("button", { name: "Notifikasi", exact: true });
             await trigger.click();
