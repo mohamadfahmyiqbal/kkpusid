@@ -35,6 +35,14 @@ async function flush() {
 afterEach(() => vi.restoreAllMocks());
 
 describe("service worker update lifecycle", () => {
+  test("keeps an update waiting until the user requests activation", async () => {
+    const { page, registration } = setup();
+    const waiting = { postMessage: vi.fn() };
+    registration.waiting = waiting;
+    page.dispatchEvent(new Event("load"));
+    await flush();
+    expect(waiting.postMessage).not.toHaveBeenCalled();
+  });
   test("does not reload on initial installation (no prior controller)", async () => {
     // First install: controller is null before and after, so no reload.
     const { page, serviceWorker } = setup({ controlled: false });
@@ -89,14 +97,14 @@ describe("service worker update lifecycle", () => {
     expect(page.caches.delete).not.toHaveBeenCalled();
   });
 
-  test("sends SKIP_WAITING to a waiting worker and to one that finishes installing", async () => {
+  test("does not automatically activate a waiting or newly installed worker", async () => {
     const { page, serviceWorker, registration } = setup();
     const waiting = { postMessage: vi.fn() };
     registration.waiting = waiting;
     page.dispatchEvent(new Event("load"));
     await flush();
     // A waiting worker that existed before load → activated immediately.
-    expect(waiting.postMessage).toHaveBeenCalledWith({ type: "SKIP_WAITING" });
+    expect(waiting.postMessage).not.toHaveBeenCalled();
 
     // A new worker that finishes installing → activateWaitingWorker is called again.
     const installing = new EventTarget();
@@ -108,7 +116,7 @@ describe("service worker update lifecycle", () => {
     registration.dispatchEvent(new Event("updatefound"));
     installing.state = "installed";
     installing.dispatchEvent(new Event("statechange"));
-    expect(waiting2.postMessage).toHaveBeenCalledWith({ type: "SKIP_WAITING" });
+    expect(waiting2.postMessage).not.toHaveBeenCalled();
   });
 
   test("does not activate a waiting worker on first installation (no controller yet)", async () => {

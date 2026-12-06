@@ -5,8 +5,7 @@
  *  1. On load and each time the tab returns to the foreground, the registration
  *     is told to check for a new worker via registration.update().
  *  2. When a new worker finishes installing it enters the "waiting" state.
- *  3. activateWaitingWorker posts SKIP_WAITING to the waiting worker.
- *     The worker calls self.skipWaiting() and takes over.
+ *  3. The update notification asks the user before activating the waiting worker.
  *  4. The controllerchange event fires. If the page has no unfinished form
  *     submissions we reload once so the new assets are served.
  *
@@ -63,39 +62,17 @@ export function registerServiceWorker({
 
   page.addEventListener('load', () => {
     serviceWorker.register('/sw.js').then((registration) => {
-      const activateWaitingWorker = () => {
-        // Only activate when there is a waiting worker AND there is already an
-        // active controller (i.e. this is an update, not a first install).
-        if (serviceWorker.controller && registration.waiting) {
-          registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-        }
-      };
-
-      const watchInstallingWorker = () => {
-        const worker = registration.installing;
-        if (!worker) return;
-        worker.addEventListener('statechange', () => {
-          if (worker.state === 'installed') activateWaitingWorker();
-        });
-      };
-
       const checkForUpdate = () => {
         registration.update().catch((err) => {
           console.error('Pemeriksaan update Service Worker gagal:', err);
         });
       };
 
-      // Check now and whenever a new worker starts installing.
-      registration.addEventListener('updatefound', watchInstallingWorker);
-      watchInstallingWorker();
-      // Activate any worker that was already waiting before this page loaded.
-      activateWaitingWorker();
       checkForUpdate();
 
       // Re-check each time the tab returns to the foreground.
       documentRef.addEventListener('visibilitychange', () => {
         if (documentRef.visibilityState === 'visible') {
-          activateWaitingWorker();
           checkForUpdate();
         }
       });

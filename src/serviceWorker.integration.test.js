@@ -61,8 +61,9 @@ describe('two-version update lifecycle', () => {
     v2.state = 'installed';
     v2.dispatchEvent(new Event('statechange'));
 
-    // The registration module should have sent SKIP_WAITING to v2.
-    expect(v2.postMessage).toHaveBeenCalledWith({ type: 'SKIP_WAITING' });
+    // Activation is user initiated by the update notification, not registration.
+    expect(v2.postMessage).not.toHaveBeenCalled();
+    v2.postMessage({ type: 'SKIP_WAITING' });
 
     // Worker activates; browser fires controllerchange.
     sw.controller = {};
