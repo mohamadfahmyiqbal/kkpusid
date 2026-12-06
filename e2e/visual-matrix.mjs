@@ -1505,6 +1505,22 @@ async function main() {
           const { rootFound, spinnerGone } = await settleRoute(page, routeDef);
           const measured = await measure(page, routeDef, navToken);
           Object.assign(record, measured, { rootFound, spinnerGone });
+          if (process.env.VM_NOTIFICATION_CHECK === "1" && routeDef.name === "accountPage") {
+            const trigger = page.getByRole("button", { name: "Notifikasi", exact: true });
+            await trigger.click();
+            const panel = page.getByRole("region", { name: "Daftar notifikasi" });
+            await panel.waitFor({ state: "visible" });
+            record.notification = await panel.evaluate((el) => {
+              const r = el.getBoundingClientRect();
+              const list = el.querySelector(".nd-list");
+              return { visible: r.width > 0 && r.height > 0, contained: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, listScrollHeight: list.scrollHeight, listClientHeight: list.clientHeight, overflowY: getComputedStyle(list).overflowY };
+            });
+            await page.keyboard.press("Escape");
+            record.notification.escapeDismissed = !(await panel.isVisible());
+            await trigger.click();
+            await page.mouse.click(2, viewport.height - 2);
+            record.notification.outsideDismissed = !(await panel.isVisible());
+          }
           if (AUTHENTICATED_ROUTES.includes(routeDef.name) && routeDef.name !== "dashboard") {
             const back = page.locator(".page-header .back-button");
             if (await back.count()) {
