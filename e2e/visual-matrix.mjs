@@ -96,6 +96,7 @@ const PROFILE = {
     email: "budi.santoso@example.com",
     phone_number: "000000000000",
     nik_ktp: "0000000000000000",
+    nik: "0000000000000000",
     address: "Synthetic test address",
     member_no: "AGT-0001",
     member_code: "AGT-0001",
@@ -674,6 +675,7 @@ function jsonResponse(request, body, status = 200) {
 function isApiRequest(url) {
   try {
     const u = new URL(url);
+    if (u.hostname === "api.kkpus.id") return true;
     // Backend origin used by src/utils/api/common.js.
     if (u.port === "3445") return true;
     // Only the backend's own /api prefix counts. Source modules live under
