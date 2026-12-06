@@ -110,6 +110,11 @@ const PageTitle = ({
                     background: "none",
                     verticalAlign: "baseline",
                     color: "#2563eb",
+                    minHeight: "44px",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    textAlign: "left",
+                    overflowWrap: "anywhere",
                   }}
                   onClick={() => navigate(crumb.path)}
                 >
