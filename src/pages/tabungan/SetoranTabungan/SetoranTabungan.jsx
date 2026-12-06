@@ -19,9 +19,18 @@ import SetoranAccountSummary from "./components/SetoranAccountSummary";
 import SetoranTagihanList from "./components/SetoranTagihanList";
 import SetoranPaymentSummary from "./components/SetoranPaymentSummary";
 import Alert from "../../../components/ui/SwalAlert";
+import UBilling from "../../../utils/api/UBilling";
+import {
+  MANUAL_TRANSFER_PAYMENT_TYPE,
+  normalizePaymentMethods,
+} from "../../../utils/paymentFee";
 
 
 // Product configurations
+// Batas tunggu master biaya; setelah lewat, pakai fallback transfer manual
+// agar pembuatan tagihan tidak tertahan oleh endpoint yang tidak merespons.
+const PAYMENT_MASTER_TIMEOUT_MS = 10000;
+
 const TABUNGAN_CONFIG = {
   haji: {
     label: "Tabungan Haji",
@@ -61,6 +70,11 @@ const SetoranTabungan = () => {
   const [showInvoice, setShowInvoice] = useState(false);
   const [invoiceData, setInvoiceData] = useState(null);
   const [flexibleAmount, setFlexibleAmount] = useState("");
+  const [paymentMethods, setPaymentMethods] = useState([]);
+  const [paymentMethodsLoading, setPaymentMethodsLoading] = useState(true);
+  const [paymentMethodsError, setPaymentMethodsError] = useState(false);
+  const [paymentMethodsAttempt, setPaymentMethodsAttempt] = useState(0);
+  const [selectedPaymentType, setSelectedPaymentType] = useState("");
 
   const productConfig = TABUNGAN_CONFIG[productType] || TABUNGAN_CONFIG.haji;
 
@@ -119,6 +133,55 @@ const SetoranTabungan = () => {
     fetchData();
   }, []);
 
+  // Muat master metode pembayaran dari konfigurasi biaya backend.
+  useEffect(() => {
+    let active = true;
+
+    const fetchPaymentMethods = async () => {
+      let timeoutId;
+      try {
+        setPaymentMethodsLoading(true);
+        setPaymentMethodsError(false);
+        const timeout = new Promise((_, reject) => {
+          timeoutId = setTimeout(
+            () => reject(new Error("Payment method request timed out.")),
+            PAYMENT_MASTER_TIMEOUT_MS
+          );
+        });
+        const response = await Promise.race([
+          UBilling.getPaymentFeeConfigs(),
+          timeout,
+        ]);
+        if (!active) return;
+        setPaymentMethods(normalizePaymentMethods(response?.data));
+      } catch (err) {
+        console.error("Failed to load payment methods:", err);
+        if (active) {
+          setPaymentMethods([]);
+          setPaymentMethodsError(true);
+        }
+      } finally {
+        clearTimeout(timeoutId);
+        if (active) setPaymentMethodsLoading(false);
+      }
+    };
+
+    fetchPaymentMethods();
+    return () => {
+      active = false;
+    };
+  }, [paymentMethodsAttempt]);
+
+  // Buang pilihan lama bila metode tersebut tidak lagi tersedia di master.
+  useEffect(() => {
+    if (paymentMethods.length === 0) return;
+    setSelectedPaymentType((current) =>
+      current && paymentMethods.some((method) => method.paymentType === current)
+        ? current
+        : ""
+    );
+  }, [paymentMethods]);
+
   const formatCurrency = useCallback((value) => {
     return new Intl.NumberFormat("id-ID").format(value);
   }, []);
@@ -139,20 +202,43 @@ const SetoranTabungan = () => {
   const handleProsesSetoran = async () => {
     if (!selectedTagihan) return;
 
+    const paymentAmount = flexibleAmount
+      ? Number.parseFloat(flexibleAmount)
+      : Number.parseFloat(selectedTagihan.amount);
+
+    if (!Number.isFinite(paymentAmount) || paymentAmount <= 0) {
+      setError("Nominal setoran tidak valid.");
+      return;
+    }
+
+    if (paymentMethodsLoading) {
+      setError("Metode pembayaran sedang dimuat. Silakan coba lagi.");
+      return;
+    }
+
+    // Master tersedia: wajib pilih metode. Master gagal/kosong: jangan blokir,
+    // gunakan kanal transfer manual yang memang dipakai backend untuk semua tagihan.
+    const paymentType =
+      paymentMethods.length > 0 ? selectedPaymentType : MANUAL_TRANSFER_PAYMENT_TYPE;
+
+    if (paymentMethods.length > 0 && !paymentType) {
+      setError("Silakan pilih metode pembayaran terlebih dahulu.");
+      return;
+    }
+
     setSubmitting(true);
     setError(null);
 
     try {
       const { default: TabunganService } = await import("../../../services/tabungan.service");
-      const paymentAmount = flexibleAmount ? parseFloat(flexibleAmount) : selectedTagihan.amount;
-      
+
       const paymentData = {
         bill_item_ids: [selectedTagihan.id],
         amount: paymentAmount,
         tx_category: "TABUNGAN_DEPOSIT",
-        payment_method: "BANK_TRANSFER", 
+        payment_type: paymentType,
       };
-      
+
       const response = await TabunganService.processPayment(paymentData);
 
       if (response?.data?.billId) {
@@ -266,6 +352,12 @@ const SetoranTabungan = () => {
                     setFlexibleAmount={setFlexibleAmount}
                     handleProsesSetoran={handleProsesSetoran}
                     submitting={submitting}
+                    paymentMethods={paymentMethods}
+                    paymentMethodsLoading={paymentMethodsLoading}
+                    paymentMethodsError={paymentMethodsError}
+                    selectedPaymentType={selectedPaymentType}
+                    setSelectedPaymentType={setSelectedPaymentType}
+                    onRetryPaymentMethods={() => setPaymentMethodsAttempt((attempt) => attempt + 1)}
                     formatCurrency={formatCurrency}
                     formatDate={formatDate}
                   />
