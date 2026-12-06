@@ -1,6 +1,7 @@
 import React from "react";
 import { Form, Button } from "react-bootstrap";
 import { FaSearch } from "react-icons/fa";
+import SegmentedControl from "../../../../components/ui/SegmentedControl";
 
 export default function NotificationSearchFilter({
   searchInput,
@@ -58,27 +59,21 @@ export default function NotificationSearchFilter({
       </div>
 
       {/* Tabs Status Baca */}
-      <div className="np-tabs-row">
-        <button
-          className={`np-tab-btn ${tabStatus === "all" ? "active" : ""}`}
-          onClick={() => onTabChange("all")}
-        >
-          Semua
-        </button>
-        <button
-          className={`np-tab-btn ${tabStatus === "unread" ? "active" : ""}`}
-          onClick={() => onTabChange("unread")}
-        >
-          Belum Dibaca
-          {unreadCount > 0 && <span className="np-tab-badge">{unreadCount}</span>}
-        </button>
-        <button
-          className={`np-tab-btn ${tabStatus === "read" ? "active" : ""}`}
-          onClick={() => onTabChange("read")}
-        >
-          Sudah Dibaca
-        </button>
-      </div>
+      <SegmentedControl
+        ariaLabel="Filter status baca"
+        variant="segmented"
+        value={tabStatus}
+        onChange={onTabChange}
+        options={[
+          { value: "all", label: "Semua" },
+          {
+            value: "unread",
+            label: "Belum Dibaca",
+            badge: unreadCount > 0 ? unreadCount : undefined,
+          },
+          { value: "read", label: "Sudah Dibaca" },
+        ]}
+      />
     </>
   );
 }

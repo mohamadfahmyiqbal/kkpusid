@@ -147,7 +147,9 @@ const LayoutGlobal = ({ children, pageName: propPageName, title }) => {
       <div
         className="page-wrapper dashboard-page-wrapper d-flex flex-column"
         style={{
-          paddingTop: isDesktop ? "112px" : "64px",
+          paddingTop: isDesktop
+            ? "calc(var(--topbar-height, 64px) + var(--app-nav-height, 48px) + env(safe-area-inset-top, 0px))"
+            : "calc(var(--topbar-height, 56px) + env(safe-area-inset-top, 0px))",
           marginLeft: "0px",
           transition: "padding-top 0.3s ease",
         }}

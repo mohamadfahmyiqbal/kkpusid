@@ -16,6 +16,7 @@ import BillingSidebar from "../components/BillingSidebar";
 import SukarelaForm from "../components/SukarelaForm";
 
 import "./BillingPage.css";
+import SegmentedControl from "../../../../components/ui/SegmentedControl";
 import Alert from "../../../../components/ui/SwalAlert";
 
 
@@ -235,18 +236,27 @@ const BillingPage = ({ decodedToken }) => {
       </div>
 
       {/* ── Tab Navigation ── */}
-      <div className="bp-tabs">
-        {tabs.map((tab) => {
-          const count = tab.badgeKey === "pendingCount" ? pendingCount : tab.badgeKey === "historyCount" ? historyCount : 0;
-          return (
-            <button key={tab.key} className={`bp-tab ${activeTab === tab.key ? "active" : ""}`} onClick={() => setActiveTab(tab.key)}>
-              {tab.icon}
-              {tab.label}
-              {tab.badgeKey && count > 0 && <span className="bp-tab-badge">{count}</span>}
-            </button>
-          );
+      <SegmentedControl
+        ariaLabel="Navigasi tagihan"
+        variant="tabs"
+        className="bp-tabs-segmented"
+        value={activeTab}
+        onChange={setActiveTab}
+        options={tabs.map((tab) => {
+          const count =
+            tab.badgeKey === "pendingCount"
+              ? pendingCount
+              : tab.badgeKey === "historyCount"
+                ? historyCount
+                : 0;
+          return {
+            value: tab.key,
+            label: tab.label,
+            icon: tab.icon,
+            badge: tab.badgeKey && count > 0 ? count : undefined,
+          };
         })}
-      </div>
+      />
 
       {/* ── Main Content ── */}
       <div className="bp-layout">
