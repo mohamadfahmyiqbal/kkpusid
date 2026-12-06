@@ -1503,6 +1503,25 @@ async function main() {
           const { rootFound, spinnerGone } = await settleRoute(page, routeDef);
           const measured = await measure(page, routeDef, navToken);
           Object.assign(record, measured, { rootFound, spinnerGone });
+          if (AUTHENTICATED_ROUTES.includes(routeDef.name) && routeDef.name !== "dashboard") {
+            const back = page.locator(".page-header .back-button");
+            if (await back.count()) {
+              await back.click({ timeout: 5000 });
+              await page.waitForTimeout(300);
+              const destination = await page.evaluate(() => location.pathname);
+              record.backDestination = destination;
+              record.backNavigated = destination !== `/${navToken}`;
+              if (!record.backNavigated) {
+                record.state = "error";
+                record.error = "Back button did not navigate";
+              }
+              await page.goto(url, { waitUntil: "domcontentloaded" });
+              await settleRoute(page, routeDef);
+            } else {
+              record.state = "error";
+              record.error = "Missing back button";
+            }
+          }
           if (!rootFound && !routeDef.splash) {
             record.state = "error";
             record.error = `Expected content marker not found: ${routeDef.root}`;
