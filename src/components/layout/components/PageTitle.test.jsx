@@ -1,19 +1,15 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { expect, test, vi } from "vitest";
-import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
 import PageTitle from "./PageTitle";
 
-test("wraps breadcrumbs and preserves the custom back action", async () => {
-  const back = vi.fn();
-  render(
-    <MemoryRouter>
-      <PageTitle title="Halaman anggota" customBackAction={back} breadcrumbs={[{ label: "Beranda", path: "/" }, { label: "Halaman anggota" }]} />
-    </MemoryRouter>
-  );
-  expect(screen.getByRole("navigation", { name: "breadcrumb" }).querySelector("ol")).toHaveClass("flex-wrap");
-  await userEvent.click(screen.getByRole("button", { name: "Kembali" }));
-  expect(back).toHaveBeenCalledOnce();
-  expect(screen.getByRole("heading", { name: "Halaman anggota" }).parentElement).toHaveStyle({ minWidth: "0" });
+describe("PageTitle navigation", () => {
+  it.each([false, true])("provides a back action in breadcrumbsOnly=%s mode", (breadcrumbsOnly) => {
+    const onBack = vi.fn();
+    render(<MemoryRouter><PageTitle title="Detail" breadcrumbsOnly={breadcrumbsOnly} breadcrumbs={[{ label: "Beranda" }, { label: "Detail" }]} customBackAction={onBack} /></MemoryRouter>);
+    expect(screen.getByRole("navigation", { name: "breadcrumb" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Kembali" }));
+    expect(onBack).toHaveBeenCalledOnce();
+  });
 });

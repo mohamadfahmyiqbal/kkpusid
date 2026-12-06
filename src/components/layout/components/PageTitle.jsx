@@ -142,7 +142,14 @@ const PageTitle = ({
           marginBottom: "20px",
         }}
       >
-        {breadcrumbNav}
+        <div className="d-flex align-items-center gap-2">
+          {showBackButton && (
+            <button type="button" className="btn btn-outline-secondary back-button" onClick={handleBack} aria-label="Kembali" style={{ minWidth: 44, minHeight: 44, flexShrink: 0 }}>
+              <FaArrowLeft size={13} />
+            </button>
+          )}
+          {breadcrumbNav}
+        </div>
       </div>
     );
   }
@@ -163,12 +170,13 @@ const PageTitle = ({
         {/* Back Button */}
         {showBackButton && (
           <button
+            type="button"
             className="btn btn-outline-secondary btn-sm me-3 back-button d-flex align-items-center justify-content-center"
             onClick={handleBack}
             aria-label="Kembali"
             style={{
-              width: "36px",
-              height: "36px",
+              width: "44px",
+              height: "44px",
               borderRadius: "10px",
               border: "1.5px solid #e2e8f0",
               backgroundColor: "#ffffff",
