@@ -22,13 +22,21 @@ const SetoranPaymentSummary = ({
   formatCurrency,
   formatDate,
 }) => {
-  const nominal = useMemo(() => {
+  // Dasar biaya mengikuti kontrak backend: `prepareBillItems` menjumlahkan amount
+  // BillItem terpilih, bukan `amount` kiriman, untuk tx_category TABUNGAN_DEPOSIT.
+  const billAmount = useMemo(() => {
     if (!selectedTagihan) return 0;
-    const entered = Number.parseFloat(flexibleAmount);
-    const billAmount = Number.parseFloat(selectedTagihan.amount);
-    if (Number.isFinite(entered) && entered > 0) return entered;
-    return Number.isFinite(billAmount) ? billAmount : 0;
-  }, [flexibleAmount, selectedTagihan]);
+    const parsed = Number.parseFloat(selectedTagihan.amount);
+    return Number.isFinite(parsed) ? parsed : 0;
+  }, [selectedTagihan]);
+
+  const enteredAmount = useMemo(() => {
+    const parsed = Number.parseFloat(flexibleAmount);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+  }, [flexibleAmount]);
+
+  const enteredDiffersFromBill =
+    enteredAmount !== null && enteredAmount !== billAmount;
 
   const selectedMethod = useMemo(
     () => paymentMethods.find((method) => method.paymentType === selectedPaymentType) || null,
@@ -36,9 +44,9 @@ const SetoranPaymentSummary = ({
   );
 
   const adminFee = selectedMethod
-    ? calculatePaymentFeeAmount(selectedMethod, nominal)
+    ? calculatePaymentFeeAmount(selectedMethod, billAmount)
     : 0;
-  const totalAmount = nominal + adminFee;
+  const totalAmount = billAmount + adminFee;
   const requiresSelection = paymentMethods.length > 0 && !selectedPaymentType;
 
   return (
@@ -98,8 +106,7 @@ const SetoranPaymentSummary = ({
                   />
                 </div>
                 <Form.Text className="text-muted small mt-2 d-block">
-                  Anda dapat menyetor lebih dari nominal tagihan untuk mempercepat
-                  target.
+                  Tagihan akan dibuat sebesar nominal tagihan yang dipilih.
                 </Form.Text>
               </Form.Group>
 
@@ -160,8 +167,8 @@ const SetoranPaymentSummary = ({
 
               <div className="p-3 bg-light rounded-3 mb-4">
                 <div className="d-flex justify-content-between align-items-center small text-muted mb-1">
-                  <span>Nominal setoran</span>
-                  <span>Rp {formatCurrency(nominal)}</span>
+                  <span>Nominal tagihan</span>
+                  <span>Rp {formatCurrency(billAmount)}</span>
                 </div>
                 {adminFee > 0 && (
                   <div className="d-flex justify-content-between align-items-center small text-muted mb-1">
@@ -175,6 +182,11 @@ const SetoranPaymentSummary = ({
                     Rp {formatCurrency(totalAmount)}
                   </h4>
                 </div>
+                {enteredDiffersFromBill && (
+                  <div className="small text-muted mt-2">
+                    Total dihitung dari nominal tagihan.
+                  </div>
+                )}
               </div>
 
               <Button

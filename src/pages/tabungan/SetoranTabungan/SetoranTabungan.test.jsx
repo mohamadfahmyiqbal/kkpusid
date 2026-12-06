@@ -94,6 +94,19 @@ describe("setoran payment method master", () => {
     expect(screen.getByText(/Rp 12\.500/)).toBeInTheDocument();
   });
 
+  it("computes the fee from the bill amount the backend will charge", async () => {
+    await renderAndSelectBill();
+
+    await screen.findByRole("option", { name: /qris/i });
+
+    fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "20000" } });
+    fireEvent.change(screen.getByLabelText("Metode Pembayaran"), { target: { value: "qris" } });
+
+    expect(await screen.findByText("Biaya admin")).toBeInTheDocument();
+    expect(screen.getByText(/Rp 10\.070/)).toBeInTheDocument();
+    expect(screen.getByText(/total dihitung dari nominal tagihan/i)).toBeInTheDocument();
+  });
+
   it("offers retry when the fee master cannot be loaded", async () => {
     UBilling.getPaymentFeeConfigs
       .mockRejectedValueOnce(new Error("offline"))
