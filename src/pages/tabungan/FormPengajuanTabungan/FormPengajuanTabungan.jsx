@@ -257,7 +257,7 @@ const FormPengajuanTabungan = () => {
     <div className="form-pengajuan-page pb-5 px-0">
       <Container fluid className="px-0 mt-4 font-outfit">
         <Form onSubmit={handleSubmit} noValidate>
-          <Row className="g-4">
+          <Row className="g-4 mx-0">
             {/* LEFT COLUMN: Input Fields */}
             <Col lg={7} xl={8}>
               <motion.div
