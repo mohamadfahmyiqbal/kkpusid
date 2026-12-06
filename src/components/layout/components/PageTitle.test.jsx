@@ -12,4 +12,9 @@ describe("PageTitle navigation", () => {
     fireEvent.click(screen.getByRole("button", { name: "Kembali" }));
     expect(onBack).toHaveBeenCalledOnce();
   });
+
+  it("gives breadcrumb links a 44px minimum touch height", () => {
+    render(<MemoryRouter><PageTitle title="Detail" breadcrumbs={[{ label: "Beranda", path: "/home" }, { label: "Detail" }]} /></MemoryRouter>);
+    expect(screen.getByRole("button", { name: "Beranda" }).style.minHeight).toBe("44px");
+  });
 });
