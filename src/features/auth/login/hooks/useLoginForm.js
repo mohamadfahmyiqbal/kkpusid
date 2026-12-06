@@ -53,7 +53,8 @@ export const useLoginForm = () => {
     setPasswordInvalid(false);
 
     const normalizedEmailHp = emailHp.trim();
-    const normalizedPassword = password.trim();
+    // Password TIDAK di-trim: spasi adalah karakter yang sah.
+    const normalizedPassword = password;
 
     if (!normalizedEmailHp || !normalizedPassword) {
       if (!normalizedEmailHp) setEmailHpInvalid(true);
