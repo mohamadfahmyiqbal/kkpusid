@@ -108,22 +108,6 @@ const PelunasanPage = ({ decodedToken }) => {
 
   return (
     <Container fluid className="py-4 px-3 px-md-4 animate-fade-in">
-      {/* Page Header matching BO LayoutGlobal */}
-      <div className="page-header mb-4" style={{ paddingBottom: '16px', borderBottom: '1.5px solid #f1f5f9' }}>
-        <div className="d-flex align-items-center">
-          <div
-            className="rounded-circle d-flex align-items-center justify-content-center me-3 shadow-sm"
-            style={{ width: '48px', height: '48px', backgroundColor: '#eff6ff', color: '#2563eb', flexShrink: 0, border: '1px solid #dbeafe' }}
-          >
-            <MdAccountBalanceWallet size={24} />
-          </div>
-          <div>
-            <h1 className="h4 mb-0 fw-bold" style={{ color: '#02113d', fontSize: '20px' }}>Konfirmasi Pelunasan</h1>
-            <p className="text-muted mb-0 mt-1" style={{ fontSize: '13px' }}>Tinjau dan konfirmasi detail pelunasan pembiayaan Anda</p>
-          </div>
-        </div>
-      </div>
-
       <div>
         <div className="mb-4">
           <Card className="border-0 shadow-sm rounded-4">

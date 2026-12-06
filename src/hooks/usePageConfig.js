@@ -66,6 +66,23 @@ export const usePageConfig = (propPageName, title) => {
     const fullTitle = displayName ? `${baseTitle} - ${displayName}` : baseTitle;
 
     const configs = {
+      detailPendaftaranAnggota: {
+        title: "Pendaftaran Anggota",
+        breadcrumbs: [
+          { label: "Beranda", path: dashboardPath },
+          { label: "Pendaftaran Anggota", path: registrationPagePath },
+          { label: "Detail Pendaftaran" },
+        ],
+      },
+      pelunasanPage: {
+        title: "Konfirmasi Pelunasan",
+        subtitle: "Tinjau dan konfirmasi detail pelunasan pembiayaan Anda",
+        breadcrumbs: [
+          { label: "Beranda", path: dashboardPath },
+          { label: "Jual Beli", path: jualBeliPagePath },
+          { label: "Konfirmasi Pelunasan" },
+        ],
+      },
       registrationPage: {
         title: "Pendaftaran Anggota",
         subtitle: "Ketentuan dan instruksi pendaftaran anggota",
