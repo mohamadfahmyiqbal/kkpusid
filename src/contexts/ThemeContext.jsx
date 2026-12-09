@@ -1,9 +1,12 @@
-import React, { createContext, useContext } from "react";
+import React, { createContext, useContext, useMemo } from "react";
 
 const ThemeContext = createContext({
   theme: "light",
   isDark: false,
   dataTheme: "light",
+  toggleTheme: () => {},
+  setTheme: () => {},
+  systemTheme: "light",
 });
 
 export const useTheme = () => {
@@ -15,15 +18,24 @@ export const useTheme = () => {
 };
 
 export const ThemeProvider = ({ children }) => {
-  const value = {
-    theme: "light",
-    isDark: false,
-    dataTheme: "light",
-  };
-
-  return (
-    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+  const value = useMemo(
+    () => ({
+      theme: "light",
+      isDark: false,
+      dataTheme: "light",
+      toggleTheme: () => {},
+      setTheme: () => {},
+      systemTheme: "light",
+    }),
+    []
   );
+
+  if (typeof document !== "undefined") {
+    document.documentElement.setAttribute("data-theme", "light");
+    document.documentElement.style.colorScheme = "light";
+  }
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };
 
 export default ThemeContext;

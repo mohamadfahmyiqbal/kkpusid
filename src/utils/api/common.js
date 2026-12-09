@@ -17,7 +17,7 @@ const api = axios.create({
 // Interceptor untuk menyisipkan Token JWT di setiap request
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
     if (token) {
       // Format standar Bearer Token
       config.headers.Authorization = `Bearer ${token}`;

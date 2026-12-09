@@ -168,7 +168,7 @@ export default function ProfileInfoCards({ userProfile, onOpenEditModal }) {
       </Card>
 
       {/* 3. Card Data Pendaftaran: Rekening Bank, Pekerjaan, Kontak Darurat */}
-      <Row className="g-4 mb-4">
+<Row className="g-4 mb-4 mx-0">
         {/* Card Rekening Bank */}
         <Col lg={4} md={6} sm={12}>
           <Card className="ap-info-card h-100">

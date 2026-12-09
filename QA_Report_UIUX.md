@@ -314,3 +314,66 @@ Diperiksa: `src/features/auth`, `src/features/dashboard`, `src/pages/**` (login,
 2. **Minggu ini:** ganti elemen klik non-semantik dengan `button`/`a`, tambahkan skip link, dan perbaiki kontras token warna.
 3. **Minggu ini:** hapus `public/dist`, aktifkan lazy loading gambar, dan optimalkan bundle.
 4. **Bulan ini:** migrasikan `App.css` ke token + komponen terdokumentasi, selesaikan dark mode, dan jalankan audit axe/pa11y rutin.
+
+---
+
+## Audit PWA (2026-11-30)
+
+### Temuan PWA
+
+#### [Critical] SW melewati semua request API → fitur offline acak, tidak ada fallback respons
+- Lokasi: `public/sw.js:64-111`, khususnya `:85-87` (`url.pathname.startsWith('/api/')` → `return`).
+- Bukti: Semua request `GET /api/*` dan `/push/*` dilewatkan tanpa intercept. Saat offline, browser gagal segera (tidak ada cache, tidak ada fallback).
+- Dampak: Klaim "bisa offline" tidak terpenuhi pada bagian terpenting aplikasi (finansial). Pengguna mengalami error jaringan mentah tanpa indikasi offline yang teratur.
+- Perbaikan: Tambahkan strategi Network First dengan fallback cache untuk endpoint API yang aman di-cache (mis. tagihan, daftar transaksi, profil), atau setidaknya tanggapi dengan halaman/indikator offline seragam. Jangan dilewatkan sepenuhnya.
+
+#### [High] Tidak ada mekanisme update SW otomatis → pengguna terjebak pada versi lama
+- Lokasi: `src/index.jsx:46-77`, `public/sw.js:44-61`.
+- Bukti: SW terdaftar dan memanggil `reg.update()`, tetapi tidak ada listener `controllerchange`/`reload` pada klien, dan `skipWaiting()` hanya tersisa di dalam `message` handler (`sw.js:267-269`) yang tidak pernah dipanggil aplikasi.
+- Dampak: Setelah deploy baru, pengguna tetap menjalankan SW lama sampai menutup semua tab. Aset build baru tidak di-cache, yang bisa menyebabkan ketidaksesuaian versi JS/CSS vs SW cache.
+- Perbaikan: Panggil `registration.waiting.postMessage({ type: 'SKIP_WAITING' })` saat `reg.update()` menemukan SW baru, dan tambahkan `navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload())` agar halaman muat ulang saat SW baru aktif.
+
+#### [Medium] `cacheFirst` gagal menyimpan aset build (`/assets/*`) → halaman rusak saat offline
+- Lokasi: `public/sw.js:94-97` menentukan strategi, tetapi `STATIC_ASSETS` (`sw.js:6-13`) hanya mencakup root, `index.html`, `manifest.json`, dan 3 ikon. Tidak ada hash asset build (`/assets/*.js`, `/assets/*.css`).
+- Bukti: `cacheFirst(request)` (`sw.js:114-137`) hanya menulis cache jika `networkResponse.ok`; pada saat offline, `fetch` gagal dan mengembalikan `503 Offline`. Karena aset build tidak pernah di-cache saat install, reload offline setelah kunjungan pertama gagal.
+- Dampak: SPA tidak memuat saat offline meski `index.html` tersedia — layar putih/503.
+- Perbaikan: Daftarkan aset build (atau gunakan manifest build dari Vite) ke `STATIC_ASSETS`, atau ganti strategi `/assets/*` menjadi Stale-While-Revalidate agar kunjungan pertama di-cache untuk penggunaan offline berikutnya.
+
+#### [Medium] `theme-color` identik untuk terang dan gelap → tidak ada dukungan dark mode sebenarnya
+- Lokasi: `index.html:29-30`.
+- Bukti: Keduanya `#0d47a1` (biru terang), tidak ada variasi gelap.
+- Dampak: Meta tag browser (address bar pada Chrome mobile) tidak berubah meski pengguna memilih tema gelap; pengalaman tema terputus.
+- Perbaikan: Gunakan `media` query yang benar (terang vs gelap) atau hapus salah satu agar tidak misleading; sekaligus selesaikan implementasi dark mode sebenarnya di `ThemeContext`.
+
+#### [Medium] Notifikasi push tidak memproses aksi pengguna (`explore`/`close` tidak navigate)
+- Lokasi: `public/sw.js:237-263` (`notificationclick`).
+- Bukti: Handler menutup notifikasi tetapi `event.notification.data.url` tidak pernah digunakan untuk navigasi — `clients.matchAll` hanya mencari window dengan URL yang mengandung origin, dan jika tidak ada window yang cocok, `clients.openWindow(targetUrl)` dipanggil. Namun `data.url` diset dalam `push` handler (`sw.js:226`) hanya jika payload valid JSON; payload teks mentah tidak mengatur `data`.
+- Dampak: Pengguna menuk notifikasi, tidak terjadi apa-apa (atau buka tab kosong). Aksi `explore` dan `close` tidak terdaftar sebagai handler terpisah.
+- Perbaikan: Pastikan `data.url` seleset (fallback ke `"/"`), navigate window yang cocok dengan `targetUrl`, dan tangani `event.action === 'explore'` / `'close'` secara eksplisit.
+
+#### [Medium] Push notification terdaftar tanpa kunci VAPID → notifikasi tidak akan pernah terkirim dari server
+- Lokasi: `src/features/auth/hooks/usePushSubscription.js:9`, `src/utils/helper/pushHelper.js:29-34`; `public/sw.js:195-234`.
+- Bukti: Kode memeriksa `PushManager` tetapi tidak ada referensi `VITE_VAPID_PUBLIC_KEY` atau `applicationServerKey` saat `pushManager.subscribe()`. `pushHelper.js` hanya guard API, tidak subscribe sebenarnya.
+- Dampak: Fitur push notifikasi (yang menjadi daya tarik PWA) tidak fungsional — tidak ada langganan yang dapat digunakan server untuk mengirim notifikasi.
+- Perbaikan: Tambahkan `VITE_VAPID_PUBLIC_KEY` ke `.env` dan gunakan sebagai `applicationServerKey` saat subscribe; terima `pushSubscription` di backend dan simpan per pengguna.
+
+#### [Medium] Manifest tidak mencakup `screenshots`/`shortcuts`, dan tidak di-cache oleh SW sebagai asset prioritas
+- Lokasi: `public/manifest.json:1-33`, `public/sw.js:6-13`.
+- Bukti: Manifest memiliki 3 ikon, tanpa `screenshots` (pasang layar untuk prompt install di Play Store-ish), tanpa `shortcuts` (aksi cepat: "Simpanan", "Pembiayaan", "Tagihan"). Manifest ada di `STATIC_ASSETS` tapi tidak ada prioritas khusus.
+- Dampak: Pengalaman "Add to Home Screen" kurang optimal; pengguna tidak dapat langsung buka fitur utama dari layar utama.
+- Perbaikan: Tambahkan `shortcuts` untuk halaman transaksi utama dan `screenshots`; pastikan manifest di-cache terlebih dahulu saat install SW.
+
+### Hal yang sudah baik (PWA)
+
+- SW terdaftar di `src/index.jsx:46-77`, baik produksi maupun development.
+- `public/manifest.json` lengkap: `name`, `short_name`, `description`, `start_url`, `display: "standalone"`, `lang: "id"`, `dir: "ltr"`, 3 ikon (192, 512, maskable).
+- `index.html` sudah punya `apple-touch-icon` berukuran beragam, `mask-icon`, `mobile-web-app-capable`, `apple-mobile-web-app-capable`, `theme-color`, dan preload ikon utama.
+- SW menerapkan caching bertahap (install toleran, activate membersihkan cache lama, navigation fallback ke `index.html` untuk SPA offline).
+- Background sync dan push event sudah ada kerangkanya (`sw.js:182-263`).
+
+### Rekomendasi prioritas PWA
+
+1. **Hari ini:** Tangani request `/api/*` di SW dengan cache-first/fallback agar fitu finansial bisa diakses offline.
+2. **Minggu ini:** Tambahkan mekanisme update SW (`SKIP_WAITING` + `controllerchange` → reload) dan perbaiki `theme-color` dark/light.
+3. **Minggu ini:** Lengkapi `manifest.json` dengan `shortcuts` + `screenshots`; daftarkan aset build ke cache SW.
+4. **Bulan ini:** Aktifkan push dengan VAPID, uji install prompt di Android/iOS, dan verifikasi audit Lighthouse PWA (100/100 target).

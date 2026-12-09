@@ -213,5 +213,5 @@ export const ANIMATION_DURATION = {
 };
 
 export const TOUCH_GESTURES = {
-  SWIPE_THRESHOLD: 50,
+  SWIPE_THRESHOLD: 72,
 };

@@ -30,8 +30,8 @@
 
 .custom-detail-tabs.nav-pills .nav-link.active {
   color: #fff;
-  background: #005a8d;
-  box-shadow: 0 4px 12px rgba(0, 90, 141, 0.2);
+  background: #075985;
+  box-shadow: 0 4px 12px rgba(7, 89, 133, 0.2);
 }
 
 /* Module List Styles */
@@ -76,8 +76,8 @@
 }
 
 .notes-textarea:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
 }
 
 /* Progress Header */

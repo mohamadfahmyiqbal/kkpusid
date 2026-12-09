@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useCallback, useEffect } from "react";
-import { Row, Col } from "react-bootstrap";
+import { Container, Row, Col } from "react-bootstrap";
 import Swal from "sweetalert2";
 import LoadingState from "../../../../components/ui/LoadingState";
 import { useProfile } from "../../../../components/layout/contexts";
@@ -234,7 +234,8 @@ export default function NotificationPage() {
           minHeight="350px"
         />
       ) : (
-        <Row className="g-4">
+        <Container fluid className="px-0">
+        <Row className="g-4 mx-0">
           {/* Kolom Kiri: Notifikasi & Filter */}
           <Col lg={8} md={12}>
             <NotificationSearchFilter
@@ -269,6 +270,7 @@ export default function NotificationPage() {
             />
           </Col>
         </Row>
+        </Container>
       )}
     </div>
   );

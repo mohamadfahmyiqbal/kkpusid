@@ -1,66 +1,64 @@
-import React, { useState, useEffect, memo, useCallback, useRef } from "react";
-import { Card, CardBody, Container, Row, Col,  Button } from "react-bootstrap";
+import React, { useState, useEffect, useCallback, memo } from "react";
+import { Card, CardBody, Container, Row, Col, Button } from "react-bootstrap";
 import UGlobal from "../../../../utils/api/UGlobal";
 import ArticleSkeleton from "./ArticleSkeleton";
 import Alert from "../../../../components/ui/SwalAlert";
 
+const MAX_RETRIES = 3;
+const RETRY_DELAY = 5000;
 
 const ArticleSection = () => {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [retryCount, setRetryCount] = useState(0);
-  const retryTimeoutRef = useRef(null);
 
   const fetchArticles = useCallback(async () => {
+    setError(null);
+    setLoading(true);
     try {
-      setError(null);
       const response = await UGlobal.getLandingArticles();
-      const fetchedArticles = response.data.data || [];
-
-      let formattedArticles = [];
-
-      if (fetchedArticles.length > 0) {
-        formattedArticles = fetchedArticles.map((article) => ({
-          title: article.title || "Judul Artikel",
-          text: article.text || "Deskripsi artikel tidak tersedia.",
-          img: article.img || null,
-        }));
-      }
-
-      setArticles(formattedArticles);
+      const fetchedArticles = response?.data?.data || [];
+      const formatted = fetchedArticles.map((article) => ({
+        title: article?.title || "Judul Artikel",
+        text: article?.text || "Deskripsi artikel tidak tersedia.",
+        img: article?.img || null,
+      }));
+      setArticles(formatted);
       setRetryCount(0);
     } catch (err) {
       console.error("Gagal mengambil data Artikel:", err);
-      setError(err.message || "Terjadi kesalahan saat mengambil data");
+      setError(err?.message || "Terjadi kesalahan saat mengambil data");
       setArticles([]);
-
-      if (retryCount < 3) {
-        retryTimeoutRef.current = setTimeout(() => {
-          setRetryCount((prev) => prev + 1);
-          fetchArticles();
-        }, 5000);
-      }
     } finally {
       setLoading(false);
     }
-  }, [retryCount]);
+  }, []);
 
   useEffect(() => {
     fetchArticles();
-
-    return () => {
-      if (retryTimeoutRef.current) {
-        clearTimeout(retryTimeoutRef.current);
-      }
-    };
   }, [fetchArticles]);
+
+  // Auto-retry with exponential-ish backoff.
+  useEffect(() => {
+    if (retryCount === 0 || retryCount > MAX_RETRIES) return;
+    const timer = setTimeout(() => {
+      fetchArticles();
+      setRetryCount((prev) => prev + 1);
+    }, RETRY_DELAY);
+    return () => clearTimeout(timer);
+  }, [retryCount, fetchArticles]);
+
+  const handleManualRetry = () => {
+    setRetryCount(0);
+    fetchArticles();
+  };
 
   if (loading) {
     return <ArticleSkeleton />;
   }
 
-  if (error && retryCount >= 3) {
+  if (error && retryCount > MAX_RETRIES) {
     return (
       <Container className="py-5">
         <Alert variant="warning" className="text-center">
@@ -68,11 +66,7 @@ const ArticleSection = () => {
           <p>Tidak dapat memuat artikel setelah beberapa percobaan.</p>
           <button
             className="btn btn-warning"
-            onClick={() => {
-              setRetryCount(0);
-              setLoading(true);
-              fetchArticles();
-            }}
+            onClick={handleManualRetry}
           >
             Coba Lagi
           </button>
@@ -91,7 +85,7 @@ const ArticleSection = () => {
       {articles.length === 0 ? (
         <Row className="justify-content-center">
           <Col md={8} className="text-center py-5">
-            <div className="pbs-card-glass p-5">
+            <div className="pbs-card-glass p-3 p-md-5">
               <p className="lead text-white mb-0">
                 Belum ada artikel yang dipublikasikan saat ini.
               </p>
@@ -104,7 +98,7 @@ const ArticleSection = () => {
       ) : (
         <Row className="justify-content-center g-3 g-md-4">
           {articles.map((card, index) => (
-            <Col key={index} xs={6} md={6} lg={4}>
+            <Col key={index} xs={12} md={6} lg={4}>
               <Card className="article-card h-100 shadow-sm border-0">
                 {card.img ? (
                   <div className="article-image-wrapper">
@@ -113,6 +107,8 @@ const ArticleSection = () => {
                       src={card.img}
                       alt={card.title}
                       className="article-image"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                 ) : (
@@ -120,12 +116,14 @@ const ArticleSection = () => {
                     <span className="text-muted">No Image</span>
                   </div>
                 )}
-                <CardBody className="p-4 d-flex flex-column">
+                <CardBody className="p-3 p-md-4 d-flex flex-column">
                   <Card.Title className="fw-bold">{card.title}</Card.Title>
-                  <Card.Text className="flex-grow-1">
-                    {card.text}
-                  </Card.Text>
-                  <a href="#" className="article-btn-link" onClick={(e) => e.preventDefault()}>
+                  <Card.Text className="flex-grow-1">{card.text}</Card.Text>
+                  <a
+                    href="#"
+                    className="article-btn-link"
+                    onClick={(e) => e.preventDefault()}
+                  >
                     Selengkapnya <span>→</span>
                   </a>
                 </CardBody>

@@ -5,7 +5,7 @@ import { formatCurrency } from "./receiptHelpers";
 export default function ReceiptDetailsTable({ receiptData, isWithdrawal, isPendanaanSyariah }) {
   return (
     <div className="table-responsive-custom mb-5">
-      <Table borderless className="align-middle mb-0">
+      <Table borderless className="align-middle mb-0" aria-label="Tabel data">
         <thead>
           <tr className="border-bottom border-2 border-light">
             <th

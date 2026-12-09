@@ -26,6 +26,20 @@
   pointer-events: none;
   z-index: 1;
 }
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .pbs-submit-v2,
+  .pbs-topbar-register-btn,
+  .pbs-forgot-link,
+  [class*="motion"] {
+    animation: none !important;
+    transition: none !important;
+  }
+  .pbs-login-error-alert {
+    animation: none !important;
+  }
+}
 .animate-float {
   animation: floatAnimation 6s ease-in-out infinite;
 }
@@ -48,6 +62,36 @@
   .pbs-login-card-body {
     padding: 30px 20px;
   }
+  .pbs-topbar-wrap {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .pbs-topbar-brand {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .pbs-topbar-brand a {
+    min-width: 0;
+  }
+  .pbs-topbar-brand strong {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pbs-brand-logo {
+    width: 32px;
+  }
+  .pbs-topbar-login {
+    flex-shrink: 0;
+  }
+  /* Mobile: prevent InputGroup text/icon from truncating form-control */
+  .pbs-login-v2 .input-group {
+    flex-wrap: nowrap;
+  }
+  .pbs-login-v2 .input-group > * {
+    min-width: 0;
+  }
 }
 .pbs-login-v2 .form-label {
   color: #475569;
@@ -55,16 +99,21 @@
   font-size: 13px;
   margin-bottom: 8px;
 }
-.pbs-login-v2 .form-control {
-  border-radius: 12px;
-  border: 1.5px solid #e2e8f0;
-  background-color: #f8fafc;
-  padding: 12px 16px;
-  font-size: 14px;
-  color: #1e293b;
-  min-height: 48px;
-  transition: all 0.2s ease;
-}
+ .pbs-login-v2 .form-control::placeholder {
+   color: #64748b;
+   opacity: 1;
+ }
+
+ .pbs-login-v2 .form-control {
+   border-radius: 12px;
+   border: 1.5px solid #e2e8f0;
+   background-color: #f8fafc;
+   padding: 12px 16px;
+   font-size: 14px;
+   color: #1e293b;
+   min-height: 48px;
+   transition: all 0.2s ease;
+ }
 .pbs-login-v2 .form-control:focus {
   border-color: #2563eb;
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
@@ -80,6 +129,8 @@
 .pbs-login-v2 .input-group .form-control {
   border-radius: 0 12px 12px 0;
   border-left: none;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 .pbs-login-v2 .input-group:focus-within .input-group-text {
   border-color: #2563eb;
@@ -136,6 +187,14 @@
   text-decoration: underline;
 }
 
+
+/* Focus-visible indicators (WCAG 2.1 AA) */
+.pbs-login-v2 a:focus-visible,
+.pbs-login-v2 button:focus-visible,
+.pbs-login-v2 .form-control:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
 /* Migrated custom classes from inline styles */
 .pbs-brand-logo {
   width: 42px;
@@ -196,4 +255,8 @@
 }
 .pbs-password-eye-btn {
   border-radius: 0 12px 12px 0 !important;
+}
+
+.pbs-support-card {
+  background-color: rgba(255, 255, 255, 0.05);
 }

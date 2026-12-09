@@ -75,12 +75,40 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   background-color: #f8fafc;
 }
 
 .page-scroll-content {
   flex: 1;
+  min-width: 0;
   overflow-y: auto;
+}
+
+/* 3b. Layout-aware full page states (loading / empty / error) */
+/* LayoutGlobal offsets its main content by the fixed header height. Using
+   100vh for an inner state therefore overflows by that offset. This variable
+   mirrors LayoutGlobal's paddingTop so states fill the space below it. */
+:root {
+  --layout-top-offset: 64px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --layout-top-offset: 112px;
+  }
+}
+
+.page-state-fill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: calc(100vh - var(--layout-top-offset));
+  background-color: #f8fafc;
+  padding: 1.5rem;
+  text-align: center;
 }
 
 /* 4. Typography Utilities */
@@ -98,6 +126,19 @@
 
 .text-xs-custom {
   font-size: 0.75rem !important; /* ~12px */
+}
+
+.text-dark-blue {
+  color: #0f172a !important;
+}
+
+.fw-black {
+  font-weight: 900 !important;
+}
+
+.max-w-md {
+  max-width: 28rem;
+  margin-inline: auto;
 }
 
 /* 5. Decorative Card Circles / Bubbles */

@@ -16,6 +16,8 @@ import { ProfileProvider } from "./components/layout/contexts";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import EnhancedErrorBoundary from "./components/ui/EnhancedErrorBoundary";
 import OfflineIndicator from "./components/pwa/OfflineIndicator";
+import PWAInstallPrompt from "./components/ui/PWAInstallPrompt";
+import UpdateNotification from "./components/ui/UpdateNotification";
 
 // Socket.io
 import { initSocket, registerMember, disconnectSocket } from "./utils/socket";
@@ -29,7 +31,7 @@ import { jwtEncode } from "./utils/helpers";
 const App = () => {
   useEffect(() => {
     // Inisialisasi socket jika user sudah login
-    const token = localStorage.getItem('token');
+    const token = sessionStorage.getItem("token");
     if (token) {
       try {
         const decoded = jwtDecode(token);
@@ -88,7 +90,7 @@ const App = () => {
               text: `Pengajuan pencairan simpanan Anda berhasil disetujui pada tahap (${roleName}).`,
               icon: 'info',
               showCancelButton: true,
-              confirmButtonColor: '#0d6efd',
+              confirmButtonColor: '#2563eb',
               cancelButtonColor: '#6c757d',
               confirmButtonText: 'Cek Detail',
               cancelButtonText: 'Tutup'
@@ -117,7 +119,7 @@ const App = () => {
             text: 'Status pengajuan Anda telah diperbarui oleh pengurus.',
             icon: 'info',
             showCancelButton: true,
-            confirmButtonColor: '#0d6efd',
+            confirmButtonColor: '#2563eb',
             confirmButtonText: 'Cek Sekarang',
             cancelButtonText: 'Tutup'
           }).then((result) => {
@@ -138,7 +140,7 @@ const App = () => {
             text: 'Status permohonan keanggotaan Anda telah diperbarui oleh pengurus.',
             icon: 'success',
             showCancelButton: true,
-            confirmButtonColor: '#0d6efd',
+            confirmButtonColor: '#2563eb',
             confirmButtonText: 'Lihat Detail',
             cancelButtonText: 'Tutup'
           }).then((result) => {
@@ -167,7 +169,7 @@ const App = () => {
               text: data.content || 'Ada pembaruan pada status pengajuan Anda.',
               icon: 'success',
               showCancelButton: true,
-              confirmButtonColor: '#0d6efd',
+              confirmButtonColor: '#2563eb',
               cancelButtonColor: '#6c757d',
               confirmButtonText: 'Lihat Detail',
               cancelButtonText: 'Tutup'
@@ -183,7 +185,7 @@ const App = () => {
               title: data.title || 'Notifikasi Baru',
               text: data.content || '',
               confirmButtonText: 'OK',
-              confirmButtonColor: '#0d6efd'
+              confirmButtonColor: '#2563eb'
             });
           }
         });
@@ -217,7 +219,8 @@ const App = () => {
           />
 
           <OfflineIndicator />
-
+          <PWAInstallPrompt />
+          <UpdateNotification />
           <RouterProvider
             router={routerConfig}
             future={{ v7_startTransition: true }}

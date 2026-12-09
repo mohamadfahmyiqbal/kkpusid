@@ -1,5 +1,7 @@
 @import "./styles/animations.css";
 @import "./styles/utilities.css";
+@import "./styles/form-controls.css";
+@import "./styles/scrollbars.css";
 
 body {
   margin: 0;

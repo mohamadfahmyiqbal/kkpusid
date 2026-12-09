@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import { MdSavings, MdAccountBalanceWallet, MdStars } from "react-icons/md";
 import USimpanan from "../../../../utils/api/USimpanan";
 import InformasiRekeningCard from "../components/InformasiRekeningCard";
+import SegmentedControl from "../../../../components/ui/SegmentedControl";
 import Alert from "../../../../components/ui/SwalAlert";
 ;
 
@@ -11,14 +12,14 @@ import Alert from "../../../../components/ui/SwalAlert";
  */
 const SimpananSkeleton = () => (
   <div className="animate-pulse">
-    <div className="simpanan-tabs-container mb-4 px-2">
+    <div className="simpanan-tabs-container mb-4">
       <div className="d-flex flex-column flex-md-row gap-2 overflow-hidden pb-2 simpanan-scroll-hide">
         {[1, 2, 3].map((i) => (
           <div key={i} className="bg-light rounded-pill simpanan-skeleton-tab" style={{ border: '1px solid #f1f5f9' }} />
         ))}
       </div>
     </div>
-    <div className="px-2">
+    <div>
       <div 
         className="w-100 shadow-sm" 
         style={{ 
@@ -113,26 +114,29 @@ const SimpananPage = ({ decodedToken }) => {
       ) : (
         <>
           {/* Tabs Navigation */}
-          <div className="simpanan-tabs-container mb-4 px-2">
-            <div className="d-flex flex-column flex-md-row gap-2 overflow-auto pb-2 simpanan-scroll-hide">
-              {categories.map((cat) => {
-                const isActive = activeTab.code === cat.product_code;
-                return (
-                  <button
-                    key={cat.product_code}
-                    onClick={() => setActiveTab({ code: cat.product_code, name: cat.product_name })}
-                    className={`simpanan-tab-btn ${isActive ? 'active' : ''}`}
-                  >
-                    {getProductIcon(cat.product_code)}
-                    <span>{cat.product_name}</span>
-                  </button>
-                );
-              })}
-            </div>
+          <div className="mb-4">
+            <SegmentedControl
+              ariaLabel="Kategori simpanan"
+              variant="tabs"
+              value={activeTab.code}
+              onChange={(code) =>
+                setActiveTab({
+                  code,
+                  name:
+                    categories.find((cat) => cat.product_code === code)
+                      ?.product_name || null,
+                })
+              }
+              options={categories.map((cat) => ({
+                value: cat.product_code,
+                label: cat.product_name,
+                icon: getProductIcon(cat.product_code),
+              }))}
+            />
           </div>
 
           {/* Active Content */}
-          <div className="px-2 animate-fade-in">
+          <div className="animate-fade-in">
             {activeTab.code ? (
               <>
                 <InformasiRekeningCard
@@ -194,10 +198,10 @@ const SimpananPage = ({ decodedToken }) => {
         }
 
         .simpanan-tab-btn.active {
-          background: #005a8d;
-          border-color: #005a8d;
+          background: #075985;
+          border-color: #075985;
           color: white;
-          box-shadow: 0 4px 12px rgba(0, 90, 141, 0.2);
+          box-shadow: 0 4px 12px rgba(7, 89, 133, 0.2);
         }
 
         .animate-pulse {

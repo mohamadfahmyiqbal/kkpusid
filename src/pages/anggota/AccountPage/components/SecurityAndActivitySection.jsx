@@ -134,7 +134,7 @@ export default function SecurityAndActivitySection({
       </Row>
 
       {/* 2. Keamanan & Aktivitas (2 Kolom) */}
-      <Row className="g-4 mb-4">
+<Row className="g-4 mb-4 mx-0">
         {/* Keamanan Akun */}
         <Col lg={6} md={12}>
           <div className="ap-security-card text-start">

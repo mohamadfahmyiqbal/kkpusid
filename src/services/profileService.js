@@ -9,6 +9,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || process.env.REACT_APP_
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
   timeout: 10000,
+  withCredentials: true,
   headers: {
     "Content-Type": "application/json",
   },
@@ -17,7 +18,7 @@ const apiClient = axios.create({
 // Request interceptor untuk menambahkan token
 apiClient.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem("authToken") || localStorage.getItem("token");
+    const token = sessionStorage.getItem("authToken") || sessionStorage.getItem("token");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -32,10 +33,10 @@ apiClient.interceptors.request.use(
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    if (error.response?.status === 401 && error.response?.data?.code !== "CURRENT_PASSWORD_INCORRECT") {
       // Token expired atau invalid, redirect ke login
-      localStorage.removeItem("authToken");
-      localStorage.removeItem("token");
+      sessionStorage.removeItem("authToken");
+      sessionStorage.removeItem("token");
       window.location.href = "/login";
     }
     return Promise.reject(error);
@@ -74,6 +75,15 @@ export const profileService = {
    * @param {string} profileData.address - Alamat
    * @returns {Promise} Promise yang resolve dengan data yang diupdate
    */
+  changePassword: async (passwordData) => {
+    try {
+      const response = await apiClient.put("/anggota/profil/password", passwordData);
+      return response.data;
+    } catch (error) {
+      throw new Error(error.response?.data?.message || "Gagal mengubah password. Silakan coba lagi.");
+    }
+  },
+
   updateProfile: async (profileData) => {
     try {
       const response = await apiClient.put("/anggota/profil", profileData);

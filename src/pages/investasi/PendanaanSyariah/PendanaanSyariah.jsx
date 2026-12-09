@@ -71,17 +71,17 @@ const PendanaanSyariah = () => {
     return (
       <LoadingState
         message="Memuat data pendanaan..."
-        minHeight="100vh"
+        minHeight="calc(100vh - var(--layout-top-offset))"
         className="bg-light"
       />
     );
   }
 
   return (
-    <div className="investasi-wrapper pb-5 bg-light min-vh-100">
+    <div className="investasi-wrapper pb-5 bg-light">
      
       <Container fluid className="px-0 mt-4 font-outfit">
-        <Row>
+        <Row className="mx-0">
           <Col lg={12}>
             {error && (
               <Alert variant="danger" className="mb-4 shadow-sm border-0 rounded-4 d-flex align-items-center justify-content-between p-4">
@@ -224,9 +224,9 @@ const PendanaanSyariah = () => {
                   {/* Saldo Display */}
                   <div className="dc-saldo-display mb-4">
                     <div className="small text-white-50 mb-1 fw-medium">Nilai Pembiayaan</div>
-                    <h1 className="fw-bold mb-0 text-white font-outfit" style={{ fontSize: '3rem' }}>
+                    <p className="fw-bold mb-0 text-white font-outfit" style={{ fontSize: 'clamp(1.5rem, 6vw, 3rem)', overflowWrap: 'anywhere' }}>
                       Rp {formatCurrency(pengajuanData?.amount_requested || pengajuanData?.nominal_kredit || 0)}
-                    </h1>
+                    </p>
                   </div>
 
                   {/* Info Details */}

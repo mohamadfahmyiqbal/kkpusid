@@ -7,9 +7,9 @@ class USimpanan {
    * Digunakan untuk sinkronisasi saldo real-time di halaman penarikan.
    * @param {string} category - Contoh: 'SS_SUKARELA' atau 'SW_POKOK'
    */
-  getAccountDetail(params) {
+  getAccountDetail(params, config = {}) {
     // Menyesuaikan dengan backend yang membutuhkan query params 'category'
-    return http.get("/simpanan/account-detail", { params });
+    return http.get("/simpanan/account-detail", { ...config, params });
   }
 
   /**
@@ -17,23 +17,23 @@ class USimpanan {
    * Digunakan untuk list riwayat di bagian bawah PenarikanSimpananPage.
    * @param {Object} params - Contoh: { category: 'SS_SUKARELA' }
    */
-  getWithdrawalHistory(params) {
-    return http.get("/simpanan/penarikan/history", { params });
+  getWithdrawalHistory(params, config = {}) {
+    return http.get("/simpanan/penarikan/history", { ...config, params });
   }
 
   /**
    * Mengambil riwayat transaksi simpanan (General/Setoran)
    * @param {Object} params - { category: "Simpanan Pokok" }
    */
-  getSavingsHistory(params) {
-    return http.get("/simpanan/riwayat", { params });
+  getSavingsHistory(params, config = {}) {
+    return http.get("/simpanan/riwayat", { ...config, params });
   }
 
   /**
    * Mengambil daftar master produk simpanan yang tersedia
    */
-  getProducts() {
-    return http.get("/simpanan/products");
+  getProducts(config = {}) {
+    return http.get("/simpanan/products", config);
   }
 
   /**
@@ -62,6 +62,12 @@ class USimpanan {
     return http.get(`/simpanan/penarikan/detail/${withdrawalId}`);
   }
 
+  /**
+   * Mengambil konfigurasi simpanan (nominal default & minimal)
+   */
+  getConfig() {
+    return http.get("/simpanan/config");
+  }
 }
 
 const uSimpanan = new USimpanan();

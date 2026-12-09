@@ -39,11 +39,10 @@ const SidebarMenuItem = memo(
     if (isDropdown) {
       const activeClass = isActive || isOpen ? "active" : "";
       return (
-        <li className={`${activeClass} ${isDisabled ? "disabled" : ""}`} role="none">
+        <li className={`${activeClass} ${isDisabled ? "disabled" : ""}`}>
           <button
             className={`sidebar-link-btn has-arrow ${activeClass} ${isDisabled ? "disabled" : ""}`}
             aria-expanded={isOpen}
-            aria-haspopup="true"
             aria-label={item.ariaLabel || item.label}
             onClick={(e) => !isDisabled && onDropdownToggle(itemKey, e)}
             type="button"
@@ -80,7 +79,7 @@ const SidebarMenuItem = memo(
     const targetUrl = `/${jwtEncode({ page: item.href })}`;
 
     return (
-      <li className={`${isActive ? "active" : ""} ${isDisabled ? "disabled" : ""}`} role="none">
+      <li className={`${isActive ? "active" : ""} ${isDisabled ? "disabled" : ""}`}>
         {isDisabled ? (
           <button
             className={`sidebar-link-btn disabled`}
@@ -130,6 +129,11 @@ export default function Sidebar({ user, onNavigate, onClose, isDesktop, isSideba
   const location = useLocation();
   const navigate = useNavigate();
   const [openKeys, setOpenKeys] = useState({});
+
+  const closeAndRestoreFocus = () => {
+    document.getElementById("sidebar-toggle")?.focus();
+    onClose();
+  };
 
   const roleId = Number(user?.status_id || 0);
   const isCandidate = roleId === 1;
@@ -253,20 +257,28 @@ export default function Sidebar({ user, onNavigate, onClose, isDesktop, isSideba
     boxShadow: '2px 0 10px rgba(0,0,0,0.05)',
     zIndex: 1100,
     transition: 'left 0.3s ease',
+    visibility: isSidebarOpen ? 'visible' : 'hidden',
     overflowY: 'auto'
   };
 
   return (
     <aside 
+      id="app-sidebar"
       className={`app-sidebar ${isDesktop ? 'sidebar-horizontal' : 'sidebar-vertical'}`} 
-      aria-label="Main menu"
+      aria-hidden={!isDesktop && !isSidebarOpen ? true : undefined}
+      onKeyDown={(event) => {
+        if (!isDesktop && event.key === "Escape") {
+          event.stopPropagation();
+          closeAndRestoreFocus();
+        }
+      }}
       style={sidebarStyle}
     >
       <div className="scroll-sidebar h-100 d-flex flex-column">
         {!isDesktop && (
           <div className="sidebar-brand-box p-4 sidebar-brand-gradient">
             <div className="d-flex align-items-center gap-3" style={{ position: 'relative', zIndex: 2 }}>
-              <img src="/assets/icons/PUSlogo.png" alt="Logo" style={{ height: "48px" }} />
+              <img src="/assets/icons/PUSlogo.png" alt="Logo" style={{ height: "48px" }} loading="lazy" />
               <div className="d-flex flex-column" style={{ lineHeight: 1.1 }}>
                 <span className="fw-bold text-white" style={{ fontSize: 15 }}>Paguyuban Usaha</span>
                 <span style={{ fontSize: 15, color: "#00d9a6", fontWeight: 800 }}>Sukses</span>
@@ -277,8 +289,8 @@ export default function Sidebar({ user, onNavigate, onClose, isDesktop, isSideba
               type="button"
               className="btn btn-link p-0 text-white-50"
               style={{ position: 'absolute', top: 15, right: 15, zIndex: 3 }}
-              onClick={onClose}
-              aria-label="Close sidebar"
+              onClick={closeAndRestoreFocus}
+              aria-label="Tutup sidebar"
             >
               <span style={{ fontSize: 28, lineHeight: 1 }}>×</span>
             </button>
@@ -300,8 +312,8 @@ export default function Sidebar({ user, onNavigate, onClose, isDesktop, isSideba
           </div>
         )}
 
-        <nav className="sidebar-nav flex-grow-1">
-          <ul id="sidebarnav" role="menu" className="list-unstyled">
+        <nav className="sidebar-nav flex-grow-1" aria-label="Menu utama">
+          <ul id="sidebarnav" className="list-unstyled">
             <li className="nav-small-cap">MENU UTAMA</li>
             {menuData.map((item, idx) => (
               <SidebarMenuItem
@@ -327,6 +339,7 @@ export default function Sidebar({ user, onNavigate, onClose, isDesktop, isSideba
               >
                 {user.fotoImg ? (
                   <img 
+                    loading="lazy"
                     src={getFotoSrc(user.fotoImg)} 
                     alt="User" 
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }} 

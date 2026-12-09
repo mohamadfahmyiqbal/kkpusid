@@ -25,6 +25,18 @@ export default function ReceiptPage({ decodedToken }) {
   const [receiptData, setReceiptData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const receiptRef = useRef(null);
+  const [fallbackPdfUrl, setFallbackPdfUrl] = useState(null);
+  const pdfUrls = useRef(new Set());
+  const mounted = useRef(false);
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      pdfUrls.current.forEach((url) => URL.revokeObjectURL(url));
+      pdfUrls.current.clear();
+    };
+  }, []);
 
   const financingId = decodedToken?.financingId;
   const withdrawalId = decodedToken?.withdrawalId;
@@ -32,7 +44,7 @@ export default function ReceiptPage({ decodedToken }) {
 
   const fetchReceiptData = async () => {
     try {
-      const token = localStorage.getItem("token");
+      const token = sessionStorage.getItem("token");
       if (!token) {
         throw new Error("Token tidak ditemukan. Silakan login kembali.");
       }
@@ -93,7 +105,7 @@ export default function ReceiptPage({ decodedToken }) {
           title: "Gagal Memuat Resi",
           text: error.message,
           confirmButtonText: "Kembali",
-          confirmButtonColor: "#dc3545",
+          confirmButtonColor: "#ef4444",
         }).then(() => {
           navigate(`/${jwtEncode({ page: "programPage" })}`);
         });
@@ -135,8 +147,14 @@ export default function ReceiptPage({ decodedToken }) {
       .from(element)
       .outputPdf("bloburl")
       .then((pdfUrl) => {
+        if (!mounted.current) {
+          URL.revokeObjectURL(pdfUrl);
+          return;
+        }
+        pdfUrls.current.add(pdfUrl);
         Swal.close();
-        window.open(pdfUrl, "_blank");
+        const popup = window.open(pdfUrl, "_blank");
+        setFallbackPdfUrl(popup ? null : pdfUrl);
       })
       .catch((err) => {
         Swal.close();
@@ -147,7 +165,7 @@ export default function ReceiptPage({ decodedToken }) {
 
   if (isLoading) {
     return (
-      <div className="d-flex justify-content-center align-items-center vh-100 bg-light">
+      <div className="page-state-fill">
         <div className="text-center">
           <Spinner animation="grow" variant="primary" />
           <p className="mt-3 text-muted fw-semibold">Menyiapkan Resi Anda...</p>
@@ -157,7 +175,13 @@ export default function ReceiptPage({ decodedToken }) {
   }
 
   if (!receiptData) {
-    return null;
+    return (
+      <div className="page-state-fill">
+        <p className="text-muted fw-semibold mb-0">
+          Resi tidak tersedia. Mengalihkan...
+        </p>
+      </div>
+    );
   }
 
   const approvalFlags = receiptData.approval_status || receiptData || {};
@@ -174,6 +198,15 @@ export default function ReceiptPage({ decodedToken }) {
         onPrint={() => window.print()}
         onDownloadPDF={handleDownloadPDF}
       />
+
+      {fallbackPdfUrl && (
+        <div className="alert alert-warning d-print-none" role="status">
+          Popup diblokir. {" "}
+          <a href={fallbackPdfUrl} target="_blank" rel="noopener noreferrer">
+            Buka PDF resi
+          </a>
+        </div>
+      )}
 
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
