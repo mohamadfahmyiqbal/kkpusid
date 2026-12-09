@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { FaSyncAlt } from "react-icons/fa";
+import "./UpdateNotification.css";
 
 /** User-controlled service-worker activation, independent of the current route. */
 export default function UpdateNotification() {
@@ -77,11 +79,25 @@ export default function UpdateNotification() {
 
   if (deferred || (!available && !error)) return null;
   return (
-    <section role="status" aria-live="polite" style={{ position: "fixed", zIndex: 11000, inset: "auto 12px 12px", margin: "auto", maxWidth: 440, background: "white", color: "#14213d", borderRadius: 12, padding: 16, boxShadow: "0 4px 24px #0004" }}>
-      <strong>Versi baru tersedia</strong>
-      <p style={{ margin: "8px 0" }}>{error || "Muat ulang untuk menerapkan pembaruan aplikasi."}</p>
-      <button type="button" onClick={applyUpdate} disabled={updating} style={{ minHeight: 44, padding: "8px 16px" }}>
-        {updating ? "Memperbarui…" : "Muat Ulang"}
+    <section className="k-update-card" role="status" aria-live="polite" aria-label="Pembaruan aplikasi">
+      <span className="k-update-card__icon" aria-hidden="true">
+        <FaSyncAlt />
+      </span>
+      <div className="k-update-card__body">
+        <h2 className="k-update-card__title">Pembaruan tersedia</h2>
+        <p className={`k-update-card__text${error ? " k-update-card__text--error" : ""}`}>
+          {error || "Versi terbaru KKPUS siap digunakan. Perbarui untuk mendapatkan peningkatan dan perbaikan aplikasi."}
+        </p>
+      </div>
+      <button
+        type="button"
+        className="k-update-card__action"
+        onClick={applyUpdate}
+        disabled={updating}
+        aria-busy={updating}
+      >
+        {updating && <span className="k-update-card__spinner" aria-hidden="true" />}
+        {updating ? "Memperbarui…" : "Perbarui Sekarang"}
       </button>
     </section>
   );

@@ -30,21 +30,21 @@ describe("UpdateNotification", () => {
     document.body.appendChild(modal);
     const { worker } = setup();
     await act(async () => {});
-    expect(screen.queryByRole("button", { name: "Muat Ulang" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Perbarui Sekarang" })).toBeNull();
     modal.remove();
-    const button = await screen.findByRole("button", { name: "Muat Ulang" });
+    const button = await screen.findByRole("button", { name: "Perbarui Sekarang" });
     fireEvent.click(button);
     expect(worker.postMessage).toHaveBeenCalledWith({ type: "SKIP_WAITING" });
   });
   it("does not prompt on first install", async () => {
     setup({ controlled: false });
     await act(async () => {});
-    expect(screen.queryByRole("button", { name: "Muat Ulang" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Perbarui Sekarang" })).toBeNull();
   });
 
   it("waits for explicit action and honors the operation guard", async () => {
     const { worker } = setup();
-    const button = await screen.findByRole("button", { name: "Muat Ulang" });
+    const button = await screen.findByRole("button", { name: "Perbarui Sekarang" });
     expect(worker.postMessage).not.toHaveBeenCalled();
     window.__swReloadBlocked = true;
     fireEvent.click(button);
@@ -58,12 +58,12 @@ describe("UpdateNotification", () => {
 
   it("recovers from activation timeout with retry available", async () => {
     const { worker } = setup();
-    const button = await screen.findByRole("button", { name: "Muat Ulang" });
+    const button = await screen.findByRole("button", { name: "Perbarui Sekarang" });
     vi.useFakeTimers();
     fireEvent.click(button);
     act(() => vi.advanceTimersByTime(15000));
     expect(screen.getByText(/Pembaruan belum selesai/)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Muat Ulang" }));
+    fireEvent.click(screen.getByRole("button", { name: "Perbarui Sekarang" }));
     expect(worker.postMessage).toHaveBeenCalledTimes(2);
   });
 
@@ -75,6 +75,6 @@ describe("UpdateNotification", () => {
     act(() => registration.dispatchEvent(new Event("updatefound")));
     registration.waiting = worker;
     act(() => installing.dispatchEvent(new Event("statechange")));
-    await waitFor(() => expect(screen.getByRole("button", { name: "Muat Ulang" })).toBeTruthy());
+    await waitFor(() => expect(screen.getByRole("button", { name: "Perbarui Sekarang" })).toBeTruthy());
   });
 });
