@@ -31,6 +31,10 @@ const Step1PersonalData = ({
   const [regencies, setRegencies] = useState([]);
   const [districts, setDistricts] = useState([]);
   const [villages, setVillages] = useState([]);
+  const [provinceError, setProvinceError] = useState("");
+  const [regencyError, setRegencyError] = useState("");
+  const [districtError, setDistrictError] = useState("");
+  const [villageError, setVillageError] = useState("");
 
   // Focus management for personal data fields
   const {
@@ -46,27 +50,59 @@ const Step1PersonalData = ({
 
   // Load Awal Provinsi
   useEffect(() => {
-    UGlobal.getProvinces().then((res) => {
-      setProvinces(res.data.map((p) => ({ value: p.id, label: p.name })));
-    });
+    UGlobal.getProvinces()
+      .then((res) => {
+        setProvinceError("");
+        setProvinces(res.data.map((p) => ({ value: p.id, label: p.name })));
+      })
+      .catch((err) => {
+        setProvinceError("Gagal memuat daftar provinsi.");
+        console.error("Error loading provinces:", err);
+      });
   }, []);
 
-  // Sync data jika user menekan tombol "Sebelumnya" (Back)
   useEffect(() => {
     if (formData.province_id) {
-      UGlobal.getRegencies(formData.province_id).then((res) =>
-        setRegencies(res.data.map((r) => ({ value: r.id, label: r.name }))),
-      );
+      UGlobal.getRegencies(formData.province_id)
+        .then((res) => {
+          setRegencyError("");
+          setRegencies(res.data.map((r) => ({ value: r.id, label: r.name })));
+        })
+        .catch((err) => {
+          setRegencyError("Gagal memuat daftar kota/kabupaten.");
+          console.error("Error loading regencies:", err);
+        });
+    } else {
+      setRegencies([]);
+      setRegencyError("");
     }
     if (formData.city_id) {
-      UGlobal.getDistricts(formData.city_id).then((res) =>
-        setDistricts(res.data.map((d) => ({ value: d.id, label: d.name }))),
-      );
+      UGlobal.getDistricts(formData.city_id)
+        .then((res) => {
+          setDistrictError("");
+          setDistricts(res.data.map((d) => ({ value: d.id, label: d.name })));
+        })
+        .catch((err) => {
+          setDistrictError("Gagal memuat daftar kecamatan.");
+          console.error("Error loading districts:", err);
+        });
+    } else {
+      setDistricts([]);
+      setDistrictError("");
     }
     if (formData.district_id) {
-      UGlobal.getVillages(formData.district_id).then((res) =>
-        setVillages(res.data.map((v) => ({ value: v.id, label: v.name }))),
-      );
+      UGlobal.getVillages(formData.district_id)
+        .then((res) => {
+          setVillageError("");
+          setVillages(res.data.map((v) => ({ value: v.id, label: v.name })));
+        })
+        .catch((err) => {
+          setVillageError("Gagal memuat daftar kelurahan.");
+          console.error("Error loading villages:", err);
+        });
+    } else {
+      setVillages([]);
+      setVillageError("");
     }
   }, [formData.province_id, formData.city_id, formData.district_id]);
 
@@ -86,6 +122,9 @@ const Step1PersonalData = ({
     setRegencies([]);
     setDistricts([]);
     setVillages([]);
+    setRegencyError("");
+    setDistrictError("");
+    setVillageError("");
   };
 
   const handleRegencySelect = (opt) => {
@@ -99,6 +138,8 @@ const Step1PersonalData = ({
     });
     setDistricts([]);
     setVillages([]);
+    setDistrictError("");
+    setVillageError("");
   };
 
   const handleDistrictSelect = (opt) => {
@@ -109,6 +150,7 @@ const Step1PersonalData = ({
       kelurahan: "",
     });
     setVillages([]);
+    setVillageError("");
   };
 
   const selectStyles = {
@@ -298,6 +340,15 @@ const Step1PersonalData = ({
                 {errors.province_id}
               </div>
             )}
+            {provinceError && (
+              <div
+                id="registration-province_id-fetch-error"
+                className="text-danger small mt-1"
+                role="alert"
+              >
+                {provinceError}
+              </div>
+            )}
           </Col>
           {/* KOTA / KABUPATEN */}
           <Col md={6}>
@@ -329,6 +380,15 @@ const Step1PersonalData = ({
                 role="alert"
               >
                 {errors.city_id}
+              </div>
+            )}
+            {regencyError && (
+              <div
+                id="registration-city_id-fetch-error"
+                className="text-danger small mt-1"
+                role="alert"
+              >
+                {regencyError}
               </div>
             )}
           </Col>
@@ -365,6 +425,15 @@ const Step1PersonalData = ({
                 role="alert"
               >
                 {errors.district_id}
+              </div>
+            )}
+            {districtError && (
+              <div
+                id="registration-district_id-fetch-error"
+                className="text-danger small mt-1"
+                role="alert"
+              >
+                {districtError}
               </div>
             )}
           </Col>
@@ -406,6 +475,15 @@ const Step1PersonalData = ({
                 role="alert"
               >
                 {errors.subdistrict_id}
+              </div>
+            )}
+            {villageError && (
+              <div
+                id="registration-subdistrict_id-fetch-error"
+                className="text-danger small mt-1"
+                role="alert"
+              >
+                {villageError}
               </div>
             )}
           </Col>
