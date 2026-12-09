@@ -1,5 +1,5 @@
 import React, { useCallback } from "react";
-import { Card, Button } from "react-bootstrap";
+import { Card, Button, Row, Col } from "react-bootstrap";
 import { 
   MdChevronRight, 
   MdArticle, 
@@ -16,38 +16,48 @@ const gradients = [
   "linear-gradient(135deg, #f472b6 0%, #db2777 100%)",
 ];
 
-const ArticleItem = React.memo(({ item, index, onReadArticle }) => {
+const ArticleCard = React.memo(({ item, index, onReadArticle }) => {
   const handleClick = useCallback(() => {
     if (onReadArticle) onReadArticle(item.id);
   }, [item.id, onReadArticle]);
 
   return (
-    <button type="button" className="dc-article-row-v2" onClick={handleClick} aria-label={`Baca artikel: ${item.title}`}>
-      <div 
-        className="dc-article-thumb"
-        style={{ background: gradients[index % gradients.length] }}
+    <div className="dc-article-card-wrapper h-100">
+      <button 
+        type="button" 
+        className="dc-article-card h-100 d-flex flex-column" 
+        onClick={handleClick} 
+        aria-label={`Baca artikel: ${item.title}`}
       >
-        <MdArticle size={28} color="white" />
-      </div>
-      
-      <div className="dc-article-body">
-        <div className="d-flex justify-content-between align-items-start mb-1">
-          <h6 className="dc-article-title mb-0">{item.title}</h6>
+        {/* Thumbnail */}
+        <div 
+          className="dc-article-thumb"
+          style={{ background: gradients[index % gradients.length] }}
+        >
+          <MdArticle size={28} color="white" />
         </div>
-        <p className="dc-article-desc mb-2 text-muted">{item.desc}</p>
-        
-        <div className="dc-article-meta d-flex align-items-center gap-3">
-          <div className="d-flex align-items-center gap-1">
-            <MdAccessTime size={14} className="opacity-50" />
-            <span>{item.date}</span>
-          </div>
-          <div className="dc-read-more">
-            <span>Baca Selengkapnya</span>
-            <MdChevronRight size={16} />
+
+        {/* Content */}
+        <div className="dc-article-body flex-grow-1 d-flex flex-column">
+          <h5 className="dc-article-title">{item.title}</h5>
+          <p className="dc-article-desc">{item.desc}</p>
+
+          {/* Footer with meta and action */}
+          <div className="dc-article-footer mt-auto pt-3">
+            <div className="dc-article-meta d-flex align-items-center justify-content-between">
+              <div className="d-flex align-items-center gap-1">
+                <MdAccessTime size={14} className="opacity-50" />
+                <span>{item.date}</span>
+              </div>
+              <div className="dc-read-more d-flex align-items-center gap-1">
+                <span>Baca Selengkapnya</span>
+                <MdChevronRight size={16} />
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </button>
+      </button>
+    </div>
   );
 });
 
@@ -55,6 +65,8 @@ const ArticleItem = React.memo(({ item, index, onReadArticle }) => {
  * Komponen kartu artikel terbaru
  */
 const ArticleCardSection = ({ articleData, onSeeAll, onReadArticle }) => {
+  // Show max 3 articles in 3-column grid
+  const displayData = articleData.slice(0, 3);
 
   return (
     <section className="mb-4 dc-article-section">
@@ -77,23 +89,21 @@ const ArticleCardSection = ({ articleData, onSeeAll, onReadArticle }) => {
         </Button>
       </div>
 
-      <Card className="border-0 shadow-sm dc-card-modern overflow-hidden">
-        <Card.Body className="p-0">
-          {articleData.map((item, i) => (
-            <ArticleItem 
-              key={item.id ?? i} 
+      <Row className="g-4">
+        {displayData.map((item, i) => (
+          <Col xs={12} md={6} lg={4} key={item.id ?? i}>
+            <ArticleCard 
               item={item} 
               index={i} 
               onReadArticle={onReadArticle} 
             />
-          ))}
-        </Card.Body>
-      </Card>
-
+          </Col>
+        ))}
+      </Row>
     </section>
   );
 };
 
-ArticleItem.displayName = "ArticleItem";
+ArticleCard.displayName = "ArticleCard";
 
 export default React.memo(ArticleCardSection);
