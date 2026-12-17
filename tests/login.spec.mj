@@ -1,0 +1,64 @@
+/**
+ * Login E2E Tests - kkpusid
+ */
+
+import { test, expect } from '@playwright/test';
+
+test.use({ storageState: undefined });
+
+test.describe('Login Page', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/auth/login');
+  });
+
+  test('should display login form with branding', async ({ page }) => {
+    await expect(page.getByRole('link', { name: /paguyuban usaha sukses|pus/i })).toBeVisible();
+    await expect(page.getByLabel(/email atau nomor whatsapp/i)).toBeVisible();
+    await expect(page.getByLabel('Password')).toBeVisible();
+    await expect(page.getByRole('button', { name: /masuk/i })).toBeVisible();
+  });
+
+  test('should toggle password visibility', async ({ page }) => {
+    const passwordInput = page.getByLabel('Password');
+    const eyeButton = page.getByRole('button', { name: /eye/i });
+    
+    await expect(passwordInput).toHaveAttribute('type', 'password');
+    await eyeButton.click();
+    await expect(passwordInput).toHaveAttribute('type', 'text');
+    await eyeButton.click();
+    await expect(passwordInput).toHaveAttribute('type', 'password');
+  });
+
+  test('should navigate to register page', async ({ page }) => {
+    await page.getByRole('link', { name: /daftar/i }).click();
+    await expect(page).toHaveURL(/\/auth\/register/);
+  });
+
+  test('should navigate to forgot password page', async ({ page }) => {
+    await page.getByRole('link', { name: /lupa password/i }).click();
+    await expect(page).toHaveURL(/\/auth\/forgot-password/);
+  });
+
+  test('should show validation error for empty fields', async ({ page }) => {
+    await page.click('button[type="submit"]');
+    await expect(page.getByText(/required/i, { timeout: 5000 })).toBeVisible();
+  });
+
+  test('should fail login with invalid credentials', async ({ page }) => {
+    await page.fill('#login-email-phone', 'invalid@test.com');
+    await page.fill('input[type="password"]', 'wrongpassword');
+    await page.click('button[type="submit"]');
+    
+    await expect(page.getByText(/kredensial tidak valid/i, { timeout: 10000 })).toBeVisible();
+  });
+
+  test('should successfully login with valid credentials', async ({ page }) => {
+    await page.fill('#login-email-phone', 'e2e.test@kkpus.id');
+    await page.fill('input[type="password"]', 'P@ssw0rd123!');
+    await page.click('button[type="submit"]');
+    
+    // Wait for navigation to dashboard
+    await page.waitForURL('**/dashboard', { timeout: 15000 });
+    await expect(page).toHaveURL(/\/dashboard/);
+  });
+});

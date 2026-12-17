@@ -1,0 +1,82 @@
+/**
+ * Tabungan (Savings) E2E Tests - kkpusid
+ * Tests for savings account management, deposits, and withdrawals
+ */
+
+import { test, expect } from '@playwright/test';
+
+test.use({ storageState: 'playwright/.auth/user.json' });
+
+test.describe('Tabungan Page', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/tabungan');
+    await expect(page).toHaveURL(/\/tabungan/);
+  });
+
+  test('should display available savings programs', async ({ page }) => {
+    // Check for program options
+    await expect(page.getByRole('link', { name: /simpanan pokok/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /simpanan sukarela/i })).toBeVisible();
+  });
+
+  test('should navigate to setoran tabungan page', async ({ page }) => {
+    const setoranLink = page.getByRole('link', { name: /setoran/ });
+    await expect(setoranLink).toBeVisible();
+    await setoranLink.click();
+    await expect(page).toHaveURL(/\/tabungan/setoran/);
+  });
+
+  test('should navigate to penarikan simpanan page', async ({ page }) => {
+    const penarikanLink = page.getByRole('link', { name: /penarikan/ });
+    await expect(penarikanLink).toBeVisible();
+    await penarikanLink.click();
+    await expect(page).toHaveURL(/\/tabungan/penarikan/);
+  });
+});
+
+test.describe('Setoran Tabungan', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/tabungan/setoran');
+  });
+
+  test('should display setoran form', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: /setoran tabungan/ })).toBeVisible();
+    await expect(page.getByLabel(/nominal setoran/i)).toBeVisible();
+  });
+
+  test('should show validation errors for empty form', async ({ page }) => {
+    await page.click('button[type="submit"]');
+    await expect(page.getByText(/harus diisi/i, { timeout: 5000 })).toBeVisible();
+  });
+
+  test('should navigate to detail tabungan page', async ({ page }) => {
+    const detailLink = page.getByRole('link', { name: /detail tabungan/ });
+    await expect(detailLink).toBeVisible();
+    await detailLink.click();
+    await expect(page).toHaveURL(/\/tabungan/detail/);
+  });
+});
+
+test.describe('Penarikan Simpanan', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/tabungan/penarikan');
+  });
+
+  test('should display penarikan form', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: /penarikan simpanan/ })).toBeVisible();
+    await expect(page.getByLabel(/jumlah penarikan/i)).toBeVisible();
+  });
+
+  test('should show validation error for amount exceeding balance', async ({ page }) => {
+    await page.fill('input[name="amount"]', '9999999999999999999999');
+    await page.click('button[type="submit"]');
+    await expect(page.getByText(/saldo tidak mencukupi/i, { timeout: 5000 })).toBeVisible();
+  });
+
+  test('should navigate to transaction detail page', async ({ page }) => {
+    const detailLink = page.getByRole('link', { name: /detail transaksi penarikan/ });
+    await expect(detailLink).toBeVisible();
+    await detailLink.click();
+    await expect(page).toHaveURL(/\/transaction/detail/);
+  });
+});
