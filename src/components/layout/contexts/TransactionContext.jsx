@@ -19,7 +19,7 @@ export const TransactionProvider = ({ children }) => {
   const socketRef = useRef(null);
 
   const connectTransactionSocket = useCallback(() => {
-    const token = localStorage.getItem("authToken");
+    const token = sessionStorage.getItem("authToken");
     if (!token || socketRef.current?.connected) return;
 
     const socket = io(SOCKET_URL, {

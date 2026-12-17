@@ -96,7 +96,7 @@ export default function FormPengajuanPinjaman() {
   const fetchLoanProducts = useCallback(async () => {
     try {
       const response = await fetch(getApiUrl("program/pinjaman/produk"), {
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+        headers: { Authorization: `Bearer ${sessionStorage.getItem("token")}` },
       });
       const result = await response.json();
       if (result.success) {
@@ -136,9 +136,21 @@ export default function FormPengajuanPinjaman() {
   const validateForm = () => {
     const newErrors = {};
     const nominal = parseInt(formData.nominalPinjaman) || 0;
-    if (nominal < 1000000) newErrors.nominalPinjaman = "Minimal pinjaman Rp 1.000.000";
-    if (nominal > 3000000) newErrors.nominalPinjaman = "Maksimal pinjaman Rp 3.000.000";
-    if (parseInt(formData.termPembayaran) > 3) newErrors.termPembayaran = "Maksimal tenor 3 bulan";
+    
+    // Use selected product's quick_nominals for bounds
+    const minNominal = selectedProduct?.quick_nominals?.length
+      ? Math.min(...selectedProduct.quick_nominals)
+      : 1000000;
+    const maxNominal = selectedProduct?.quick_nominals?.length
+      ? Math.max(...selectedProduct.quick_nominals)
+      : 3000000;
+    const maxTerm = selectedProduct?.quick_tenors?.length
+      ? Math.max(...selectedProduct.quick_tenors)
+      : 3;
+
+    if (nominal < minNominal) newErrors.nominalPinjaman = `Minimal pinjaman Rp ${minNominal.toLocaleString("id-ID")}`;
+    if (nominal > maxNominal) newErrors.nominalPinjaman = `Maksimal pinjaman Rp ${maxNominal.toLocaleString("id-ID")}`;
+    if (parseInt(formData.termPembayaran) > maxTerm) newErrors.termPembayaran = `Maksimal tenor ${maxTerm} bulan`;
     
     if (formData.metodePencairan === "Non Tunai") {
       if (!formData.noRekening) newErrors.noRekening = "Nomor rekening wajib diisi";
@@ -162,10 +174,14 @@ export default function FormPengajuanPinjaman() {
       setFormData((prev) => ({ ...prev, [name]: value.replace(/\D/g, "") }));
     } else if (name === "jenisPinjaman") {
       const product = loanProducts.find((p) => p.name === value);
+      const maxTenor = product?.quick_tenors?.length
+        ? Math.max(...product.quick_tenors)
+        : 3;
+      const tenor = Math.min(product?.default_term || maxTenor, maxTenor);
       setFormData((prev) => ({
         ...prev,
         [name]: value,
-        termPembayaran: Math.min(product?.default_term || 3, 3).toString(),
+        termPembayaran: tenor.toString(),
       }));
     } else {
       setFormData((prev) => ({ ...prev, [name]: value }));
@@ -188,7 +204,7 @@ export default function FormPengajuanPinjaman() {
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
       xhr.open("POST", getApiUrl(`financing/evidence/${financingId}`));
-      xhr.setRequestHeader("Authorization", `Bearer ${localStorage.getItem("token")}`);
+      xhr.setRequestHeader("Authorization", `Bearer ${sessionStorage.getItem("token")}`);
 
       xhr.upload.onprogress = (event) => {
         if (event.lengthComputable) {
@@ -243,7 +259,7 @@ export default function FormPengajuanPinjaman() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
+          Authorization: `Bearer ${sessionStorage.getItem("token")}`,
         },
         body: JSON.stringify(payload),
       });

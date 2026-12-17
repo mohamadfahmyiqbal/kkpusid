@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  Button,
   Card,
   CardBody,
   CardHeader,
@@ -12,7 +11,6 @@ import {
   Spinner,
   Alert,
 } from "react-bootstrap";
-import { FaArrowLeft } from "react-icons/fa";
 import UApproval from "../../utils/UApproval";
 import UAnggota from "../../utils/UAnggota";
 import { jwtEncode } from "../../routes/helpers";
@@ -92,20 +90,6 @@ export default function DetailPendaftaranAnggota() {
 
   return (
     <Container fluid className="py-3">
-      <Row className="border-bottom mb-3 pb-2">
-        <Col xs={12} className="d-flex align-items-center">
-          <Button
-            variant="link"
-            className="p-0 me-2"
-            onClick={() => navigate(-1)}
-            style={{ textDecoration: "none" }}
-          >
-            <FaArrowLeft size={15} color="black" />
-          </Button>
-          <h1 className="fw-bold mb-0">Pendaftaran Anggota</h1>
-        </Col>
-      </Row>
-
       <Row>
         <Col md={12}>
           <Card className="border shadow-sm rounded-4">

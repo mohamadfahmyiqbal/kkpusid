@@ -10,6 +10,7 @@ import React, {
 import { initSocket } from "../../../utils/socket";
 import UBilling from "../../../utils/api/UBilling";
 import UNotification from "../../../utils/api/UNotification";
+import UAuth from "../../../utils/api/UAuth";
 import { jwtDecode } from "jwt-decode";
 
 const ProfileContext = createContext();
@@ -44,9 +45,48 @@ export const ProfileProvider = ({ children }) => {
   const [userData, setUserData] = useState(null);
   const [notifications, setNotifications] = useState([]);
   const [bills, setBills] = useState([]);
-  const [loading, setLoading] = useState(() => !!localStorage.getItem("token"));
+  const [loading, setLoading] = useState(() => !!sessionStorage.getItem("token"));
   const [socketConnected, setSocketConnected] = useState(false);
+  const [error, setError] = useState(null);
   const socketRef = useRef(null);
+  const socketTokenRef = useRef(null);
+  const requestRef = useRef(null);
+  const generationRef = useRef(0);
+
+  const hydrateProfile = useCallback(() => {
+    const token = sessionStorage.getItem("token");
+    if (!token) {
+      setUserData(null);
+      setLoading(false);
+      return;
+    }
+    if (requestRef.current?.token === token) return requestRef.current.promise;
+    const generation = generationRef.current;
+    setLoading(true);
+    setError(null);
+    const isCurrent = () => generationRef.current === generation && sessionStorage.getItem("token") === token;
+    const promise = UAuth.getProfile({ timeout: 10000 }).then((res) => {
+      if (!isCurrent()) return;
+      if (res.data?.success !== true || !res.data.data) throw new Error("Invalid profile response");
+      setUserData(res.data.data);
+    }).catch((err) => {
+      if (!isCurrent()) return;
+      if (err.response?.status === 401 || err.response?.status === 403) {
+        sessionStorage.removeItem("token");
+        localStorage.removeItem("userData");
+        socketRef.current?.disconnect();
+        setSocketConnected(false);
+        setUserData(null);
+      }
+      setError("Gagal memuat data profil. Silakan coba lagi.");
+    }).finally(() => {
+      if (requestRef.current?.promise === promise) requestRef.current = null;
+      if (isCurrent()) setLoading(false);
+      else if (generationRef.current === generation && !sessionStorage.getItem("token")) setLoading(false);
+    });
+    requestRef.current = { token, promise };
+    return promise;
+  }, []);
 
   const fetchBills = useCallback(async () => {
     try {
@@ -62,7 +102,7 @@ export const ProfileProvider = ({ children }) => {
   }, []);
 
   const fetchNotifications = useCallback(async () => {
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
     if (!token) return;
 
     try {
@@ -89,7 +129,7 @@ export const ProfileProvider = ({ children }) => {
   }, []);
 
   const connectSocket = useCallback(() => {
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
 
     if (!token) {
       setUserData(null);
@@ -97,9 +137,7 @@ export const ProfileProvider = ({ children }) => {
       return;
     }
 
-    setLoading(true);
-
-    if (socketRef.current?.connected) {
+    if (socketRef.current?.connected && socketTokenRef.current === token) {
       socketRef.current.emit("profile:request");
       fetchBills();
       fetchNotifications();
@@ -111,6 +149,7 @@ export const ProfileProvider = ({ children }) => {
     }
 
     const socket = initSocket(token);
+    socketTokenRef.current = token;
 
     const registerToSocket = () => {
       try {
@@ -138,7 +177,10 @@ export const ProfileProvider = ({ children }) => {
     socket.on("connect", handleConnect);
 
     socket.on("profile:update", (data) => {
+      if (sessionStorage.getItem("token") !== token) return;
+      if (requestRef.current) return;
       setUserData(data);
+      setError(null);
       setLoading(false);
     });
 
@@ -170,7 +212,6 @@ export const ProfileProvider = ({ children }) => {
       } else {
         fetchBills();
       }
-      setLoading(false);
     });
 
     // Listener untuk notifikasi baru (termasuk PAYMENT_SUCCESS)
@@ -192,11 +233,18 @@ export const ProfileProvider = ({ children }) => {
 
     socket.on("connect_error", () => {
       setSocketConnected(false);
-      setLoading(false);
     });
 
+    socket.on("disconnect", () => setSocketConnected(false));
+
     socket.on("auth:fail", () => {
-      localStorage.removeItem("token");
+      if (sessionStorage.getItem("token") !== token) return;
+      generationRef.current += 1;
+      requestRef.current = null;
+      sessionStorage.removeItem("token");
+      localStorage.removeItem("userData");
+      socket.disconnect();
+      setSocketConnected(false);
       setUserData(null);
       setLoading(false);
     });
@@ -206,13 +254,15 @@ export const ProfileProvider = ({ children }) => {
 
   useEffect(() => {
     const handleLoginSync = () => {
-      setLoading(true);
+      generationRef.current += 1;
+      requestRef.current = null;
       setUserData(null);
+      hydrateProfile();
       connectSocket();
     };
 
     const handleProfileRefresh = () => {
-      setLoading(true); // <-- Pause UI rendering to wait for new profile
+      hydrateProfile();
       if (socketRef.current?.connected) {
         socketRef.current.emit("profile:request");
       }
@@ -223,25 +273,36 @@ export const ProfileProvider = ({ children }) => {
     window.addEventListener("storage_sync", handleLoginSync);
     window.addEventListener("profileUpdated", handleProfileRefresh);
     window.addEventListener("REFRESH_REGISTRATION_STATUS", handleProfileRefresh);
+    hydrateProfile();
     connectSocket();
 
     return () => {
       window.removeEventListener("storage_sync", handleLoginSync);
       window.removeEventListener("profileUpdated", handleProfileRefresh);
       window.removeEventListener("REFRESH_REGISTRATION_STATUS", handleProfileRefresh);
+      generationRef.current += 1;
+      requestRef.current = null;
       if (socketRef.current) {
         socketRef.current.disconnect();
       }
     };
-  }, [connectSocket, fetchBills]);
+  }, [connectSocket, fetchBills, fetchNotifications, hydrateProfile]);
 
   const logout = useCallback(() => {
-    localStorage.removeItem("token");
+    generationRef.current += 1;
+    requestRef.current = null;
+    sessionStorage.removeItem("token");
     localStorage.removeItem("userData");
     setUserData(null);
+    setLoading(false);
+    setError(null);
+    setSocketConnected(false);
+    setBills([]);
+    setNotifications([]);
     if (socketRef.current) {
       socketRef.current.disconnect();
       socketRef.current = null;
+      socketTokenRef.current = null;
     }
   }, []);
 
@@ -251,12 +312,14 @@ export const ProfileProvider = ({ children }) => {
       notifications,
       bills,
       loading,
+      error,
+      retryProfile: hydrateProfile,
       logout,
       socketConnected,
       socket: socketRef.current,
       markNotificationAsRead,
     }),
-    [userData, notifications, bills, loading, logout, socketConnected, markNotificationAsRead],
+    [userData, notifications, bills, loading, error, hydrateProfile, logout, socketConnected, markNotificationAsRead],
   );
 
   return (

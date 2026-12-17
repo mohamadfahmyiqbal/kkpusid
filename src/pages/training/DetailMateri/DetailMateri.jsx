@@ -154,7 +154,7 @@ const DetailMateri = () => {
 
   if (loading) {
     return (
-      <div className="d-flex flex-column justify-content-center align-items-center vh-100 bg-white">
+      <div className="page-state-fill">
         <Spinner animation="border" variant="primary" size="lg" />
         <p className="mt-3 text-muted fw-medium">Menyiapkan materi belajar...</p>
       </div>
@@ -163,7 +163,7 @@ const DetailMateri = () => {
 
   if (error) {
     return (
-      <Container className="mt-5 text-center">
+      <Container fluid className="mt-5 px-0 text-center">
         <Alert variant="danger" className="rounded-4 shadow-sm border-0 py-4">
            <h5 className="fw-bold mb-3">{error}</h5>
            <Button variant="danger" className="rounded-pill px-4" onClick={handleBack}>Kembali ke Dashboard</Button>

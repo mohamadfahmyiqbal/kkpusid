@@ -16,8 +16,7 @@ import Alert from "../../components/ui/SwalAlert";
 
 const SAVINGS_TYPES = [
   { value: 'SUKARELA', label: 'Simpanan Sukarela' },
-  { value: 'WAJIB', label: 'Simpanan Wajib' },
-  { value: 'BERJANGKA', label: 'Simpanan Berjangka' }
+  { value: 'WAJIB', label: 'Simpanan Wajib' }
 ];
 
 function FormSimpanan() {

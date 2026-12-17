@@ -23,7 +23,7 @@ export default function ReceiptBanner({ isWithdrawal, isPaid }) {
       <div
         className="text-center py-5 position-relative bg-gradient-success text-white"
         style={{
-          background: "linear-gradient(45deg, #28a745, #20c997)",
+          background: "linear-gradient(45deg, #065f46, #10b981)",
           zIndex: 1,
         }}
       >

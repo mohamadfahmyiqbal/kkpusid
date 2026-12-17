@@ -1,6 +1,7 @@
 import React from "react";
 import { Form } from "react-bootstrap";
 import { MdSearch } from "react-icons/md";
+import SegmentedControl from "../../../components/ui/SegmentedControl";
 
 const SearchFilter = ({
   searchQuery,
@@ -23,31 +24,19 @@ const SearchFilter = ({
             className="search-input border-0 py-2 ps-5 rounded-3 bg-light-soft"
           />
         </div>
-        
-        {/* Filter Tabs */}
-        <div className="filter-tabs d-flex align-items-center gap-2 overflow-x-auto pb-1">
-          <button 
-            onClick={() => setActiveTab("all")}
-            className={`filter-tab-btn ${activeTab === "all" ? 'active' : ''}`}
-          >
-            Semua
-            <span className="tab-badge">{tabCounts.all}</span>
-          </button>
-          <button 
-            onClick={() => setActiveTab("active")}
-            className={`filter-tab-btn ${activeTab === "active" ? 'active' : ''}`}
-          >
-            Berjalan
-            <span className="tab-badge">{tabCounts.active}</span>
-          </button>
-          <button 
-            onClick={() => setActiveTab("completed")}
-            className={`filter-tab-btn ${activeTab === "completed" ? 'active' : ''}`}
-          >
-            Selesai
-            <span className="tab-badge">{tabCounts.completed}</span>
-          </button>
-        </div>
+
+        {/* Status filter — mutually exclusive segmented control */}
+        <SegmentedControl
+          ariaLabel="Filter status transaksi"
+          variant="segmented"
+          value={activeTab}
+          onChange={setActiveTab}
+          options={[
+            { value: "all", label: "Semua", badge: tabCounts.all },
+            { value: "active", label: "Berjalan", badge: tabCounts.active },
+            { value: "completed", label: "Selesai", badge: tabCounts.completed },
+          ]}
+        />
       </div>
     </div>
   );

@@ -280,7 +280,7 @@ export default function ProgramPage() {
               </div>
             </div>
             <div className="table-responsive">
-              <Table hover className="align-middle bg-white rounded-3 overflow-hidden shadow-sm text-sm">
+              <Table hover className="align-middle bg-white rounded-3 overflow-hidden shadow-sm text-sm" aria-label="Tabel data">
                 <thead className="bg-light">
                   <tr>
                     <th>Nama Program</th>

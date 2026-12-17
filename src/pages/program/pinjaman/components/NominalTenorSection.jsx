@@ -4,14 +4,20 @@ import { FaCoins, FaCheck } from "react-icons/fa";
 import { motion } from "framer-motion";
 import FormInputField from "./FormInputField";
 
-const QUICK_NOMINALS = [
-  { label: "500 Rb", value: 500000 },
-  { label: "1 Jt", value: 1000000 },
-  { label: "2 Jt", value: 2000000 },
-  { label: "3 Jt", value: 3000000 },
-];
+const DEFAULT_QUICK_NOMINALS = [500000, 1000000, 2000000, 3000000];
+const DEFAULT_QUICK_TENORS = [1, 2, 3];
 
-const QUICK_TENORS = [1, 2, 3];
+function formatChipLabelNominal(value) {
+  if (value >= 1000000) {
+    const juta = value / 1000000;
+    return `${juta} Jt`;
+  }
+  if (value >= 1000) {
+    const rb = value / 1000;
+    return `${rb} Rb`;
+  }
+  return String(value);
+}
 
 function angkaToTerbilang(num) {
   if (isNaN(num) || num <= 0) return "";
@@ -121,6 +127,18 @@ export default function NominalTenorSection({
 }) {
   const nominalVal = parseInt(formData.nominalPinjaman) || 0;
 
+  const selectedProduct = loanProducts.find(
+    (p) => p.name === formData.jenisPinjaman
+  );
+
+  const quickNominals = selectedProduct?.quick_nominals || DEFAULT_QUICK_NOMINALS;
+  const quickTenors = selectedProduct?.quick_tenors || DEFAULT_QUICK_TENORS;
+  const defaultTerm = selectedProduct?.default_term || 3;
+
+  const currentTerm = parseInt(formData.termPembayaran) || 0;
+  const maxTerm = Math.max(...quickTenors);
+  const clampedTerm = currentTerm > maxTerm ? maxTerm : (currentTerm || defaultTerm);
+
   return (
     <>
       {/* Section 1: Produk & Nominal */}
@@ -157,16 +175,19 @@ export default function NominalTenorSection({
             placeholder="Contoh: 5.000.000"
           />
           <div className="chip-container">
-            {QUICK_NOMINALS.map((item) => (
-              <button
-                key={item.value}
-                type="button"
-                className={`chip-btn ${nominalVal === item.value ? "active" : ""}`}
-                onClick={() => setNominalQuick(item.value)}
-              >
-                Rp {item.label}
-              </button>
-            ))}
+            {quickNominals.map((value) => {
+              const label = formatChipLabelNominal(value);
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  className={`chip-btn ${nominalVal === value ? "active" : ""}`}
+                  onClick={() => setNominalQuick(value)}
+                >
+                  Rp {label}
+                </button>
+              );
+            })}
           </div>
 
           {nominalVal > 0 && (
@@ -187,38 +208,41 @@ export default function NominalTenorSection({
             </div>
           )}
         </Col>
-
-
       </Row>
 
       <Form.Group className="mb-4">
         <Form.Label className="small text-muted mb-2 font-outfit fw-bold d-flex justify-content-between">
           <span>Tenor Pembayaran</span>
-          <span className="text-teal font-outfit fw-bold">{formData.termPembayaran} Bulan</span>
+          <span className="text-teal font-outfit fw-bold">{clampedTerm} Bulan</span>
         </Form.Label>
         <div className="slider-container">
           <Form.Range
-            min={1}
-            max={3}
+            min={Math.min(...quickTenors)}
+            max={maxTerm}
             step={1}
-            value={formData.termPembayaran}
+            value={clampedTerm}
             name="termPembayaran"
-            onChange={handleInputChange}
+            onChange={(e) => {
+              handleInputChange({
+                target: { name: "termPembayaran", value: e.target.value },
+              });
+            }}
             className="custom-range-slider"
           />
           <div className="chip-container mt-3">
-            {QUICK_TENORS.map((val) => (
-              <button
-                key={val}
-                type="button"
-                className={`chip-btn ${
-                  parseInt(formData.termPembayaran) === val ? "active" : ""
-                }`}
-                onClick={() => setTenorQuick(val)}
-              >
-                {val} Bulan
-              </button>
-            ))}
+            {quickTenors.map((val) => {
+              const active = clampedTerm === val;
+              return (
+                <button
+                  key={val}
+                  type="button"
+                  className={`chip-btn ${active ? "active" : ""}`}
+                  onClick={() => setTenorQuick(val)}
+                >
+                  {val} Bulan
+                </button>
+              );
+            })}
           </div>
         </div>
       </Form.Group>

@@ -14,8 +14,7 @@ export const useLayoutState = () => {
     () => window.innerWidth >= BREAKPOINTS.DESKTOP
   );
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const touchStartX = useRef(0);
-  const isSwiping = useRef(false);
+  const gesture = useRef(null);
   const lastPathname = useRef(location.pathname);
 
   // Hook Viewport dengan debounce
@@ -34,27 +33,32 @@ export const useLayoutState = () => {
     };
   }, []);
 
-  // Touch gesture support untuk mobile sidebar dengan throttling yang benar
+  // Restrict opening gestures to the screen edge and leave interactive content alone.
   useEffect(() => {
     if (isDesktop) return;
 
-    let throttleTimeout = null;
-    const THROTTLE_DELAY = 16; // ~60fps
-
     const handleTouchStart = (e) => {
-      if (throttleTimeout) return;
-      throttleTimeout = setTimeout(() => {
-        throttleTimeout = null;
-        touchStartX.current = e.touches[0].clientX;
-        isSwiping.current = true;
-      }, THROTTLE_DELAY);
+      gesture.current = null;
+      if (e.touches.length !== 1) return;
+      if (document.querySelector('.modal.show, [role="dialog"][aria-modal="true"], .dropdown-menu.show, .nd-panel')) return;
+      const target = e.target;
+      if (target instanceof Element && target.closest('input, textarea, select, button, a, [contenteditable="true"], [role="dialog"], [role="listbox"], [role="menu"], .modal, .dropdown-menu, .bp-table-wrap, .bp-tabs')) return;
+      for (let node = target; node instanceof Element && node !== document.body; node = node.parentElement) {
+        const style = window.getComputedStyle(node);
+        if (/(auto|scroll)/.test(style.overflowX) && node.scrollWidth > node.clientWidth) return;
+      }
+      const { clientX, clientY } = e.touches[0];
+      if (!isSidebarOpen && clientX > 24) return;
+      gesture.current = { x: clientX, y: clientY };
     };
 
     const handleTouchEnd = (e) => {
-      if (!isSwiping.current) return;
-      isSwiping.current = false;
-
-      const swipeDistance = e.changedTouches[0].clientX - touchStartX.current;
+      const start = gesture.current;
+      gesture.current = null;
+      if (!start || !e.changedTouches.length) return;
+      const swipeDistance = e.changedTouches[0].clientX - start.x;
+      const verticalDistance = Math.abs(e.changedTouches[0].clientY - start.y);
+      if (Math.abs(swipeDistance) < TOUCH_GESTURES.SWIPE_THRESHOLD || Math.abs(swipeDistance) < verticalDistance * 1.5) return;
 
       // Swipe right to open sidebar
       if (swipeDistance > TOUCH_GESTURES.SWIPE_THRESHOLD && !isSidebarOpen) {
@@ -69,15 +73,24 @@ export const useLayoutState = () => {
       }
     };
 
+    const handleTouchMove = (e) => {
+      if (e.touches.length !== 1) gesture.current = null;
+    };
+
     document.addEventListener("touchstart", handleTouchStart, {
       passive: true,
     });
     document.addEventListener("touchend", handleTouchEnd, { passive: true });
+    document.addEventListener("touchmove", handleTouchMove, { passive: true });
+    const handleTouchCancel = () => { gesture.current = null; };
+    document.addEventListener("touchcancel", handleTouchCancel, { passive: true });
 
     return () => {
       document.removeEventListener("touchstart", handleTouchStart);
       document.removeEventListener("touchend", handleTouchEnd);
-      if (throttleTimeout) clearTimeout(throttleTimeout);
+      document.removeEventListener("touchmove", handleTouchMove);
+      document.removeEventListener("touchcancel", handleTouchCancel);
+      gesture.current = null;
     };
   }, [isDesktop, isSidebarOpen]);
 

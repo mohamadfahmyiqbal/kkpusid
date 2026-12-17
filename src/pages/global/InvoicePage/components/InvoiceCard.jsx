@@ -8,6 +8,12 @@ import {
 import { motion } from "framer-motion";
 
 const InvoiceCard = ({ billData, totalAmount, isPaid }) => {
+  const principalAmount = (billData?.details || []).reduce(
+    (sum, item) => sum + Number(item.amount || 0),
+    0,
+  );
+  const adminFee = Math.max(0, Number(totalAmount || 0) - principalAmount);
+
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
@@ -38,8 +44,8 @@ const InvoiceCard = ({ billData, totalAmount, isPaid }) => {
           } text-white`}
           style={{
             background: isPaid
-              ? "linear-gradient(45deg, #28a745, #20c997)"
-              : "linear-gradient(45deg, #007bff, #6610f2)",
+              ? "linear-gradient(45deg, #065f46, #10b981)"
+              : "linear-gradient(45deg, #075985, #0ea5e9)",
             zIndex: 1,
           }}
         >
@@ -104,7 +110,7 @@ const InvoiceCard = ({ billData, totalAmount, isPaid }) => {
 
           {/* Table Styling */}
           <div className="table-responsive-custom mb-5">
-            <Table borderless className="align-middle">
+            <Table borderless className="align-middle" aria-label="Tabel data">
               <thead>
                 <tr className="border-bottom border-2 border-light">
                   <th
@@ -177,6 +183,18 @@ const InvoiceCard = ({ billData, totalAmount, isPaid }) => {
                 >
                   <FaRegFileAlt size={80} />
                 </div>
+                {adminFee > 0 && principalAmount > 0 && (
+                  <div className="mb-3">
+                    <div className="d-flex justify-content-between text-muted small mb-1">
+                      <span>Subtotal</span>
+                      <span>Rp {principalAmount.toLocaleString("id-ID")}</span>
+                    </div>
+                    <div className="d-flex justify-content-between text-muted small">
+                      <span>Biaya Admin</span>
+                      <span>Rp {adminFee.toLocaleString("id-ID")}</span>
+                    </div>
+                  </div>
+                )}
                 <p className="text-muted mb-2 fw-bold small text-uppercase ls-1">
                   Total Pembayaran
                 </p>
@@ -192,8 +210,8 @@ const InvoiceCard = ({ billData, totalAmount, isPaid }) => {
       {/* Custom Styles for this component */}
       <style>{`
         .ls-1 { letter-spacing: 1px; }
-        .bg-gradient-primary { background: linear-gradient(135deg, #007bff 0%, #6610f2 100%); }
-        .bg-gradient-success { background: linear-gradient(135deg, #28a745 0%, #20c997 100%); }
+        .bg-gradient-primary { background: linear-gradient(135deg, #075985 0%, #0ea5e9 100%); }
+        .bg-gradient-success { background: linear-gradient(135deg, #065f46 0%, #10b981 100%); }
         .table-responsive-custom { border-radius: 12px; }
       `}</style>
     </motion.div>

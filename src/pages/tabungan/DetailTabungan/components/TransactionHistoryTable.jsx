@@ -14,7 +14,7 @@ export default function TransactionHistoryTable({ transactions }) {
           </h6>
         </div>
         <div className="table-responsive">
-          <Table hover className="align-middle mb-0">
+          <Table hover className="align-middle mb-0" aria-label="Tabel data">
             <thead>
               <tr>
                 <th>Tanggal</th>

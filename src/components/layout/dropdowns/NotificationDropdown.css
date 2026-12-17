@@ -21,6 +21,20 @@
   border: 1px solid rgba(0, 0, 0, 0.08);
   overflow: hidden;
   transform-origin: top right;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 88px);
+}
+
+.nd-list {
+  min-height: 0;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 480px) {
+  .nd-header, .nd-footer { padding: 12px; }
+  .nd-header-btn { min-height: 44px; }
 }
 
 .nd-panel.animating-in {

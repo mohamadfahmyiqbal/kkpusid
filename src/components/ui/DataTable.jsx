@@ -15,7 +15,7 @@ export const DataTable = ({
   return (
     <div className="data-table-container">
       <div className={responsive ? "table-responsive" : ""}>
-        <Table hover={hover} className="mb-0">
+        <Table hover={hover} className="mb-0" aria-label="Tabel data">
           <thead className="bg-light">
             <tr>
               {columns.map((col, index) => (

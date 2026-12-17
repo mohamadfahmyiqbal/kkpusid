@@ -167,7 +167,7 @@
 }
 
 /* Responsive Adjustments */
-@media (max-width: 991.98px) {
+@media (max-width: 992px) {
   .sticky-summary-column {
     position: relative;
     top: 0;

@@ -22,7 +22,7 @@ const ArticleDetailPage = ({ decodedToken }) => {
   };
 
   return (
-    <Container className="py-4">
+    <Container fluid className="py-4 px-0">
       <Card className="border-0 shadow-sm rounded-4 overflow-hidden">
         {/* Placeholder image header */}
         <div 

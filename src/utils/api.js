@@ -30,7 +30,7 @@ apiClient.interceptors.request.use(
         request: {},
       });
     }
-    const token = localStorage.getItem('authToken');
+    const token = sessionStorage.getItem('authToken');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -49,7 +49,7 @@ apiClient.interceptors.response.use(
   (error) => {
     // Handle 401 unauthorized
     if (error.response?.status === 401) {
-      localStorage.removeItem('authToken');
+      sessionStorage.removeItem("authToken");
       localStorage.removeItem('userData');
       window.location.href = '/landingPage';
     }

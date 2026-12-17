@@ -1,0 +1,49 @@
+/* Shared controls fill their container without forcing a fixed textarea height. */
+.form-control,
+.form-select {
+  max-width: 100%;
+  min-width: 0;
+  font-family: inherit;
+}
+
+input.form-control:not([type="file"]),
+select.form-select {
+  min-height: 44px;
+}
+
+textarea.form-control {
+  min-height: 88px;
+}
+
+.input-group {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Keep controls shrinkable beside input-group accessories. */
+.input-group > .form-control,
+.input-group > .form-select {
+  min-width: 0;
+}
+
+.input-group > .input-group-text {
+  display: inline-flex;
+  align-items: center;
+}
+
+.pbs-login-v2 .input-group > .pbs-password-eye-btn,
+.pbs-register-v2 .input-group > .pbs-password-eye-btn,
+.input-group > .pbs-password-eye-btn {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pbs-password-eye-btn:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  z-index: 3;
+}

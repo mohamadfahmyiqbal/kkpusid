@@ -6,6 +6,7 @@ const SidebarToggleButton = memo(({ sidebarShown, onClick, controlsId }) => {
 
   return (
     <button
+      id="sidebar-toggle"
       className={`sidebar-toggle-btn mobile-sidebar-toggle${sidebarShown ? " is-open" : ""}`}
       type="button"
       onClick={onClick}

@@ -64,12 +64,12 @@ const LoginFormCard = ({
     <Card className="border-0 shadow-lg overflow-hidden rounded-4 login-card">
       <Card.Body className="p-4 p-md-5">
         <div className="text-center mb-4">
-          <img
-            src="/assets/icons/PUSlogo.png"
-            alt="PUS Logo"
-            className="mb-3"
-            style={{ height: "60px" }}
-          />
+            <img
+              src="/assets/icons/PUSlogo.png"
+              alt="Logo PBS"
+              className="login-logo"
+              loading="lazy"
+            />
           <h2 className="fw-bold mb-1">Login Anggota</h2>
           <p className="text-muted mb-0">
             Masukkan email/nomor HP dan password Anda

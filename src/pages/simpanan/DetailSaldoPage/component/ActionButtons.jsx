@@ -9,7 +9,7 @@ const ActionButtons = ({
   balanceSummary,
 }) => {
   return (
-    <Row className="mt-4">
+    <Row className="mt-4 mx-0">
       <Col md={4}>
         <Button
           variant="outline-primary"

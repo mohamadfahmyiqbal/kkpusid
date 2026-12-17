@@ -20,6 +20,7 @@ export default function Footer() {
                 src={`${process.env.PUBLIC_URL}/assets/icons/PUSlogo.png`}
                 alt="PBS"
                 className="pbs-footer-logo"
+                loading="lazy"
               />
 
               <div>

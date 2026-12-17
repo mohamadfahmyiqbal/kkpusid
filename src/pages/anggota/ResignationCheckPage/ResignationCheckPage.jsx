@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import {
   Card,
-  Container,
 } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
@@ -112,7 +111,7 @@ export default function ResignationCheckPage() {
       text: "Apakah Anda sangat yakin ingin mengajukan penghentian keanggotaan? Tindakan ini bersifat permanen dan tidak dapat dibatalkan.",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#dc3545",
+      confirmButtonColor: "#ef4444",
       cancelButtonColor: "#6c757d",
       confirmButtonText: "Ya, Hentikan Keanggotaan",
       cancelButtonText: "Batal",
@@ -131,7 +130,7 @@ export default function ResignationCheckPage() {
         });
 
         const token =
-          localStorage.getItem("authToken") || localStorage.getItem("token");
+          sessionStorage.getItem("authToken") || sessionStorage.getItem("token");
         const res = await fetch(
           `${
             import.meta.env.VITE_API_BASE_URL || "https://localhost:3445/api"
@@ -177,7 +176,7 @@ export default function ResignationCheckPage() {
     pendingBills.length > 0 || jualBeliBill > 0 || hasProgramBill;
 
   return (
-    <Container className="rcp-container py-4">
+    <div className="rcp-container py-4">
       <Card className="rcp-main-card border-0 shadow-sm">
         <Card.Body className="p-4 p-md-5">
           {loading ? (
@@ -222,6 +221,6 @@ export default function ResignationCheckPage() {
           )}
         </Card.Body>
       </Card>
-    </Container>
+    </div>
   );
 }

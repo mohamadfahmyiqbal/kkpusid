@@ -1,6 +1,6 @@
 // src/components/ui/WebcamCaptureField.jsx (PERBAIKAN FINAL - Menggunakan react-webcam)
 
-import React, { useState, useCallback, useRef } from "react";
+import React, { useState, useCallback, useEffect, useRef } from "react";
 import { Card, Button, Form, Spinner } from "react-bootstrap";
 import {
   FaCamera,
@@ -31,52 +31,74 @@ export default function WebcamCaptureField({
   defaultFacingMode = "user",
 }) {
   const webcamRef = useRef(null);
+  const captureVersion = useRef(0);
+  useEffect(() => () => { captureVersion.current += 1; }, []);
   const [isCameraActive, setIsCameraActive] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [cameraReady, setCameraReady] = useState(false);
+  const [cameraError, setCameraError] = useState("");
   const [facingMode, setFacingMode] = useState(defaultFacingMode);
 
   // 1. Mengaktifkan/Menonaktifkan Kamera
   const handleToggleCamera = useCallback(() => {
-    // Jika kamera akan dinonaktifkan, pastikan loading reset
-    if (isCameraActive) {
-      setLoading(false);
-    }
+    captureVersion.current += 1;
+    setCameraReady(false);
+    setCameraError("");
+    setLoading(false);
     setIsCameraActive((prev) => !prev);
-  }, [isCameraActive]);
+  }, []);
 
   // 2. Mengambil Foto (Capture)
   const handleCapture = useCallback(async () => {
+    const version = ++captureVersion.current;
     if (webcamRef.current) {
       setLoading(true);
       try {
         // Ambil gambar dalam format Base64 lalu kompres agar hemat kuota
         // localStorage dan ringan saat dirender di ringkasan.
         const rawImage = webcamRef.current.getScreenshot();
+        if (!rawImage) {
+          setCameraError("Foto belum tersedia. Pastikan kamera siap lalu coba lagi.");
+          return;
+        }
         const imageSrc = await compressDataUrl(rawImage);
+        if (version !== captureVersion.current) return;
 
-        if (!imageSrc) return;
+        if (!imageSrc) {
+          setCameraError("Foto gagal diproses. Silakan coba lagi.");
+          return;
+        }
 
         // Simpan gambar ke state parent
         setCapturedImage(fieldName, imageSrc);
 
         // Setelah berhasil mengambil, MATIKAN KAMERA
         setIsCameraActive(false);
+      } catch {
+        if (version === captureVersion.current) setCameraError("Foto gagal diambil. Silakan coba lagi.");
       } finally {
-        setLoading(false);
+        if (version === captureVersion.current) setLoading(false);
       }
     }
   }, [fieldName, setCapturedImage]);
 
   // 3. Mengambil Ulang Foto (Retake)
   const handleRetake = useCallback(() => {
+    captureVersion.current += 1;
     // 1. Mereset gambar di state parent menjadi null
     setCapturedImage(fieldName, null);
+    setCameraReady(false);
+    setCameraError("");
     // 2. Mengaktifkan kamera kembali
     setIsCameraActive(true);
   }, [fieldName, setCapturedImage]);
 
   // 4. Switch Kamera Depan/Belakang
   const handleSwitchCamera = useCallback(() => {
+    captureVersion.current += 1;
+    setLoading(false);
+    setCameraReady(false);
+    setCameraError("");
     setFacingMode((prev) => (prev === "user" ? "environment" : "user"));
   }, []);
 
@@ -111,6 +133,18 @@ export default function WebcamCaptureField({
               <Webcam
                 audio={false}
                 ref={webcamRef}
+                onUserMedia={() => {
+                  setCameraReady(true);
+                  setCameraError("");
+                }}
+                onUserMediaError={(error) => {
+                  setCameraReady(false);
+                  setCameraError(
+                    error?.name === "NotAllowedError" || error?.name === "PermissionDeniedError"
+                      ? "Izin kamera ditolak. Izinkan akses kamera di pengaturan browser lalu coba lagi."
+                      : "Kamera tidak tersedia. Periksa kamera dan izin browser lalu coba lagi."
+                  );
+                }}
                 screenshotFormat="image/jpeg"
                 videoConstraints={{
                   facingMode: facingMode,
@@ -142,7 +176,7 @@ export default function WebcamCaptureField({
                 <Button
                   variant="primary"
                   onClick={handleCapture}
-                  disabled={loading}
+                  disabled={loading || !cameraReady}
                   className="me-2"
                 >
                   {loading ? (
@@ -179,6 +213,11 @@ export default function WebcamCaptureField({
               </Button>
             )}
 
+            {cameraError && (
+              <small className="d-block text-danger mt-2" role="alert">
+                {cameraError}
+              </small>
+            )}
             {/* Display Error */}
             {isInvalid && errorText && (
               <small className="d-block text-danger mt-2">{errorText}</small>

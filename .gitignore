@@ -9,8 +9,7 @@ node_modules
 build/
 dist/
 *.log
-e2e/.auth-state.json
-e2e/reports/
+/e2e/
 
 
 # Audit/QA report docs (local only)

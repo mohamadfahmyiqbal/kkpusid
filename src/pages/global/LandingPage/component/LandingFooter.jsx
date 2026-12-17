@@ -1,31 +1,29 @@
-import React from "react";
+import React, { memo } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import { FaPhoneAlt, FaEnvelope, FaMapMarkedAlt } from "react-icons/fa";
+import { scrollToSection } from "../hooks/useScroll";
 
 const LandingFooter = ({ contact = null }) => {
-  if (!contact) return null;
-
   const handlePhoneClick = () => {
-    window.location.href = `tel:${contact.phone.replace(/[-\s]/g, "")}`;
+    const phone = (contact?.phone || "").replace(/[-\s]/g, "");
+    if (phone) window.location.href = `tel:${phone}`;
   };
 
   const handleEmailClick = () => {
-    window.location.href = `mailto:${contact.email}`;
+    if (contact?.email) window.location.href = `mailto:${contact.email}`;
   };
 
   const handleMapClick = () => {
-    window.open(
-      `https://maps.google.com/?q=${encodeURIComponent(contact.address)}`,
-      "_blank",
-    );
-  };
-
-  const handleScrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+    if (contact?.address) {
+      window.open(
+        `https://maps.google.com/?q=${encodeURIComponent(contact.address)}`,
+        "_blank",
+        "noopener,noreferrer",
+      );
     }
   };
+
+  if (!contact) return null;
 
   return (
     <footer className="pbs-footer" id="footer-kontak">
@@ -42,19 +40,19 @@ const LandingFooter = ({ contact = null }) => {
             <h6 className="text-white">Layanan</h6>
             <p
               style={{ cursor: "pointer" }}
-              onClick={() => handleScrollToSection("layanan")}
+              onClick={() => scrollToSection("layanan")}
             >
               Pinjaman Lunak
             </p>
             <p
               style={{ cursor: "pointer" }}
-              onClick={() => handleScrollToSection("layanan")}
+              onClick={() => scrollToSection("layanan")}
             >
               Pelatihan Usaha
             </p>
             <p
               style={{ cursor: "pointer" }}
-              onClick={() => handleScrollToSection("layanan")}
+              onClick={() => scrollToSection("layanan")}
             >
               Kemitraan Produk
             </p>
@@ -62,15 +60,27 @@ const LandingFooter = ({ contact = null }) => {
 
           <Col xs={12} md={6} lg={4}>
             <h6 className="text-white">Hubungi Kami</h6>
-            <p style={{ cursor: "pointer" }} onClick={handlePhoneClick}>
-              <FaPhoneAlt /> {contact.phone}
-            </p>
-            <p style={{ cursor: "pointer" }} onClick={handleEmailClick}>
-              <FaEnvelope /> {contact.email}
-            </p>
-            <p style={{ cursor: "pointer" }} onClick={handleMapClick}>
-              <FaMapMarkedAlt /> {contact.address}
-            </p>
+            <button
+              type="button"
+              className="btn btn-link text-white p-0 text-start d-block mb-2"
+              onClick={handlePhoneClick}
+            >
+              <FaPhoneAlt className="me-2" /> {contact.phone || "-"}
+            </button>
+            <button
+              type="button"
+              className="btn btn-link text-white p-0 text-start d-block mb-2"
+              onClick={handleEmailClick}
+            >
+              <FaEnvelope className="me-2" /> {contact.email || "-"}
+            </button>
+            <button
+              type="button"
+              className="btn btn-link text-white p-0 text-start d-block"
+              onClick={handleMapClick}
+            >
+              <FaMapMarkedAlt className="me-2" /> {contact.address || "-"}
+            </button>
           </Col>
         </Row>
 
@@ -82,4 +92,4 @@ const LandingFooter = ({ contact = null }) => {
   );
 };
 
-export default React.memo(LandingFooter);
+export default memo(LandingFooter);

@@ -68,22 +68,25 @@ export default function ProtectedImage({
       setLoading(false);
       return undefined;
     }
+    const controller = new AbortController();
 
     const fetchImage = async () => {
       try {
         setLoading(true);
+        setBlobUrl(null);
         setFailed(false);
         const token =
-          localStorage.getItem("authToken") || localStorage.getItem("token");
+          sessionStorage.getItem("authToken") || sessionStorage.getItem("token");
         const headers = token ? { Authorization: `Bearer ${token}` } : {};
-        const response = await fetch(fileUrl, { headers });
+        const response = await fetch(fileUrl, { headers, signal: controller.signal });
         if (!response.ok) throw new Error(`Gagal memuat gambar (${response.status})`);
         const blob = await response.blob();
+        if (!active) return;
         objectUrl = URL.createObjectURL(blob);
-        if (active) setBlobUrl(objectUrl);
+        setBlobUrl(objectUrl);
       } catch (err) {
-        console.error("ProtectedImage gagal memuat:", err);
         if (active) {
+          console.error("ProtectedImage gagal memuat:", err);
           setBlobUrl(null);
           setFailed(true);
         }
@@ -96,6 +99,7 @@ export default function ProtectedImage({
 
     return () => {
       active = false;
+      controller.abort();
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   }, [src]);

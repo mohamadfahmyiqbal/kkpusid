@@ -3,7 +3,7 @@ import { Card } from "react-bootstrap";
 
 export default function TransactionDetailSkeleton() {
   return (
-    <div className="container-fluid py-4 px-3 px-md-4 min-vh-100 d-flex justify-content-center">
+    <div className="container-fluid py-4 px-3 px-md-4 d-flex justify-content-center">
       <div className="w-100">
         <Card className="border-0 shadow-sm rounded-4 overflow-hidden">
           <Card.Body className="p-4">

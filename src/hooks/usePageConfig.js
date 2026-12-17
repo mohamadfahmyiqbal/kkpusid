@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useParams } from "react-router-dom";
 import { jwtDecodePage, jwtEncode } from "../utils/helpers";
+import { DOCUMENT_TITLES } from "../routes/documentTitles";
 
 const PAGE_TITLES = {
   dashboard: "Dashboard",
@@ -48,8 +49,10 @@ export const usePageConfig = (propPageName, title) => {
     const programPagePath = `/${jwtEncode({ page: "programPage" })}`;
     const arisanPagePath = `/${jwtEncode({ page: "arisanPage" })}`;
     const tabunganPagePath = `/${jwtEncode({ page: "tabunganPage" })}`;
+    const notificationPagePath = `/${jwtEncode({ page: "notificationPage" })}`;
+    const investasiPagePath = `/${jwtEncode({ page: "investasiPage" })}`;
 
-    let baseTitle = title || PAGE_TITLES[currentPage] || prettifyPageName(currentPage);
+    let baseTitle = title || PAGE_TITLES[currentPage] || DOCUMENT_TITLES[currentPage] || prettifyPageName(currentPage);
 
     // Custom logic untuk billingPage
     if (currentPage === "billingPage") {
@@ -64,6 +67,32 @@ export const usePageConfig = (propPageName, title) => {
     const fullTitle = displayName ? `${baseTitle} - ${displayName}` : baseTitle;
 
     const configs = {
+      registrationSummary: {
+        title: "Detail Pendaftaran",
+        subtitle: "Berikut adalah detail permohonan keanggotaan Anda.",
+        breadcrumbs: [
+          { label: "Beranda", path: dashboardPath },
+          { label: "Pendaftaran Anggota", path: registrationPagePath },
+          { label: "Detail Pendaftaran" },
+        ],
+      },
+      detailPendaftaranAnggota: {
+        title: "Pendaftaran Anggota",
+        breadcrumbs: [
+          { label: "Beranda", path: dashboardPath },
+          { label: "Pendaftaran Anggota", path: registrationPagePath },
+          { label: "Detail Pendaftaran" },
+        ],
+      },
+      pelunasanPage: {
+        title: "Konfirmasi Pelunasan",
+        subtitle: "Tinjau dan konfirmasi detail pelunasan pembiayaan Anda",
+        breadcrumbs: [
+          { label: "Beranda", path: dashboardPath },
+          { label: "Jual Beli", path: jualBeliPagePath },
+          { label: "Konfirmasi Pelunasan" },
+        ],
+      },
       registrationPage: {
         title: "Pendaftaran Anggota",
         subtitle: "Ketentuan dan instruksi pendaftaran anggota",
@@ -88,6 +117,7 @@ export const usePageConfig = (propPageName, title) => {
         title: "Pusat Notifikasi",
         subtitle: "Pantau semua informasi dan aktivitas akun Anda",
         icon: "FaBell",
+        breadcrumbsOnly: true,
         breadcrumbs: [
           { label: "Beranda", path: dashboardPath },
           { label: "Pusat Notifikasi" },
@@ -97,9 +127,19 @@ export const usePageConfig = (propPageName, title) => {
         title: baseTitle,
         subtitle: "Pembayaran simpanan pokok, wajib, dan sukarela",
         icon: "FaFileInvoiceDollar",
+        breadcrumbsOnly: true,
         breadcrumbs: [
           { label: "Beranda", path: dashboardPath },
           { label: baseTitle },
+        ],
+      },
+      invoicePage: {
+        title: "Invoice",
+        subtitle: "Rincian tagihan dan status pembayaran Anda",
+        icon: "FaFileInvoiceDollar",
+        breadcrumbs: [
+          { label: "Beranda", path: dashboardPath },
+          { label: "Invoice" },
         ],
       },
       accountPage: {
@@ -153,6 +193,7 @@ export const usePageConfig = (propPageName, title) => {
         title: "Investasi",
         subtitle: "Kelola portofolio investasi syariah Anda",
         icon: "FaChartLine",
+        breadcrumbsOnly: true,
         breadcrumbs: [
           { label: "Beranda", path: dashboardPath },
           { label: "Investasi" },
@@ -290,6 +331,97 @@ export const usePageConfig = (propPageName, title) => {
           { label: "Beranda", path: dashboardPath },
           { label: "Training", path: `/${jwtEncode({ page: "trainingPage" })}` },
           { label: "Papan Peringkat" },
+        ],
+      },
+      simpananDetailSaldo: {
+        title: "Detail Saldo Simpanan",
+        subtitle: displayName
+          ? `Riwayat transaksi ${displayName}`
+          : "Riwayat dan rincian transaksi simpanan Anda",
+        icon: "FaPiggyBank",
+        breadcrumbs: [
+          { label: "Beranda", path: dashboardPath },
+          { label: "Simpanan", path: simpananPagePath },
+          { label: "Detail Saldo" },
+        ],
+      },
+      investasiHalal: {
+        title: "Investasi Halal",
+        subtitle: "Produk sukuk dan reksadana syariah",
+        icon: "FaChartLine",
+        breadcrumbsOnly: true,
+        breadcrumbs: [
+          { label: "Beranda", path: dashboardPath },
+          { label: "Investasi", path: investasiPagePath },
+          { label: "Investasi Halal" },
+        ],
+      },
+      detailSukuk: {
+        title: "Detail Sukuk",
+        subtitle: "Rincian produk sukuk dan peluang investasi",
+        icon: "FaChartLine",
+        breadcrumbs: [
+          { label: "Beranda", path: dashboardPath },
+          { label: "Investasi", path: investasiPagePath },
+          { label: "Detail Sukuk" },
+        ],
+      },
+      pendanaanSyariah: {
+        title: "Pendanaan Syariah",
+        subtitle: "Dukung pertumbuhan usaha dengan prinsip bagi hasil",
+        icon: "FaChartLine",
+        breadcrumbs: [
+          { label: "Beranda", path: dashboardPath },
+          { label: "Investasi", path: investasiPagePath },
+          { label: "Pendanaan Syariah" },
+        ],
+      },
+      formPendanaanSyariah: {
+        title: "Pengajuan Pendanaan Syariah",
+        subtitle: "Lengkapi data usaha dan rencana pendanaan Anda",
+        icon: "FaFileSignature",
+        breadcrumbs: [
+          { label: "Beranda", path: dashboardPath },
+          { label: "Investasi", path: investasiPagePath },
+          { label: "Pendanaan Syariah" },
+          { label: "Pengajuan" },
+        ],
+      },
+      notificationDetailPage: {
+        title: "Detail Notifikasi",
+        subtitle: "Rincian informasi dan aktivitas akun Anda",
+        icon: "FaBell",
+        breadcrumbs: [
+          { label: "Beranda", path: dashboardPath },
+          { label: "Pusat Notifikasi", path: notificationPagePath },
+          { label: "Detail Notifikasi" },
+        ],
+      },
+      receiptPage: {
+        title: "Resi Transaksi",
+        subtitle: "Bukti transaksi dan rincian pembayaran Anda",
+        icon: "FaFileInvoiceDollar",
+        breadcrumbs: [
+          { label: "Beranda", path: dashboardPath },
+          { label: "Resi Transaksi" },
+        ],
+      },
+      articleDetail: {
+        title: "Detail Artikel",
+        subtitle: "Informasi dan wawasan koperasi syariah",
+        icon: "FaClipboardList",
+        breadcrumbs: [
+          { label: "Beranda", path: dashboardPath },
+          { label: "Detail Artikel" },
+        ],
+      },
+      termination_progress: {
+        title: "Pengunduran Diri Anggota",
+        subtitle: "Status proses penghentian keanggotaan Anda",
+        icon: "FaUserCog",
+        breadcrumbs: [
+          { label: "Beranda", path: dashboardPath },
+          { label: "Pengunduran Diri" },
         ],
       },
     };

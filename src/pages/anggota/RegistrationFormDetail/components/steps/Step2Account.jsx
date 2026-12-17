@@ -36,6 +36,7 @@ export default React.memo(function Step2Account({
       overflow: "hidden",
       boxShadow: "0 .5rem 1rem rgba(0,0,0,.15)",
     }),
+    menuPortal: (base) => ({ ...base, zIndex: 9999 }),
   };
 
   const tipeAnggotaOptions = [
@@ -80,6 +81,8 @@ export default React.memo(function Step2Account({
                     (o) => o.value === String(formData.tipeAnggota),
                   ) || null
                 }
+                menuPortalTarget={document.body}
+                menuPosition="fixed"
               />
               {errors.tipeAnggota && (
                 <div

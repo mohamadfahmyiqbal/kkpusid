@@ -3,6 +3,7 @@ import { Navigate, useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import PAGE_COMPONENTS from "./PageRoutes";
 import { jwtDecodePage } from "../utils/helpers";
+import { getDocumentTitle } from "./documentTitles";
 import LayoutGlobal from "../components/layout/components/LayoutGlobal";
 import { TransactionProvider, useProfile } from "../components/layout/contexts";
 
@@ -41,6 +42,10 @@ export const EncryptedPage = React.memo(function EncryptedPage() {
   }
 
   const routeConfig = PAGE_COMPONENTS[pageName];
+
+  React.useEffect(() => {
+    document.title = getDocumentTitle(routeConfig ? pageName : null);
+  }, [pageName, routeConfig]);
 
   if (!decodedData || !routeConfig) {
     return <Navigate to="/" replace />;

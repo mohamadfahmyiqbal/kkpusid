@@ -74,7 +74,7 @@ const InvestasiHalal = () => {
 
   if (loading) {
     return (
-      <div className="d-flex flex-column justify-content-center align-items-center vh-100">
+      <div className="page-state-fill">
         <Spinner animation="border" variant="success" />
         <p className="mt-3 text-muted">Memuat data investasi...</p>
       </div>

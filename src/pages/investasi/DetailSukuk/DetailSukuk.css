@@ -52,7 +52,7 @@
 }
 
 .btn-invest {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
   border: none;
   border-radius: 8px;
   font-weight: 600;
@@ -83,7 +83,7 @@
 }
 
 .nominal-input:focus {
-  border-color: #3b82f6;
+  border-color: #2563eb;
   box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
 }
 

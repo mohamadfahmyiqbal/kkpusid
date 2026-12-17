@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Container,
   Row,
@@ -9,8 +10,8 @@ import {
   
   Badge,
   Table} from "react-bootstrap";
-import { useNavigate } from "react-router-dom";
 import { jwtEncode } from "../../../utils/helpers";
+import api from "../../../utils/api/common";
 import TrainingService from "../../../services/training.service";
 import { FaTrophy, FaMedal, FaArrowLeft, FaUser, FaStar } from "react-icons/fa";
 import LoadingState from "../../../components/ui/LoadingState";
@@ -24,6 +25,7 @@ const Ranking = () => {
   const [myRanking, setMyRanking] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [totalModules, setTotalModules] = useState(30);
 
   useEffect(() => {
     const fetchRankingData = async () => {
@@ -40,7 +42,7 @@ const Ranking = () => {
             name: r.member?.full_name || "Peserta",
             score: r.total_score,
             completedModules: r.completed_materials,
-            totalModules: 30, // Fallback
+            totalModules: totalModules,
             avatar: null,
           })));
         }
@@ -52,7 +54,7 @@ const Ranking = () => {
             name: r.member?.full_name || "Anda",
             score: r.total_score,
             completedModules: r.completed_materials,
-            totalModules: 30, // Fallback
+            totalModules: totalModules,
             avatar: null,
           });
         }
@@ -63,7 +65,18 @@ const Ranking = () => {
       }
     };
 
-    fetchRankingData();
+    const fetchConfig = async () => {
+      try {
+        const res = await api.get("/config/config/total_modules");
+        if (res.data?.success && res.data.value !== undefined) {
+          setTotalModules(res.data.value);
+        }
+      } catch (err) {
+        /* keep default 30 */
+      }
+    };
+
+    Promise.all([fetchConfig()]).then(() => fetchRankingData());
   }, []);
 
   const getRankIcon = (rank) => {
@@ -116,8 +129,7 @@ const Ranking = () => {
       <LoadingState
         size="lg"
         message="Memuat papan peringkat..."
-        minHeight="100vh"
-        className="bg-white"
+        minHeight="calc(100vh - var(--layout-top-offset))"
       />
     );
   }
@@ -205,7 +217,7 @@ const Ranking = () => {
                    <Badge bg="primary" className="rounded-pill px-3">{rankingList.length} Peserta Aktif</Badge>
                 </div>
                 <div className="table-responsive">
-                  <Table hover className="rank-table align-middle mb-0">
+                  <Table hover className="rank-table align-middle mb-0" aria-label="Tabel data">
                     <thead>
                       <tr>
                         <th className="ps-4">Rank</th>
@@ -238,12 +250,19 @@ const Ranking = () => {
                           <td className="text-end pe-4">
                             <Badge
                               bg={
-                                (item.completedModules / 30) * 100 >= 80 ? "success" : 
-                                (item.completedModules / 30) * 100 >= 50 ? "warning" : "secondary"
+                                totalModules > 0
+                                  ? (item.completedModules / totalModules) * 100 >= 80
+                                    ? "success"
+                                    : (item.completedModules / totalModules) * 100 >= 50
+                                    ? "warning"
+                                    : "secondary"
+                                  : "secondary"
                               }
                               className="rounded-pill px-3"
                             >
-                              {Math.round((item.completedModules / 30) * 100)}%
+                              {totalModules > 0
+                                ? Math.round((item.completedModules / totalModules) * 100)
+                                : 0}%
                             </Badge>
                           </td>
                         </tr>

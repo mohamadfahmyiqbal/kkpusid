@@ -15,6 +15,7 @@ export default function ForgotOtpTopbar({ loginPath }) {
               <img
                 src={`${process.env.PUBLIC_URL}/assets/icons/PUSlogo.png`}
                 alt="PBS"
+                loading="lazy"
               />
               <div>
                 <strong>Paguyuban Usaha</strong>

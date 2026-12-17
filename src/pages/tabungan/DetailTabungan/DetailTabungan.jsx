@@ -267,44 +267,42 @@ const DetailTabungan = () => {
   return (
     <div className="detail-tabungan-page pb-5">
       <div className="px-3">
-        <div className="mx-auto" style={{ maxWidth: 900 }}>
-          {/* Header */}
-          <div className="detail-tabungan-header pt-3 pb-3 mb-4 border-bottom">
-            <h3 className="fw-bold mb-0">Detail {productConfig.label}</h3>
-          </div>
+        {/* Header */}
+        <div className="detail-tabungan-header pt-3 pb-3 mb-4 border-bottom">
+          <h3 className="fw-bold mb-0">Detail {productConfig.label}</h3>
+        </div>
 
-          <div className="detail-animate-fade-in">
-            {/* Account Info Card */}
-            <AccountInfoCard
-              productConfig={productConfig}
-              accountData={accountData}
-              progressPercentage={progressPercentage}
-            />
+        <div className="detail-animate-fade-in">
+          {/* Account Info Card */}
+          <AccountInfoCard
+            productConfig={productConfig}
+            accountData={accountData}
+            progressPercentage={progressPercentage}
+          />
 
-            {/* Action Buttons */}
-            <ActionButtonsCard
-              progressPercentage={progressPercentage}
-              onSetoran={handleSetoran}
-              onPencairan={handlePencairanClick}
-              onPengajuanBaru={handlePengajuanBaru}
-            />
+          {/* Action Buttons */}
+          <ActionButtonsCard
+            progressPercentage={progressPercentage}
+            onSetoran={handleSetoran}
+            onPencairan={handlePencairanClick}
+            onPengajuanBaru={handlePengajuanBaru}
+          />
 
-            {/* Transaction History */}
-            <TransactionHistoryTable
-              transactions={accountData.transactions}
-            />
+          {/* Transaction History */}
+          <TransactionHistoryTable
+            transactions={accountData.transactions}
+          />
 
-            {/* Back Button */}
-            <div className="mt-4">
-              <Button
-                variant="light"
-                className="detail-back-btn px-4 py-2 fw-bold"
-                onClick={handleBack}
-              >
-                <FaArrowLeft className="me-2" />
-                Kembali
-              </Button>
-            </div>
+          {/* Back Button */}
+          <div className="mt-4">
+            <Button
+              variant="light"
+              className="detail-back-btn px-4 py-2 fw-bold"
+              onClick={handleBack}
+            >
+              <FaArrowLeft className="me-2" />
+              Kembali
+            </Button>
           </div>
         </div>
       </div>

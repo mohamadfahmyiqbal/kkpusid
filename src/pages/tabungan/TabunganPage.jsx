@@ -8,6 +8,7 @@ import TabunganService from "../../services/tabungan.service";
 
 import ProgramStatusCard from "../../components/program/ProgramStatusCard";
 import { jwtEncode } from "../../utils/helpers";
+import SegmentedControl from "../../components/ui/SegmentedControl";
 import "./TabunganPage.css";
 import Alert from "../../components/ui/SwalAlert";
 ;
@@ -274,23 +275,18 @@ export default function TabunganPage() {
         <>
           {/* Tabs Navigation */}
           {programs.length > 0 ? (
-            <div className="tabungan-tabs-container mb-4 px-2">
-              <div className="d-flex flex-column flex-md-row gap-2 overflow-auto pb-2 tabungan-scroll-hide">
-                {programs.map((opt) => {
-                  const isActive = activeProgramId === opt.saving_target_id;
-                  const Icon = getIconForCategory(opt.category);
-                  return (
-                    <button
-                      key={opt.saving_target_id}
-                      onClick={() => handleProductChange(opt.saving_target_id)}
-                      className={`tabungan-tab-btn ${isActive ? "active" : ""}`}
-                    >
-                      <Icon size={18} />
-                      <span>{opt.target_name}</span>
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="mb-4 px-2">
+              <SegmentedControl
+                ariaLabel="Program tabungan"
+                variant="tabs"
+                value={activeProgramId}
+                onChange={handleProductChange}
+                options={programs.map((opt) => ({
+                  value: opt.saving_target_id,
+                  label: opt.target_name,
+                  icon: getIconForCategory(opt.category),
+                }))}
+              />
             </div>
           ) : (
             <div className="px-2 text-center text-muted mt-5">
