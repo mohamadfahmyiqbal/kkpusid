@@ -1,6 +1,18 @@
 import { useState, useEffect, useCallback } from "react";
 import { getDashboardFinancialSummary } from "../service/dashboardService";
 
+/**
+ * Menjumlahkan balance detail tabungan yang tipe-nya mengandung keyword.
+ * Digunakan oleh useFinancialSummary untuk sub-items haji/umroh/pendidikan/qurban.
+ * @param {Array<{type: string, balance: number}>} details
+ * @param {string} keyword
+ * @returns {number}
+ */
+export const getSum = (details = [], keyword = "") =>
+  (details || [])
+    .filter((d) => d.type?.toLowerCase().includes(keyword))
+    .reduce((acc, curr) => acc + (curr.balance || 0), 0);
+
 export const useFinancialSummary = (userData) => {
   const [data, setData] = useState({
     balance: 0,
@@ -16,6 +28,21 @@ export const useFinancialSummary = (userData) => {
     simpananWajib: 0,
     simpananSukarela: 0,
     simpananDeposit: 0,
+    jualBeliBalance: 0,
+    jualBeliSisaCicilan: 0,
+    jualBeliBelumDibayar: 0,
+    jualBeliTerbayar: 0,
+    pinjamanNominal: 0,
+    pinjamanNominalCicilan: 0,
+    pinjamanTerbayar: 0,
+    pinjamanTagihan: 0,
+    pinjamanSisaCicilan: 0,
+    arisanTagihan: 0,
+    arisanDiikutiCount: 0,
+    arisanTerbayar: 0,
+    arisanSisaCicilan: 0,
+    totalPendanaanSyariah: 0,
+    totalInvestasi: 0,
     details: [],
     loading: true,
     isRefreshing: false,
@@ -75,25 +102,35 @@ export const useFinancialSummary = (userData) => {
             (acc, curr) => acc + (curr.balance || 0),
             0,
           );
-          const getSum = (keyword) =>
-            fetchedDetails
-              .filter((d) => d.name?.toLowerCase().includes(keyword))
-              .reduce((acc, curr) => acc + (curr.balance || 0), 0);
-
           setData({
             balance: simpananPokok + simpananWajib + simpananSukarela,
             tabunganDetails: fetchedDetails,
             tabunganBalance,
             tabunganSubItemsData: {
-              haji: getSum("haji"),
-              umroh: getSum("umroh"),
-              pendidikan: getSum("pendidikan"),
-              qurban: getSum("qurban"),
+              haji: getSum(fetchedDetails, "haji"),
+              umroh: getSum(fetchedDetails, "umroh"),
+              pendidikan: getSum(fetchedDetails, "pendidikan"),
+              qurban: getSum(fetchedDetails, "qurban"),
             },
             simpananPokok,
             simpananWajib,
             simpananSukarela,
             simpananDeposit: 0,
+            jualBeliBalance: res.data.data.totalJualBeli || 0,
+            jualBeliSisaCicilan: res.data.data.sisaCicilanJualBeli || 0,
+            jualBeliBelumDibayar: res.data.data.jumlahCicilanBelumDibayar || 0,
+            jualBeliTerbayar: res.data.data.terbayarJualBeli || 0,
+            pinjamanNominal: res.data.data.totalNominalPinjaman || 0,
+            pinjamanNominalCicilan: res.data.data.totalNominalCicilanPinjaman || 0,
+            pinjamanTerbayar: res.data.data.terbayarPinjaman || 0,
+            pinjamanTagihan: res.data.data.totalNominalPinjaman || 0,
+            pinjamanSisaCicilan: res.data.data.sisaCicilanPinjaman || 0,
+            arisanTagihan: res.data.data.totalArisanTagihan || 0,
+            arisanDiikutiCount: res.data.data.arisanDiikutiCount || 0,
+            arisanTerbayar: res.data.data.terbayarArisan || 0,
+            arisanSisaCicilan: res.data.data.sisaCicilanArisan || 0,
+            totalPendanaanSyariah: res.data.data.totalPendanaanSyariah || 0,
+            totalInvestasi: res.data.data.totalInvestasi || 0,
             details: fetchedDetails,
             loading: false,
             isRefreshing: false,

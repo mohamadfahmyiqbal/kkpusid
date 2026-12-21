@@ -101,7 +101,7 @@ const ActiveTabunganCard = ({ accountData, onSetoran, onPencairan, productName }
 
         <div className="bg-white bg-opacity-10 rounded-4 p-3 mb-3" style={{ backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.2)' }}>
           <div className="d-flex justify-content-between mb-1 align-items-center">
-            <span className="small opacity-75">Saldo Terkumpul</span>
+            <span className="small opacity-75">Saldo per program tabungan</span>
             <span className="fw-bold fs-5">{formatIDR(currentBalance)}</span>
           </div>
           <div className="d-flex justify-content-between mb-2 align-items-center">
