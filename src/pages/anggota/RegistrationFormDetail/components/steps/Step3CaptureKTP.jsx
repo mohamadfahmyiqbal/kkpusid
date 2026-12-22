@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Form, Row, Col } from "react-bootstrap";
 import {
   FaCamera,

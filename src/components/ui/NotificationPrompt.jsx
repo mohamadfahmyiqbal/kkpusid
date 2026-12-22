@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import React from 'react';
+import { useState, useEffect } from "react";
 import {  Button } from "react-bootstrap";
 import { FaBell, FaTimes } from "react-icons/fa";
 import { subscribeUser } from "../../utils/helper/pushHelper";

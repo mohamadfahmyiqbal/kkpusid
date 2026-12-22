@@ -1,5 +1,6 @@
 // src/App.js
-import React, { useEffect } from "react";
+import React from 'react';
+import { useEffect } from "react";
 import "./App.css";
 
 // Antarmuka Router

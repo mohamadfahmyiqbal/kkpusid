@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Row, Col, Form } from "react-bootstrap";
 import { FaCoins, FaCheck } from "react-icons/fa";
 import { motion } from "framer-motion";

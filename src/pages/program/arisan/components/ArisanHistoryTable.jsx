@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import PropTypes from "prop-types";
 import { Table, Button } from "react-bootstrap";
 import { MdTrackChanges, MdVisibility } from "react-icons/md";

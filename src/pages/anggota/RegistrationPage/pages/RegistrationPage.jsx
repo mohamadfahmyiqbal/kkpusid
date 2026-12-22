@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, lazy, Suspense } from "react";
+import React from 'react';
+import { useCallback, useEffect, lazy, Suspense } from "react";
 import { Spinner } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import {

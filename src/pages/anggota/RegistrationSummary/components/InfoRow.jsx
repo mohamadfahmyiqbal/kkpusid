@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 const InfoRow = ({ label, value, isBoldValue = false }) => (
   <tr>

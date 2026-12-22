@@ -1,3 +1,4 @@
+import React from 'react';
 import { useMemo } from "react";
 import { useParams } from "react-router-dom";
 import { jwtDecodePage, jwtEncode } from "../utils/helpers";

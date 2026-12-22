@@ -1,6 +1,7 @@
 // pages/tabungan/TabunganPage.jsx
 
-import React, { useState, useCallback, useEffect } from "react";
+import React from 'react';
+import { useState, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { MdSavings, MdAccountBalanceWallet, MdSchool, MdPets } from "react-icons/md";
 import { FaShieldAlt } from "react-icons/fa";

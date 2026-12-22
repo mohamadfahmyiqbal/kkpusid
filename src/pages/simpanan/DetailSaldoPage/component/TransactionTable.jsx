@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Card, Badge, Button } from "react-bootstrap";
 import { FaMoneyBillWave } from "react-icons/fa";
 import moment from "moment";

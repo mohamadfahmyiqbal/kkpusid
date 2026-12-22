@@ -1,11 +1,5 @@
-import React, {
-  memo,
-  useCallback,
-  useMemo,
-  useRef,
-  useEffect,
-  useState,
-} from "react";
+import React from 'react';
+import { memo, useCallback, useMemo, useRef, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import NotificationDetailModal from "./NotificationDetailModal";
 import { useNavigation } from "../../../hooks/useNavigation";

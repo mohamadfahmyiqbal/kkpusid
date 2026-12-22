@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Card, Badge } from "react-bootstrap";
 import { motion } from "framer-motion";
 import { FaReceipt, FaCheckCircle } from "react-icons/fa";

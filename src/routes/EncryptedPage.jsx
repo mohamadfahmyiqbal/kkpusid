@@ -1,4 +1,5 @@
-import React, { Suspense, useMemo } from "react";
+import React from 'react';
+import { Suspense, useMemo } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import PAGE_COMPONENTS from "./PageRoutes";

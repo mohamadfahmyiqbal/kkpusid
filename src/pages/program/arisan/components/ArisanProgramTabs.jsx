@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import PropTypes from "prop-types";
 import { MdAccountBalance, MdGroup } from "react-icons/md";
 import SegmentedControl from "../../../../components/ui/SegmentedControl";

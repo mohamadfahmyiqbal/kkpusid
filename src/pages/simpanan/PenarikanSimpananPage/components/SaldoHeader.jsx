@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Spinner } from "react-bootstrap";
 import { formatRupiah } from "../../../../utils/helper/formatRupiah";
 

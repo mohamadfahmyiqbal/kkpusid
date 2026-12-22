@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import PropTypes from "prop-types";
 import { Button, Spinner } from "react-bootstrap";
 import { FaArrowRight, FaSave, FaArrowLeft } from "react-icons/fa";

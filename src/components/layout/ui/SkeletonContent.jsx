@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 const SkeletonContent = () => (
   <div className="container-fluid animate-pulse">

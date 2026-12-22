@@ -1,4 +1,5 @@
-import React, { memo, Suspense, lazy } from "react";
+import React from 'react';
+import { memo, Suspense, lazy } from "react";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { jwtEncode } from "../../../utils/helpers";

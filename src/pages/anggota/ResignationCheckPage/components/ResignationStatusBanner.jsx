@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { FaBan, FaCheckCircle } from "react-icons/fa";
 
 export default function ResignationStatusBanner({ hasBills }) {

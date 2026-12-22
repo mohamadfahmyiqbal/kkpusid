@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Button } from "react-bootstrap";
 import { FaClock } from "react-icons/fa";
 import Alert from "../../../../components/ui/SwalAlert";

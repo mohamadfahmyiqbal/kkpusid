@@ -1,4 +1,5 @@
-import React, { useState, useEffect, Suspense, lazy } from "react";
+import React from 'react';
+import { useState, useEffect, Suspense, lazy } from "react";
 import LandingHeader from "./component/LandingHeader";
 import HeroSection from "./component/HeroSection";
 import SectionErrorBoundary from "./component/SectionErrorBoundary";

@@ -1,12 +1,7 @@
 // pages/program/ProgramPage.jsx
 
-import React, {
-  useState,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-} from "react";
+import React from 'react';
+import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import Alert from "react-bootstrap/Alert";
 import Button from "react-bootstrap/Button";
 import Table from "react-bootstrap/Table";

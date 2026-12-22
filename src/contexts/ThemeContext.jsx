@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useMemo } from "react";
+import React from 'react';
+import { createContext, useContext, useMemo } from "react";
 
 const ThemeContext = createContext({
   theme: "light",

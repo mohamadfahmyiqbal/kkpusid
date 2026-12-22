@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Row, Col, Form } from "react-bootstrap";
 import { SECTOR_OPTIONS, formatCurrency } from "./formHelpers";
 

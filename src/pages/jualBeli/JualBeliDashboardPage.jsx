@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React from 'react';
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { Button} from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { MdInfoOutline } from "react-icons/md";

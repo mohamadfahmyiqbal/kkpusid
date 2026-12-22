@@ -1,4 +1,5 @@
-import React, { memo } from "react";
+import React from 'react';
+import { memo } from "react";
 import { Container, Row, Col, Button } from "react-bootstrap";
 import { jwtEncode } from "../../../../utils/helpers";
 import { scrollToSection } from "../hooks/useScroll";

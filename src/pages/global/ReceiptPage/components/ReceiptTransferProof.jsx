@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import ProtectedFileViewer from "./ProtectedFileViewer";
 import { API_BASE_URL } from "./receiptHelpers";
 

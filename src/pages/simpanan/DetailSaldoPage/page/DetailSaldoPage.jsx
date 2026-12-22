@@ -1,3 +1,4 @@
+import React from 'react';
 <Col lg={4}>
           <SummaryCard
             summary={summary}

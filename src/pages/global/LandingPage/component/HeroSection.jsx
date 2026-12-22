@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect } from "react";
+import React from 'react';
+import { useState, useRef, useEffect } from "react";
 import { Container, Row, Col, Button } from "react-bootstrap";
 import { FaCheckCircle, FaShieldAlt, FaHandshake } from "react-icons/fa";
 import masjidWebp from "/assets/images/masjid.webp";

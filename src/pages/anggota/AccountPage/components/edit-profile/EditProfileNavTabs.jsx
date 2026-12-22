@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { FaUser, FaUniversity, FaBriefcase, FaUserFriends } from "react-icons/fa";
 import SegmentedControl from "../../../../../components/ui/SegmentedControl";
 

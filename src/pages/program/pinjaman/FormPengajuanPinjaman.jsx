@@ -1,6 +1,7 @@
 // pages/program/pinjaman/FormPengajuanPinjaman.jsx
 
-import React, { useState, useCallback, useEffect, useMemo } from "react";
+import React from 'react';
+import { useState, useCallback, useEffect, useMemo } from "react";
 import { Row, Col, Form} from "react-bootstrap";
 import Card from "../../../components/ui/Card";
 import { FaInfoCircle } from "react-icons/fa";

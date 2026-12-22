@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { FaKaaba, FaGraduationCap, FaUtensils } from "react-icons/fa";
 
 // Product configurations

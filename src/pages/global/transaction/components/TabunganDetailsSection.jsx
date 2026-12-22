@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { FaInfoCircle, FaCalendarCheck, FaClock, FaClipboardList, FaFileContract } from "react-icons/fa";
 import InfoRow from "./InfoRow";
 

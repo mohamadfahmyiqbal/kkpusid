@@ -38,7 +38,7 @@ export default defineConfig(({ mode }) => {
   const port = env.PORT ? parseInt(env.PORT, 10) : 3000;
 
   return {
-    plugins: [react(),
+    plugins: [react({ jsxRuntime: 'classic' }),
       VitePWA({
         registerType: 'autoUpdate',
         injectRegister: null,

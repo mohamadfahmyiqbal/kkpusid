@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Form } from "react-bootstrap";
 import { MdSearch } from "react-icons/md";
 import SegmentedControl from "../../../components/ui/SegmentedControl";

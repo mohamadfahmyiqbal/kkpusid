@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import PropTypes from "prop-types";
 import { CardHeader, ProgressBar, Badge } from "react-bootstrap";
 import { FaUserCircle } from "react-icons/fa";

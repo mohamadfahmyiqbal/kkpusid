@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Row, Col, Form, Button, Spinner } from "react-bootstrap";
 import { FaUpload } from "react-icons/fa";
 

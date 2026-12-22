@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import PropTypes from "prop-types";
 import { FaInfoCircle } from "react-icons/fa";
 import PaymentDetailsSection from "./PaymentDetailsSection";

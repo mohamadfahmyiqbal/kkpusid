@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import PropTypes from "prop-types";
 import Step1PersonalData from "./steps/Step1PersonalData";
 import Step2Account from "./steps/Step2Account";

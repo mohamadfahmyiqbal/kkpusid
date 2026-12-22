@@ -1,3 +1,4 @@
+import React from 'react';
 import { useEffect, useState } from "react";
 import { FaSyncAlt } from "react-icons/fa";
 import "./UpdateNotification.css";

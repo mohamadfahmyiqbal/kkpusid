@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Form, Button } from "react-bootstrap";
 import { FaSearch } from "react-icons/fa";
 import SegmentedControl from "../../../../components/ui/SegmentedControl";

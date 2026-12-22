@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Row, Col } from "react-bootstrap";
 import { FaCheckCircle, FaRegFileAlt } from "react-icons/fa";
 import { formatCurrency } from "./receiptHelpers";

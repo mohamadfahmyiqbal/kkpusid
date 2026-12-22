@@ -1,4 +1,5 @@
-import React, { memo } from "react";
+import React from 'react';
+import { memo } from "react";
 import { ACCESSIBILITY_LABELS } from "../../../constants/layout";
 
 const SidebarToggleButton = memo(({ sidebarShown, onClick, controlsId }) => {

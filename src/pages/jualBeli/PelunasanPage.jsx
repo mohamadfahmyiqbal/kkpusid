@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import React from 'react';
+import { useState, useEffect } from "react";
 import { Card, Button, Container, Spinner } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { MdAccountBalanceWallet } from "react-icons/md";

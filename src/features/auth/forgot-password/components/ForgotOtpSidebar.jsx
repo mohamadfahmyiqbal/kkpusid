@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { FaShieldAlt, FaClock, FaSyncAlt, FaUsers, FaGift, FaHeadset } from "react-icons/fa";
 
 export default function ForgotOtpSidebar({ emailHp }) {

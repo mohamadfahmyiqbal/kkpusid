@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { FaBell, FaClock } from "react-icons/fa";
 import bellImg from "../../../../assets/images/notification_bell.png";
 

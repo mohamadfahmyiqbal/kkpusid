@@ -1,6 +1,7 @@
 // fe/src/features/dashboard/components/FinancialSection.jsx
 
-import React, { useState, useMemo, useRef, useCallback } from "react";
+import React from 'react';
+import { useState, useMemo, useRef, useCallback } from "react";
 import { FaWallet, FaUniversity, FaLayerGroup, FaChartLine, FaShieldAlt, FaRegMoneyBillAlt, FaHandHoldingUsd, FaShoppingCart } from "react-icons/fa";
 import { useProfile } from "../../../components/layout/contexts";
 import { useFinancialSummary } from "../hooks/useFinancialSummary";

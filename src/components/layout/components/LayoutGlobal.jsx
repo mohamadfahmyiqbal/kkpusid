@@ -1,4 +1,5 @@
-import React, { useCallback, lazy, Suspense } from "react";
+import React from 'react';
+import { useCallback, lazy, Suspense } from "react";
 import { useProfile } from "../contexts";
 import { useTheme } from "../../../contexts/ThemeContext";
 import { useKeyboardShortcuts } from "../../../hooks/useKeyboardShortcuts";

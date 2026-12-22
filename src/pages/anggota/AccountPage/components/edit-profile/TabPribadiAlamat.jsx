@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Row, Col, Form } from "react-bootstrap";
 import { FaIdCard, FaMapMarkerAlt } from "react-icons/fa";
 import Select from "react-select";

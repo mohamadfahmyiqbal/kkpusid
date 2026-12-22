@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React from 'react';
+import { useState, useEffect, useRef, useCallback } from "react";
 import { MdSavings, MdAccountBalanceWallet, MdStars } from "react-icons/md";
 import USimpanan from "../../../../utils/api/USimpanan";
 import InformasiRekeningCard from "../components/InformasiRekeningCard";

@@ -1,7 +1,8 @@
 // pages/global/ReceiptPage/ReceiptPage.jsx
 // Halaman Resi Pembayaran / Penarikan
 
-import React, { useState, useEffect, useRef } from "react";
+import React from 'react';
+import { useState, useEffect, useRef } from "react";
 import { Container, Card, Spinner } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";

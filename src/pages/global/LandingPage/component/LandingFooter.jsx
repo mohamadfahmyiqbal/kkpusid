@@ -1,4 +1,5 @@
-import React, { memo } from "react";
+import React from 'react';
+import { memo } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import { FaPhoneAlt, FaEnvelope, FaMapMarkedAlt } from "react-icons/fa";
 import { scrollToSection } from "../hooks/useScroll";

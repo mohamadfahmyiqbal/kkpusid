@@ -1,6 +1,7 @@
 // src/components/ui/WebcamCaptureField.jsx (PERBAIKAN FINAL - Menggunakan react-webcam)
 
-import React, { useState, useCallback, useEffect, useRef } from "react";
+import React from 'react';
+import { useState, useCallback, useEffect, useRef } from "react";
 import { Card, Button, Form, Spinner } from "react-bootstrap";
 import {
   FaCamera,

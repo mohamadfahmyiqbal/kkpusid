@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Button, Spinner } from "react-bootstrap";
 import { EDIT_PROFILE_TABS } from "./EditProfileNavTabs";
 

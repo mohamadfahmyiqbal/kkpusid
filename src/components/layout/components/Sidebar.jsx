@@ -1,9 +1,5 @@
-import React, {
-  useState,
-  useCallback,
-  memo,
-  useMemo,
-} from "react";
+import React from 'react';
+import { useState, useCallback, memo, useMemo } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import { jwtEncode, jwtDecodePage } from "../../../utils/helpers";
 import masjidImage from "../../../assets/images/masjid.png";

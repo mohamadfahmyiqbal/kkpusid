@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Card, Button, Row, Col } from "react-bootstrap";
 import ProtectedImage from "../../../../components/ui/ProtectedImage";
 import {

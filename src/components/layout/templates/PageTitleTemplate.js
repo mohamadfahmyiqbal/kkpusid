@@ -1,3 +1,4 @@
+import React from 'react';
 // Template untuk implementasi PageTitle di halaman lain
 // Copy dan sesuaikan untuk setiap halaman
 

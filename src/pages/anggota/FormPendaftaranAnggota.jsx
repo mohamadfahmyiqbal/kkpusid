@@ -12,6 +12,7 @@ import {
 } from "react-bootstrap";
 import Header from "../../comp/global/header/Header";
 import Sidebar from "../../comp/global/Sidebar";
+import React from 'react';
 import { useCallback, useState, useEffect, useMemo } from "react";
 import UAnggota from "../../utils/UAnggota";
 import notification from "../../comp/global/Notification";

@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Row, Col, Form, InputGroup } from "react-bootstrap";
 import { FaBriefcase, FaBuilding, FaMapMarkerAlt } from "react-icons/fa";
 

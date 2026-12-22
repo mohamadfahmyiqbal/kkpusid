@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { FaBell, FaCheckDouble } from "react-icons/fa";
 import PropTypes from "prop-types";
 import { sanitizeText, safeDateFormat } from "../../../utils/sanitization";

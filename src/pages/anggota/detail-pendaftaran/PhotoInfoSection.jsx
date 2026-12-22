@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Row, Col, Image } from "react-bootstrap";
 import { getFotoSrc } from "../../../utils/fotoHelper";
 
