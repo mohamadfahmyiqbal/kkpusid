@@ -21,17 +21,8 @@ export const useDetailSaldo = (decodedToken) => {
   // Use category from token; default to SS_SUKARELA only if token has no category
   const tokenCategory = decodedToken?.category;
   const categoryCode = tokenCategory || "SS_SUKARELA";
-  // Warn if falling back to default category (helps diagnose balance=0 issues)
-  if (!tokenCategory) {
-    // In production this could go to a monitoring service
-    // console.warn("useDetailSaldo: decodedToken missing category, defaulting to SS_SUKARELA");
-  }
-  return {
-    categoryCode,
-    displayName: decodedToken?.displayName || "Simpanan Sukarela",
-    returnPage: decodedToken?.return || "simpananPage",
-  };
-
+  const displayName = decodedToken?.displayName || "Simpanan Sukarela";
+  const returnPage = decodedToken?.return || "simpananPage";
   const fetchData = useCallback(async () => {
     setLoading(true);
     setError(null);
