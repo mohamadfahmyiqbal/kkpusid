@@ -27,6 +27,7 @@ import { motion } from "framer-motion";
 import Alert from "../../../../components/ui/SwalAlert";
 import Swal from "sweetalert2";
 import UBilling from "../../../../utils/api/UBilling";
+import ProtectedFileViewer from "../../ReceiptPage/components/ProtectedFileViewer";
 
 const InvoiceActions = ({
   isPaid,
@@ -368,14 +369,13 @@ const InvoiceActions = ({
                 <td className="bg-light fw-semibold text-muted">Lampiran Bukti Transfer</td>
                 <td>
                   {txData?.proof_of_transfer || txData?.proof_url ? (
-                    <a
-                      href={txData?.proof_of_transfer || txData?.proof_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1 rounded-pill"
-                    >
-                      <FaExternalLinkAlt size={12} /> Buka Bukti Struk
-                    </a>
+                    <ProtectedFileViewer
+                      url={txData?.proof_of_transfer || txData?.proof_url}
+                      title="Bukti Struk"
+                      isImage={/\.(png|jpe?g|gif|webp)$/i.test(txData?.proof_of_transfer || txData?.proof_url || "")}
+                      className="img-fluid rounded-4 border shadow-sm"
+                      style={{ maxHeight: "300px", objectFit: "contain" }}
+                    />
                   ) : (
                     <span className="text-muted small">Tersimpan</span>
                   )}
