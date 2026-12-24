@@ -7,7 +7,6 @@ import { useLoginForm } from "../hooks/useLoginForm";
 import { AUTH_CONSTANTS } from "../../constants/authConstants";
 import "./LoginPage.css";
 
-const REGISTER_PATH = `/${jwtEncode({ page: "accountRegisterPage" })}`;
 const FORGOT_PASSWORD_PATH = `/${jwtEncode({ page: "authForgotPassword" })}`;
 
 export default function LoginPage() {
@@ -163,17 +162,6 @@ export default function LoginPage() {
                           </Button>
                         </Col>
 
-                        <Col md={12} className="text-center mt-4 pt-2">
-                          <p className="text-muted small">
-                            Belum memiliki akun anggota?{" "}
-                            <a
-                              href={REGISTER_PATH}
-                              className="text-decoration-none fw-bold text-primary"
-                            >
-                              Daftar di Sini
-                            </a>
-                          </p>
-                        </Col>
                       </Row>
                     </Form>
                   </div>
