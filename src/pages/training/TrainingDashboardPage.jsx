@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React from 'react';
+import { useState, useEffect, useCallback } from "react";
 import {
   Container,
   Row,
@@ -170,7 +171,7 @@ const TrainingDashboardPage = () => {
 
   if (loading) {
     return (
-      <div className="d-flex flex-column justify-content-center align-items-center vh-100">
+      <div className="page-state-fill">
         <Spinner animation="border" variant="primary" />
         <p className="mt-3 text-muted fw-medium">Memuat kurikulum training...</p>
       </div>
@@ -178,8 +179,8 @@ const TrainingDashboardPage = () => {
   }
 
   return (
-    <Container fluid className="px-2 px-md-3 py-3 fade-in">
-      <Row>
+    <Container fluid className="px-0 py-3 fade-in">
+      <Row className="mx-0">
         <Col xs={12}>
             {error && (
               <Alert variant="danger" className="mb-4">

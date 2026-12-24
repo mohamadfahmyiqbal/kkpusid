@@ -1,0 +1,49 @@
+/**
+ * Auth Setup - Generates storage state for authenticated tests
+ * 
+ * Run this file once to create playwright/.auth/user.json
+ * Usage: npx playwright test tests/auth.setup.mjs --headed
+ * 
+ * Test credentials (auto-generated):
+ * Email: e2e.test@kkpus.id
+ * Password: P@ssw0rd123!
+ */
+
+import { test } from '@playwright/test';
+
+test('authenticate and save storage state', async ({ page }) => {
+  const TEST_EMAIL = 'e2e.test@kkpus.id';
+  const TEST_PASSWORD = 'P@ssw0rd123!';
+  const BASE_URL = 'http://localhost:3000';
+  
+  // Navigate to login page
+  await page.goto(`${BASE_URL}/auth/login`);
+  
+  // Wait for login form to be visible
+  await page.waitForSelector('form', { timeout: 10000 });
+  
+  // Fill email/HP field (field accepts both email and WhatsApp number)
+  // ID: login-email-phone, label: "Email atau Nomor WhatsApp"
+  await page.fill('#login-email-phone', TEST_EMAIL);
+  
+  // Fill password field
+  // Input type: password
+  await page.fill('input[type="password"]', TEST_PASSWORD);
+  
+  // Submit login form
+  await page.click('button[type="submit"]');
+  
+  // Wait for navigation to dashboard
+  await page.waitForURL('**/dashboard', { timeout: 15000 });
+  
+  // Verify login success (should see user info or notifications)
+  await page.waitForSelector('[data-testid="user-avatar"], .user-dropdown, .navbar-brand, .sidebar-user', {
+    timeout: 10000,
+  });
+  
+  // Save storage state for reuse in other tests
+  await test.info().attach('storageState', {
+    body: await page.context().storageState(),
+    contentType: 'application/json',
+  });
+});

@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Card, Nav, Spinner } from 'react-bootstrap';
+import { Card, Spinner } from 'react-bootstrap';
 import { FaHistory, FaExclamationCircle } from 'react-icons/fa';
 import UBilling from '../../../../utils/api/UBilling';
+import SegmentedControl from '../../../../components/ui/SegmentedControl';
 import BillList from '../../../global/BillingPage/components/BillList';
 import HistoryList from '../../../global/BillingPage/components/HistoryList';
 
@@ -68,33 +69,27 @@ const SimpananBillingTabs = ({ activeType }) => {
   return (
     <Card className="border-0 shadow-sm rounded-4 mt-4 overflow-hidden">
       <Card.Header className="bg-white border-bottom-0 pt-4 pb-0 px-4">
-        <Nav variant="pills" className="custom-nav-pills gap-2 pb-3" style={{ flexWrap: 'nowrap', overflowX: 'auto' }}>
-          <Nav.Item>
-            <Nav.Link 
-              active={activeTab === 'pending'} 
-              onClick={() => setActiveTab('pending')}
-              className="d-flex align-items-center gap-2 rounded-pill px-4 py-2"
-              style={{ fontWeight: '600', whiteSpace: 'nowrap', transition: 'all 0.2s' }}
-            >
-              <FaExclamationCircle />
-              Tagihan
-              {bills.length > 0 && (
-                <span className="badge bg-danger rounded-pill ms-1">{bills.length}</span>
-              )}
-            </Nav.Link>
-          </Nav.Item>
-          <Nav.Item>
-            <Nav.Link 
-              active={activeTab === 'history'} 
-              onClick={() => setActiveTab('history')}
-              className="d-flex align-items-center gap-2 rounded-pill px-4 py-2"
-              style={{ fontWeight: '600', whiteSpace: 'nowrap', transition: 'all 0.2s' }}
-            >
-              <FaHistory />
-              Riwayat
-            </Nav.Link>
-          </Nav.Item>
-        </Nav>
+        <div className="pb-3">
+          <SegmentedControl
+            ariaLabel="Tagihan atau riwayat"
+            variant="tabs"
+            value={activeTab}
+            onChange={setActiveTab}
+            options={[
+              {
+                value: 'pending',
+                label: 'Tagihan',
+                icon: <FaExclamationCircle />,
+                badge: bills.length > 0 ? bills.length : undefined,
+              },
+              {
+                value: 'history',
+                label: 'Riwayat',
+                icon: <FaHistory />,
+              },
+            ]}
+          />
+        </div>
       </Card.Header>
       <Card.Body className="p-0 bg-light">
         {activeTab === 'pending' && (
@@ -108,26 +103,6 @@ const SimpananBillingTabs = ({ activeType }) => {
           </div>
         )}
       </Card.Body>
-
-      <style>{`
-        .custom-nav-pills .nav-link {
-          color: #64748b;
-          background: #f1f5f9;
-          border: 1px solid transparent;
-        }
-        .custom-nav-pills .nav-link:hover {
-          background: #e2e8f0;
-          color: #334155;
-        }
-        .custom-nav-pills .nav-link.active {
-          color: #fff;
-          background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-          box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
-        }
-        .custom-nav-pills::-webkit-scrollbar {
-          display: none;
-        }
-      `}</style>
     </Card>
   );
 };

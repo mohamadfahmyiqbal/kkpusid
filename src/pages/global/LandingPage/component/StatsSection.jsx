@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Container, Row, Col } from "react-bootstrap";
 import {
   FaUsers,
@@ -12,22 +12,22 @@ const StatsSection = ({ stats = null }) => {
     ? [
         {
           icon: <FaUsers />,
-          value: `${stats.active_members}+`,
+          value: `${stats.active_members ?? 0}+`,
           label: "Anggota Aktif",
         },
         {
           icon: <FaBriefcase />,
-          value: `${stats.financed_businesses}+`,
+          value: `${stats.financed_businesses ?? 0}+`,
           label: "Usaha Dibiayai",
         },
         {
           icon: <FaChartLine />,
-          value: `${stats.satisfaction_rate}%`,
+          value: `${stats.satisfaction_rate ?? 0}%`,
           label: "Tingkat Kepuasan",
         },
         {
           icon: <FaMapMarkerAlt />,
-          value: `${stats.cities}+`,
+          value: `${stats.cities ?? 0}+`,
           label: "Kota di Indonesia",
         },
       ]

@@ -4,7 +4,7 @@
 }
 
 .bg-gradient-success {
-  background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+  background: linear-gradient(135deg, #065f46 0%, #10b981 100%) !important;
 }
 
 .table-responsive-custom {
@@ -38,7 +38,7 @@
   .bg-gradient-success {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
-    background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+    background: linear-gradient(135deg, #065f46 0%, #10b981 100%) !important;
     color: white !important;
   }
 

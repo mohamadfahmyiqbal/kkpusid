@@ -1,4 +1,5 @@
-import React, { useMemo } from "react";
+import React from 'react';
+import { useMemo } from "react";
 import { ListGroup, Spinner } from "react-bootstrap";
 import { FaArrowUp } from "react-icons/fa";
 import { formatRupiah } from "../../../../utils/helper/formatRupiah";

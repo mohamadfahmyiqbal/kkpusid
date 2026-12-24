@@ -1,6 +1,7 @@
 // pages/tabungan/TabunganPage.jsx
 
-import React, { useState, useCallback, useEffect } from "react";
+import React from 'react';
+import { useState, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { MdSavings, MdAccountBalanceWallet, MdSchool, MdPets } from "react-icons/md";
 import { FaShieldAlt } from "react-icons/fa";
@@ -8,6 +9,7 @@ import TabunganService from "../../services/tabungan.service";
 
 import ProgramStatusCard from "../../components/program/ProgramStatusCard";
 import { jwtEncode } from "../../utils/helpers";
+import SegmentedControl from "../../components/ui/SegmentedControl";
 import "./TabunganPage.css";
 import Alert from "../../components/ui/SwalAlert";
 ;
@@ -100,7 +102,7 @@ const ActiveTabunganCard = ({ accountData, onSetoran, onPencairan, productName }
 
         <div className="bg-white bg-opacity-10 rounded-4 p-3 mb-3" style={{ backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.2)' }}>
           <div className="d-flex justify-content-between mb-1 align-items-center">
-            <span className="small opacity-75">Saldo Terkumpul</span>
+            <span className="small opacity-75">Saldo per program tabungan</span>
             <span className="fw-bold fs-5">{formatIDR(currentBalance)}</span>
           </div>
           <div className="d-flex justify-content-between mb-2 align-items-center">
@@ -274,23 +276,18 @@ export default function TabunganPage() {
         <>
           {/* Tabs Navigation */}
           {programs.length > 0 ? (
-            <div className="tabungan-tabs-container mb-4 px-2">
-              <div className="d-flex flex-column flex-md-row gap-2 overflow-auto pb-2 tabungan-scroll-hide">
-                {programs.map((opt) => {
-                  const isActive = activeProgramId === opt.saving_target_id;
-                  const Icon = getIconForCategory(opt.category);
-                  return (
-                    <button
-                      key={opt.saving_target_id}
-                      onClick={() => handleProductChange(opt.saving_target_id)}
-                      className={`tabungan-tab-btn ${isActive ? "active" : ""}`}
-                    >
-                      <Icon size={18} />
-                      <span>{opt.target_name}</span>
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="mb-4 px-2">
+              <SegmentedControl
+                ariaLabel="Program tabungan"
+                variant="tabs"
+                value={activeProgramId}
+                onChange={handleProductChange}
+                options={programs.map((opt) => ({
+                  value: opt.saving_target_id,
+                  label: opt.target_name,
+                  icon: getIconForCategory(opt.category),
+                }))}
+              />
             </div>
           ) : (
             <div className="px-2 text-center text-muted mt-5">

@@ -28,33 +28,6 @@ class UNotification {
   getVapidPublicKey() {
     return http.get("/push/vapid-public-key");
   }
-
-  /**
-   * Registrasi Web-Push (Opsional jika controller tersedia)
-   */
-  async subscribePush(subscription, memberId) {
-    const payload = {
-      member_id: memberId,
-      subscription: {
-        endpoint: subscription.endpoint,
-        keys: {
-          p256dh: btoa(
-            String.fromCharCode.apply(
-              null,
-              new Uint8Array(subscription.getKey("p256dh")),
-            ),
-          ),
-          auth: btoa(
-            String.fromCharCode.apply(
-              null,
-              new Uint8Array(subscription.getKey("auth")),
-            ),
-          ),
-        },
-      },
-    };
-    return http.post("/push/subscribe", payload);
-  }
 }
 
 const uNotification = new UNotification();

@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Form } from "react-bootstrap";
 import { FaInfoCircle } from "react-icons/fa";
 import { NumericFormat } from "react-number-format";

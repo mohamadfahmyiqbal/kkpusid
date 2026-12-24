@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Button } from "react-bootstrap";
 import { FaPrint } from "react-icons/fa";
 import { motion } from "framer-motion";

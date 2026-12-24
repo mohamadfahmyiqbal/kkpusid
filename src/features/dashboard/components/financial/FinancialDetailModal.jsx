@@ -11,7 +11,7 @@ const FinancialDetailModal = ({ show, onHide, details, formatCurrency }) => {
       </Modal.Header>
       <Modal.Body>
         {details && details.length > 0 ? (
-          <Table responsive hover>
+          <Table responsive hover aria-label="Tabel data">
             <thead>
               <tr>
                 <th>Jenis</th>

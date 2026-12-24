@@ -1,3 +1,4 @@
+import React from 'react';
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import moment from "moment";
 import USimpanan from "../../../../utils/api/USimpanan";
@@ -17,14 +18,11 @@ export const useDetailSaldo = (decodedToken) => {
   });
   const [transactionType, setTransactionType] = useState("ALL");
 
-  const { categoryCode, displayName, returnPage } = useMemo(() => {
-    return {
-      categoryCode: decodedToken?.category || "SS_SUKARELA",
-      displayName: decodedToken?.displayName || "Simpanan Sukarela",
-      returnPage: decodedToken?.return || "simpananPage",
-    };
-  }, [decodedToken]);
-
+  // Use category from token; default to SS_SUKARELA only if token has no category
+  const tokenCategory = decodedToken?.category;
+  const categoryCode = tokenCategory || "SS_SUKARELA";
+  const displayName = decodedToken?.displayName || "Simpanan Sukarela";
+  const returnPage = decodedToken?.return || "simpananPage";
   const fetchData = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -33,7 +31,7 @@ export const useDetailSaldo = (decodedToken) => {
       const signal = abortControllerRef.current.signal;
 
       const [balanceRes, historyRes] = await Promise.all([
-        USimpanan.getAccountDetail(categoryCode, { signal }),
+        USimpanan.getAccountDetail({ category: categoryCode }, { signal }),
         USimpanan.getSavingsHistory(
           {
             category: categoryCode,

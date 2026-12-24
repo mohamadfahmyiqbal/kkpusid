@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Row, Col, Form } from "react-bootstrap";
 
 export default function DocumentUploadSection({

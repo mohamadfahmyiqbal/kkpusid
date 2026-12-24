@@ -1,4 +1,5 @@
-import React, { useMemo, useCallback } from "react";
+import React from 'react';
+import { useMemo, useCallback } from "react";
 import {
   FaUser,
   FaBriefcase,
@@ -34,7 +35,7 @@ const CS_WHATSAPP_LINK = "https://wa.me/6281234567890";
 
 export default function DashboardPage() {
   const navigate = useNavigate();
-  const { userData, loading: profileLoading, error: profileError } = useProfile();
+  const { userData, loading: profileLoading, error: profileError, retryProfile } = useProfile();
   const roleConfigs = useDashboardRole(userData);
   const {
     isRegistered,
@@ -193,7 +194,7 @@ export default function DashboardPage() {
           <Card.Body>
             <h4 className="mb-3">Gagal Memuat Data</h4>
             <p className="text-muted mb-4">Maaf, kami mengalami kendala saat memuat data profil Anda. Silakan coba lagi.</p>
-            <Button variant="primary" onClick={() => window.location.reload()}>
+            <Button variant="primary" onClick={retryProfile}>
               Muat Ulang Halaman
             </Button>
           </Card.Body>

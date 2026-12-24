@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Card, Table } from "react-bootstrap";
 import { FaHistory } from "react-icons/fa";
 import { formatCurrency, formatDate } from "./tabunganHelpers";
@@ -14,7 +14,7 @@ export default function TransactionHistoryTable({ transactions }) {
           </h6>
         </div>
         <div className="table-responsive">
-          <Table hover className="align-middle mb-0">
+          <Table hover className="align-middle mb-0" aria-label="Tabel data">
             <thead>
               <tr>
                 <th>Tanggal</th>

@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React from 'react';
+import { useState } from "react";
 import { FaCamera, FaIdCard, FaExclamationTriangle } from "react-icons/fa";
 import { getFotoSrc } from "../../../../../utils/fotoHelper";
 

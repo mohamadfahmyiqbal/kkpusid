@@ -1,17 +1,17 @@
-import React from "react";
+import React from 'react';
 import { Card } from "react-bootstrap";
 import { formatRupiah } from "../../../../utils/helper/formatRupiah";
 
-const SummaryCard = ({ summary, balanceSummary, transactionsLength }) => {
+const SummaryCard = ({ summary, balanceSummary, transactionsLength, simpananWajib }) => {
   return (
     <Card className="border-0 shadow-sm h-100 rounded-4">
       <Card.Body className="p-4">
         <h6 className="fw-bold mb-4 text-muted">Ringkasan Periode</h6>
 
         <div className="mb-3">
-          <small className="text-muted d-block">Total Setoran</small>
+          <small className="text-muted d-block">Saldo Simpanan</small>
           <h4 className="text-success fw-bold">
-            Rp {formatRupiah(summary.totalDeposit.toString())}
+            Rp {formatRupiah(simpananWajib?.toString() || "0")}
           </h4>
         </div>
 

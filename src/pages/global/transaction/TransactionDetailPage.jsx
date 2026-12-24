@@ -1,4 +1,5 @@
-import React, { useEffect, useState, useCallback, useMemo } from "react";
+import React from 'react';
+import { useEffect, useState, useCallback, useMemo } from "react";
 import PropTypes from "prop-types";
 import { Card, Row, Col } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
@@ -181,11 +182,11 @@ const TransactionDetailPage = ({ decodedToken }) => {
     : "penarikan";
 
   return (
-    <div className="bg-light min-vh-100 pb-5">
+    <div className="bg-light pb-5">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="container-fluid py-4 px-3 px-md-4"
+        className="container-fluid py-4 px-0"
       >
         <Row className="justify-content-center">
           <Col xs={12}>

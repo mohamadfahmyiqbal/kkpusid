@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { FaFileInvoiceDollar, FaCalendarAlt, FaTag, FaCertificate } from "react-icons/fa";
 import InfoRow from "./InfoRow";
 import moment from "moment";

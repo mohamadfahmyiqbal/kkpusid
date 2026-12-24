@@ -1,6 +1,7 @@
 // fe/src/pages/program/arisan/ArisanPage.jsx
 
-import React, { useState, useCallback, useEffect } from "react";
+import React from 'react';
+import { useState, useCallback, useEffect } from "react";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
@@ -39,7 +40,7 @@ export default function ArisanPage() {
     setIsLoading(true);
     setError(null);
     try {
-      const token = localStorage.getItem("token");
+      const token = sessionStorage.getItem("token");
       const headers = {
         "Content-Type": "application/json",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -210,8 +211,8 @@ export default function ArisanPage() {
   return (
     <div className="arisan-page-container pb-5 font-outfit">
       <Container fluid className="mt-4 px-3 px-md-4">
-        <Row className="justify-content-center">
-          <Col xl={10} lg={11} md={12}>
+        <Row>
+          <Col xs={12}>
             <ArisanProgramTabs
               activeTab={activeTab}
               onTabChange={handleTabChange}

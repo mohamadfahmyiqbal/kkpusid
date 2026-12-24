@@ -1,4 +1,5 @@
-import React, { Component } from "react";
+import React from 'react';
+import { Component } from "react";
 import { Button, Card } from "react-bootstrap";
 import { FaExclamationTriangle, FaHome, FaRedo } from "react-icons/fa";
 import { jwtEncode } from "../../utils/helpers";

@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Form, Row, Col, InputGroup } from "react-bootstrap";
 import { FaUniversity, FaCreditCard, FaUserCircle } from "react-icons/fa";
 

@@ -1,12 +1,7 @@
 // pages/program/ProgramPage.jsx
 
-import React, {
-  useState,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-} from "react";
+import React from 'react';
+import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import Alert from "react-bootstrap/Alert";
 import Button from "react-bootstrap/Button";
 import Table from "react-bootstrap/Table";
@@ -280,7 +275,7 @@ export default function ProgramPage() {
               </div>
             </div>
             <div className="table-responsive">
-              <Table hover className="align-middle bg-white rounded-3 overflow-hidden shadow-sm text-sm">
+              <Table hover className="align-middle bg-white rounded-3 overflow-hidden shadow-sm text-sm" aria-label="Tabel data">
                 <thead className="bg-light">
                   <tr>
                     <th>Nama Program</th>

@@ -1,0 +1,51 @@
+/**
+ * Account Page E2E Tests - kkpusid
+ * Tests for account/profile management
+ */
+
+import { test, expect } from '@playwright/test';
+
+test.use({ storageState: 'playwright/.auth/user.json' });
+
+test.describe('Account Page', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/account');
+    await expect(page).toHaveURL(/\/account/);
+  });
+
+  test('should display user profile information', async ({ page }) => {
+    // Check for profile section
+    await expect(page.getByText(/nik/i, { approximate: true })).toBeVisible();
+    await expect(page.getByText(/nama/i, { approximate: true })).toBeVisible();
+    
+    // Check for profile photo
+    const profilePhoto = page.getByRole('img', { name: /avatar/i });
+    if (await profilePhoto.count() > 0) {
+      await expect(profilePhoto).toBeVisible();
+    }
+  });
+
+  test('should navigate to edit profile page', async ({ page }) => {
+    const editProfileLink = page.getByRole('button', { name: /edit/i });
+    await editProfileLink.click();
+    
+    await expect(page).toHaveURL(/\/account\/edit/);
+  });
+
+  test('should display account details', async ({ page }) => {
+    // Check for various account details
+    await expect(page.getByText(/nik/i, { approximate: true })).toBeVisible();
+    await expect(page.getByText(/alamat/i, { approximate: true })).toBeVisible();
+    await expect(page.getByText(/telepon/i, { approximate: true })).toBeVisible();
+  });
+
+  test('should navigate to registration history', async ({ page }) => {
+    const registrationHistoryLink = page.getByRole('link', { name: /riwayat pendaftaran/i });
+    await expect(registrationHistoryLink).toBeVisible();
+  });
+
+  test('should display registration status', async ({ page }) => {
+    const statusText = page.getByText(/status verifikasi/i, { approximate: true });
+    await expect(statusText).toBeVisible();
+  });
+});

@@ -42,16 +42,6 @@ class AuthService {
   async getVapidPublicKey() {
     return await UNotification.getVapidPublicKey();
   }
-
-  /**
-   * Subscribe push notification
-   * @param {Object} subscription - Push subscription object
-   * @param {string} memberId - Member ID
-   * @returns {Promise} Response dari API
-   */
-  async subscribePush(subscription, memberId) {
-    return await UNotification.subscribePush(subscription, memberId);
-  }
 }
 
 const authService = new AuthService();

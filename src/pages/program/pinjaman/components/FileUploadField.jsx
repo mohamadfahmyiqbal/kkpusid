@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React from 'react';
+import { useState } from "react";
 import { Form, Button, ProgressBar } from "react-bootstrap";
 import { FaUpload, FaCheck, FaExclamationTriangle, FaTrashAlt } from "react-icons/fa";
 import Swal from "sweetalert2";

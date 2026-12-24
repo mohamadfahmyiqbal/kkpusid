@@ -1,10 +1,5 @@
-import React, {
-  useState,
-  useEffect,
-  useRef,
-  useCallback,
-  useMemo
-} from "react";
+import React from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import {
   Form,
   Spinner,
@@ -244,7 +239,7 @@ const FormPengajuanTabungan = () => {
 
   if (!programData) {
     return (
-      <Container className="py-5 text-center">
+      <Container fluid className="py-5 text-center px-3">
         <Spinner animation="border" />
         <p className="mt-3">Memuat Data Program...</p>
       </Container>
@@ -257,7 +252,7 @@ const FormPengajuanTabungan = () => {
     <div className="form-pengajuan-page pb-5 px-0">
       <Container fluid className="px-0 mt-4 font-outfit">
         <Form onSubmit={handleSubmit} noValidate>
-          <Row className="g-4">
+          <Row className="g-4 mx-0">
             {/* LEFT COLUMN: Input Fields */}
             <Col lg={7} xl={8}>
               <motion.div

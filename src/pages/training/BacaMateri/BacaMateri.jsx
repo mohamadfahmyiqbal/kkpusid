@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React from 'react';
+import { useState, useEffect, useCallback } from "react";
 import { Container, Row, Col, Card, Button, Spinner } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { jwtEncode } from "../../../utils/helpers";
@@ -73,7 +74,7 @@ const BacaMateri = ({ decodedToken }) => {
 
   if (loading) {
     return (
-      <div className="d-flex flex-column justify-content-center align-items-center vh-100 bg-white">
+      <div className="page-state-fill">
         <Spinner animation="border" variant="primary" size="lg" />
         <p className="mt-3 text-muted">Membuka materi...</p>
       </div>

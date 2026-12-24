@@ -1,6 +1,7 @@
 // src/pages/tabungan/PenarikanTabunganPage/components/WithdrawalTabunganForm.jsx
 
-import React, { useState, useCallback } from "react";
+import React from 'react';
+import { useState, useCallback } from "react";
 import { Form, Button, Spinner } from "react-bootstrap";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";

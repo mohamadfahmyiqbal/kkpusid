@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { FaBell, FaClock } from "react-icons/fa";
 import NotificationRowItem from "./NotificationRowItem";
 

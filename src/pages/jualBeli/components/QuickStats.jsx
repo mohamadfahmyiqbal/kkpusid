@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { MdTrendingUp, MdTrendingDown, MdReceiptLong } from "react-icons/md";
 
 const QuickStats = ({ stats }) => {

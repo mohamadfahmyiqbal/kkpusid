@@ -1,4 +1,5 @@
-import React, { Component } from "react";
+import React from 'react';
+import { Component } from "react";
 import { FaExclamationTriangle, FaSync, FaHome } from "react-icons/fa";
 
 class ErrorBoundary extends Component {

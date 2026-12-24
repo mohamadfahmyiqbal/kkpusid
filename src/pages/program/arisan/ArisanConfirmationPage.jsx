@@ -1,6 +1,7 @@
 // pages/program/arisan/ArisanConfirmationPage.jsx (Dioptimasi)
 
-import React, { useCallback, useMemo } from "react";
+import React from 'react';
+import { useCallback, useMemo } from "react";
 import { Card, Button, Container, Row, Col} from "react-bootstrap";
 import { FaCheckCircle } from "react-icons/fa";
 import { useNavigate, useParams } from "react-router-dom";

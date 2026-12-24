@@ -2,6 +2,7 @@
 
 .rcp-container {
   max-width: 900px;
+  margin-inline: auto;
   font-family: 'Inter', 'Roboto', sans-serif;
 }
 

@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Button, Row, Col } from "react-bootstrap";
 import { FaExchangeAlt, FaMoneyBillWave } from "react-icons/fa";
 
@@ -9,7 +9,7 @@ const ActionButtons = ({
   balanceSummary,
 }) => {
   return (
-    <Row className="mt-4">
+    <Row className="mt-4 mx-0">
       <Col md={4}>
         <Button
           variant="outline-primary"

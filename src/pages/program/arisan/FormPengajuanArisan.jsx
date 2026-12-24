@@ -1,6 +1,7 @@
 // pages/program/arisan/FormPengajuanArisan.jsx
 
-import React, { useState, useCallback, useEffect, useMemo } from "react";
+import React from 'react';
+import { useState, useCallback, useEffect, useMemo } from "react";
 import { Container, Row, Col, Form, Spinner } from "react-bootstrap";
 import { FaCheck, FaExclamationTriangle } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
@@ -97,7 +98,7 @@ export default function FormPengajuanArisan({ decodedToken }) {
     }
 
     try {
-      const token = localStorage.getItem("token");
+      const token = sessionStorage.getItem("token");
       if (!token) {
         throw new Error("Token tidak ditemukan. Silakan login kembali.");
       }
@@ -173,7 +174,7 @@ export default function FormPengajuanArisan({ decodedToken }) {
     setIsLoading(true);
 
     try {
-      const token = localStorage.getItem("token");
+      const token = sessionStorage.getItem("token");
       if (!token) {
         throw new Error("Token tidak ditemukan. Silakan login kembali.");
       }

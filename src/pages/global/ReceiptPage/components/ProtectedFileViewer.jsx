@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import React from 'react';
+import { useState, useEffect } from "react";
 import { Spinner } from "react-bootstrap";
 
 export default function ProtectedFileViewer({
@@ -17,7 +18,7 @@ export default function ProtectedFileViewer({
     const fetchFile = async () => {
       try {
         setLoading(true);
-        const token = localStorage.getItem("token");
+        const token = sessionStorage.getItem("token");
         const headers = token ? { Authorization: `Bearer ${token}` } : {};
         const response = await fetch(url, { headers });
         if (!response.ok) throw new Error("Gagal mengunduh berkas");
@@ -60,7 +61,7 @@ export default function ProtectedFileViewer({
   }
 
   if (isImage) {
-    return <img src={blobUrl} alt={title} className={className} style={style} />;
+    return <img src={blobUrl} alt={title} className={className} style={style} loading="lazy" />;
   }
 
   return (

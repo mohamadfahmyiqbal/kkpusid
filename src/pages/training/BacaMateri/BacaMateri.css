@@ -3,7 +3,7 @@
 .baca-materi-container {
   animation: fadeIn 0.4s ease-out;
   background: #f8fafc;
-  min-height: 100vh;
+  min-height: calc(100vh - var(--layout-top-offset));
 }
 
 .materi-content-card {
@@ -50,13 +50,13 @@
 
 .reading-progress-fill {
   height: 100%;
-  background: #3b82f6;
+  background: #2563eb;
   width: 0%;
   transition: width 0.1s ease;
 }
 
 .btn-finish-reading {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #2563eb 0%, #2563eb 100%);
   border: none;
   border-radius: 12px;
   padding: 12px 30px;

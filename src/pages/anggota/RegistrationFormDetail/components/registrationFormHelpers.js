@@ -1,3 +1,4 @@
+import React from 'react';
 export const TOTAL_STEPS = 8;
 
 export const STEP_LABELS = [

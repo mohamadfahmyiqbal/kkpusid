@@ -1,6 +1,7 @@
 // components/transaksi/NoTransactionState.jsx
 
-import React, { memo } from "react";
+import React from 'react';
+import { memo } from "react";
 import { Card, Button } from "react-bootstrap";
 import { FaPlusCircle, FaFileInvoiceDollar } from "react-icons/fa";
 

@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Modal, Form } from "react-bootstrap";
 import { FaEdit } from "react-icons/fa";
 import Alert from "../../../../components/ui/SwalAlert";

@@ -1,4 +1,5 @@
-import React, { useState, useCallback, useEffect, memo } from "react";
+import React from 'react';
+import { useState, useCallback, useEffect, memo } from "react";
 import {
   Card,
   Button,
@@ -16,8 +17,7 @@ import Alert from "../../components/ui/SwalAlert";
 
 const SAVINGS_TYPES = [
   { value: 'SUKARELA', label: 'Simpanan Sukarela' },
-  { value: 'WAJIB', label: 'Simpanan Wajib' },
-  { value: 'BERJANGKA', label: 'Simpanan Berjangka' }
+  { value: 'WAJIB', label: 'Simpanan Wajib' }
 ];
 
 function FormSimpanan() {

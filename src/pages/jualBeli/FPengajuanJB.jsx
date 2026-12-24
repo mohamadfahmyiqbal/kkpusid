@@ -1,3 +1,4 @@
+import React from 'react';
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../../comp/global/header/Header";
@@ -234,7 +235,7 @@ export default function FPengajuanJB() {
                     <div className="bg-light px-3 py-2 fw-bold">
                       Summary Detail Kredit
                     </div>
-                    <Table responsive borderless className="mb-0">
+                    <Table responsive borderless className="mb-0" aria-label="Tabel data">
                       <tbody>
                         <tr>
                           <td className="fw-semibold">Nominal (Harga - DP)</td>

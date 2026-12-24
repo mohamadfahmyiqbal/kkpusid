@@ -1,11 +1,5 @@
-import React, {
-  memo,
-  useCallback,
-  useMemo,
-  useRef,
-  useEffect,
-  useState,
-} from "react";
+import React from 'react';
+import { memo, useCallback, useMemo, useRef, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import NotificationDetailModal from "./NotificationDetailModal";
 import { useNavigation } from "../../../hooks/useNavigation";
@@ -43,7 +37,7 @@ const NotificationDropdown = memo(function NotificationDropdown() {
       const rightOffset = window.innerWidth - rect.right;
       setDropdownPos({
         top: rect.bottom + 8,
-        right: Math.max(12, rightOffset - 4),
+        right: Math.min(window.innerWidth - dropdownWidth - 12, Math.max(12, rightOffset - 4)),
         width: dropdownWidth,
       });
       setIsAnimating(true);
@@ -71,7 +65,7 @@ const NotificationDropdown = memo(function NotificationDropdown() {
         const rightOffset = window.innerWidth - rect.right;
         setDropdownPos({
           top: rect.bottom + 8,
-          right: Math.max(12, rightOffset - 4),
+          right: Math.min(window.innerWidth - dropdownWidth - 12, Math.max(12, rightOffset - 4)),
           width: dropdownWidth,
         });
       }
@@ -79,7 +73,7 @@ const NotificationDropdown = memo(function NotificationDropdown() {
 
     const onOutside = (e) => {
       if (
-        !e.target.closest(".notification-dropdown") &&
+        !e.target.closest(".notification-dropdown-container") &&
         !e.target.closest(".nd-panel")
       ) {
         setIsDropdownOpen(false);
@@ -130,6 +124,8 @@ const NotificationDropdown = memo(function NotificationDropdown() {
             />
             <div
               className={`nd-panel ${isAnimating ? "animating-in" : ""}`}
+              role="region"
+              aria-label="Daftar notifikasi"
               style={{
                 position: "fixed",
                 top: dropdownPos.top,
@@ -171,6 +167,7 @@ const NotificationDropdown = memo(function NotificationDropdown() {
 
               {/* List */}
               <div
+                className="nd-list"
                 style={{
                   maxHeight: MAX_HEIGHTS.NOTIFICATION_LIST,
                   overflowY: "auto",

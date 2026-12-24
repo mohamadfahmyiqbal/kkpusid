@@ -1,11 +1,5 @@
-import React, {
-  memo,
-  useCallback,
-  useRef,
-  useEffect,
-  useState,
-  useMemo,
-} from "react";
+import React from 'react';
+import { memo, useCallback, useRef, useEffect, useState, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { Spinner } from "react-bootstrap";
 import {
@@ -100,7 +94,10 @@ const UserDropdown = memo(function UserDropdown({
     if (!isDropdownOpen) return;
 
     const onKey = (e) => {
-      if (e.key === "Escape") setIsDropdownOpen(false);
+      if (e.key === "Escape") {
+        setIsDropdownOpen(false);
+        btnRef.current?.focus();
+      }
     };
 
     const updatePos = () => {

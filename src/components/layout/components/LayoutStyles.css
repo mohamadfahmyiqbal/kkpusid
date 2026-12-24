@@ -227,3 +227,36 @@
   pointer-events: none;
   z-index: 1;
 }
+
+/* --- PERSISTENT TOPBAR (QF-01) ------------------------------------------
+   Single fixed header shared by every authenticated page. Height is a token
+   so LayoutGlobal, the horizontal desktop nav and the mobile drawer all
+   reserve the same space (including iOS safe-area insets). overflow is
+   visible so Bootstrap dropdowns anchored in the header are not clipped. */
+:root {
+  --topbar-height: 64px;
+  --app-nav-height: 48px;
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --topbar-height: 56px;
+  }
+}
+
+html {
+  scroll-padding-top: calc(var(--topbar-height, 64px) + 16px);
+}
+
+header.topbar.fixed-header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  transform: none !important;
+  height: calc(var(--topbar-height, 64px) + env(safe-area-inset-top, 0px)) !important;
+  padding-top: env(safe-area-inset-top, 0px);
+  z-index: 1040 !important;
+  overflow: visible !important;
+  box-shadow: 0 6px 20px rgba(2, 17, 61, 0.22);
+}

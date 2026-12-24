@@ -109,8 +109,8 @@ export const jwtEncode = (payload, options = {}) => {
 
       return `eyJhbGciOiJub25lIiwidHlwIjoiSldUIiwidmVyIjoiMS4wIn0.${fallbackBase64}.`;
     } catch (fallbackError) {
-      // Ultimate fallback
-      return "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJwYWdlIjoibGFuZGluZ1BhZ2UiLCJfZXJyb3IiOnRydWV9.";
+      // Explicit public route when token encoding is unavailable.
+      return "landingPage";
     }
   }
 };
@@ -121,6 +121,7 @@ export const jwtEncode = (payload, options = {}) => {
  * @returns {Object|null} Decoded payload atau null jika invalid
  */
 export const jwtDecodePage = (token) => {
+  if (token === "landingPage") return { page: "landingPage", _error: true };
   // Validasi input dasar
   if (!token || typeof token !== "string") {
     console.warn("Invalid token: must be a non-empty string");

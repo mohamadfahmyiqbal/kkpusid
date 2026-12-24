@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import Card from "../../../components/ui/Card";
 import Button from "../../../components/ui/Button";
 import { 
@@ -38,6 +38,7 @@ const SummaryStateCard = ({
             <h2 className="fw-bold mb-0 text-white font-outfit card-amount-value" style={{ fontSize: '30px' }}>
               Rp {Number(approvedFinancing?.paid_amount || 0).toLocaleString("id-ID")}
             </h2>
+            <div className="small opacity-70 mt-1">Saldo per transaksi pembiayaan ini</div>
           </div>
 
           {/* Info Details */}

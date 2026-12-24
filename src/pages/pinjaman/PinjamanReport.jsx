@@ -1,3 +1,4 @@
+import React from 'react';
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import Select from "react-select";
@@ -116,7 +117,7 @@ export default function PinjamanReport() {
           </Row>
 
           {/* 🔎 Form Filter */}
-          <Row className="g-3 mb-3">
+          <div className="mb-3">
             <Card className="shadow-sm">
               <CardBody>
                 <Form
@@ -143,6 +144,9 @@ export default function PinjamanReport() {
                           placeholder="Pilih Tahun"
                           className="react-select-container"
                           classNamePrefix="react-select"
+                          menuPortalTarget={document.body}
+                          menuPosition="fixed"
+                          styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}
                         />
                       </Form.Group>
                     </Col>
@@ -164,6 +168,9 @@ export default function PinjamanReport() {
                           placeholder="Pilih Tahun"
                           className="react-select-container"
                           classNamePrefix="react-select"
+                          menuPortalTarget={document.body}
+                          menuPosition="fixed"
+                          styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}
                         />
                       </Form.Group>
                     </Col>
@@ -197,7 +204,7 @@ export default function PinjamanReport() {
                 </Form>
               </CardBody>
             </Card>
-          </Row>
+          </div>
 
           {/* 📊 Tabel Data */}
           {isSearched && (

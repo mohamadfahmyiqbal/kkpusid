@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import PropTypes from "prop-types";
 import { Table, Button } from "react-bootstrap";
 import { MdTrackChanges, MdVisibility } from "react-icons/md";
@@ -23,7 +23,7 @@ export default function ArisanHistoryTable({ historyArisan, onDetailClick }) {
         <Table
           hover
           className="align-middle bg-white rounded-3 overflow-hidden shadow-sm text-sm"
-        >
+         aria-label="Tabel data">
           <thead className="bg-light">
             <tr>
               <th>Nama Program</th>

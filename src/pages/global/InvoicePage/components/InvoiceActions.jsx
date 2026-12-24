@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import React from 'react';
+import { useState, useEffect, useRef } from "react";
 import {
   Button,
   Spinner,
@@ -26,6 +27,7 @@ import { motion } from "framer-motion";
 import Alert from "../../../../components/ui/SwalAlert";
 import Swal from "sweetalert2";
 import UBilling from "../../../../utils/api/UBilling";
+import ProtectedFileViewer from "../../ReceiptPage/components/ProtectedFileViewer";
 
 const InvoiceActions = ({
   isPaid,
@@ -41,6 +43,8 @@ const InvoiceActions = ({
   const [bankAccounts, setBankAccounts] = useState([]);
   const [loadingBanks, setLoadingBanks] = useState(true);
   const [selectedBankId, setSelectedBankId] = useState(null);
+  const [bankError, setBankError] = useState(false);
+  const [bankAttempt, setBankAttempt] = useState(0);
 
   // Form State
   const [proofFile, setProofFile] = useState(null);
@@ -50,6 +54,13 @@ const InvoiceActions = ({
   const [senderAccountNo, setSenderAccountNo] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copySuccess, setCopySuccess] = useState("");
+  const copyRequest = useRef(0);
+
+  useEffect(() => {
+    return () => {
+      if (proofPreview) URL.revokeObjectURL(proofPreview);
+    };
+  }, [proofPreview]);
 
   // Local state hasil submission agar langsung berganti tampilan ke summary detail
   const [submittedData, setSubmittedData] = useState(null);
@@ -67,30 +78,62 @@ const InvoiceActions = ({
 
   // Fetch daftar rekening koperasi dari database
   useEffect(() => {
+    let active = true;
     const fetchBanks = async () => {
       try {
         setLoadingBanks(true);
+        setBankError(false);
+        setBankAccounts([]);
+        setSelectedBankId(null);
         const res = await UBilling.getCooperativeBanks();
+        if (!active) return;
         if (res.data?.status && Array.isArray(res.data.data)) {
+          // Rekening tujuan harus dipilih eksplisit oleh anggota. Jangan
+          // memilih rekening pertama secara diam-diam; handleSubmitProof
+          // menolak pengiriman selama belum ada pilihan yang valid.
           setBankAccounts(res.data.data);
-          if (res.data.data.length > 0) {
-            setSelectedBankId(res.data.data[0].id);
-          }
-        }
+        } else throw new Error("Invalid bank response");
       } catch (err) {
         console.error("Gagal memuat rekening koperasi:", err);
+        if (active) setBankError(true);
       } finally {
-        setLoadingBanks(false);
+        if (active) setLoadingBanks(false);
       }
     };
 
     fetchBanks();
-  }, []);
+    return () => { active = false; };
+  }, [bankAttempt]);
 
-  const handleCopy = (text, bankId) => {
-    navigator.clipboard.writeText(text);
-    setCopySuccess(bankId);
-    setTimeout(() => setCopySuccess(""), 2000);
+  useEffect(() => {
+    if (copySuccess === "") return;
+    const timer = setTimeout(() => setCopySuccess(""), 2000);
+    return () => clearTimeout(timer);
+  }, [copySuccess]);
+
+  const handleCopy = async (text, bankId) => {
+    const request = ++copyRequest.current;
+    setCopySuccess("");
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Clipboard unavailable");
+      }
+      await navigator.clipboard.writeText(text);
+      if (request === copyRequest.current) setCopySuccess(bankId);
+    } catch (err) {
+      if (request !== copyRequest.current) return;
+      Swal.fire({
+        icon: "warning",
+        title: "Gagal Menyalin Nomor Rekening",
+        text: "Silakan pilih dan salin nomor rekening berikut secara manual.",
+        input: "text",
+        inputValue: text,
+        inputAttributes: { readOnly: true, "aria-label": "Nomor rekening" },
+        confirmButtonText: "Tutup",
+        confirmButtonColor: "#0ea5e9",
+        didOpen: () => Swal.getInput()?.select(),
+      });
+    }
   };
 
   const handleFileChange = (e) => {
@@ -115,6 +158,11 @@ const InvoiceActions = ({
 
   const handleSubmitProof = async (e) => {
     e.preventDefault();
+
+    if (loadingBanks || bankError || !bankAccounts.some((bank) => bank.id === selectedBankId)) {
+      Swal.fire({ icon: "warning", title: "Rekening Tujuan Diperlukan", text: "Silakan pilih rekening resmi koperasi sebelum mengirim bukti." });
+      return;
+    }
 
     if (!proofFile) {
       Swal.fire({
@@ -161,7 +209,7 @@ const InvoiceActions = ({
           icon: "success",
           title: "Bukti Pembayaran Terkirim!",
           text: "Data pembayaran berhasil disimpan dan diteruskan ke Bendahara Koperasi untuk verifikasi.",
-          confirmButtonColor: "#007bff",
+          confirmButtonColor: "#0ea5e9",
         });
 
         if (onPaymentSubmitted) {
@@ -183,7 +231,7 @@ const InvoiceActions = ({
   };
 
   const selectedBank =
-    bankAccounts.find((b) => b.id === selectedBankId) || bankAccounts[0];
+    bankAccounts.find((b) => b.id === selectedBankId);
 
   return (
     <motion.div
@@ -279,7 +327,7 @@ const InvoiceActions = ({
 
           {/* TABEL RINCIAN PEMBAYARAN YANG DIKIRIM */}
           <h6 className="fw-bold text-secondary mb-3">Ringkasan Bukti Pembayaran:</h6>
-          <Table responsive bordered hover className="align-middle mb-4">
+          <Table responsive bordered hover className="align-middle mb-4" aria-label="Tabel data">
             <tbody>
               <tr>
                 <td className="bg-light fw-semibold text-muted" style={{ width: "35%" }}>
@@ -321,14 +369,13 @@ const InvoiceActions = ({
                 <td className="bg-light fw-semibold text-muted">Lampiran Bukti Transfer</td>
                 <td>
                   {txData?.proof_of_transfer || txData?.proof_url ? (
-                    <a
-                      href={txData?.proof_of_transfer || txData?.proof_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1 rounded-pill"
-                    >
-                      <FaExternalLinkAlt size={12} /> Buka Bukti Struk
-                    </a>
+                    <ProtectedFileViewer
+                      url={txData?.proof_of_transfer || txData?.proof_url}
+                      title="Bukti Struk"
+                      isImage={/\.(png|jpe?g|gif|webp)$/i.test(txData?.proof_of_transfer || txData?.proof_url || "")}
+                      className="img-fluid rounded-4 border shadow-sm"
+                      style={{ maxHeight: "300px", objectFit: "contain" }}
+                    />
                   ) : (
                     <span className="text-muted small">Tersimpan</span>
                   )}
@@ -407,6 +454,10 @@ const InvoiceActions = ({
               <Spinner animation="border" variant="primary" size="sm" />
               <div className="small text-muted mt-2">Memuat rekening tujuan...</div>
             </div>
+          ) : bankError ? (
+            <div role="alert" className="mb-4">Gagal memuat rekening tujuan. <Button variant="link" onClick={() => setBankAttempt((attempt) => attempt + 1)}>Coba lagi</Button></div>
+          ) : bankAccounts.length === 0 ? (
+            <div role="status" className="mb-4">Belum ada rekening tujuan tersedia.</div>
           ) : (
             <Row className="g-3 mb-4">
               {bankAccounts.map((bank) => {
@@ -418,6 +469,10 @@ const InvoiceActions = ({
                       whileHover={{ scale: 1.01 }}
                       whileTap={{ scale: 0.99 }}
                       onClick={() => setSelectedBankId(bank.id)}
+                      role="radio"
+                      aria-checked={isSelected}
+                      tabIndex={0}
+                      onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedBankId(bank.id); } }}
                       className={`cursor-pointer border-2 transition-all rounded-3 ${
                         isSelected
                           ? "border-primary bg-primary bg-opacity-10 shadow-sm"
@@ -522,6 +577,7 @@ const InvoiceActions = ({
                   <div className="mt-3 p-2 border rounded-3 text-center bg-light">
                     <div className="text-muted small mb-1">Pratinjau Bukti:</div>
                     <img
+                      loading="lazy"
                       src={proofPreview}
                       alt="Preview Bukti Transfer"
                       style={{ maxHeight: "200px", maxWidth: "100%", borderRadius: "8px" }}

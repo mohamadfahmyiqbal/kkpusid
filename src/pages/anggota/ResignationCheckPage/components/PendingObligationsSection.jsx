@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Row, Col, Badge } from "react-bootstrap";
 import { formatRupiah } from "./resignationHelpers";
 

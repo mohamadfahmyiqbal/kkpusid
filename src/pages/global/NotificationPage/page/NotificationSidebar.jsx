@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Button } from "react-bootstrap";
 import {
   FaBell,
@@ -105,6 +105,7 @@ export default function NotificationSidebar({
 
         <div className="np-help-illustration-box">
           <img
+            loading="lazy"
             src={supportImg}
             alt="Customer Support"
             className="np-help-illustration"

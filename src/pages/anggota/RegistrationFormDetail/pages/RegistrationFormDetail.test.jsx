@@ -1,3 +1,4 @@
+import React from 'react';
 // Regresi: saat pengguna mengetik untuk memperbaiki field yang error,
 // fokus tidak boleh berpindah sendiri ke field error lain. Fokus hanya
 // boleh berpindah sebagai reaksi satu-kali terhadap aksi Next/Submit yang

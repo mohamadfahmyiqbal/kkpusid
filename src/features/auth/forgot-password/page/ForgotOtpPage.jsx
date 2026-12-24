@@ -1,5 +1,6 @@
 // Forgot OTP Page
-import React, { useEffect, useRef, useState } from "react";
+import React from 'react';
+import { useEffect, useRef, useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import { jwtEncode } from "../../../../utils/helpers";
 import { useOtpVerification } from "../hooks/useOtpVerification";

@@ -1,3 +1,4 @@
+import React from 'react';
 // path: src/pages/anggota/RegistrationFormDetail/components/steps/PhotoDisplay.test.jsx
 //
 // Verifikasi empiris: foto webcam (data URL hasil compressDataUrl) harus

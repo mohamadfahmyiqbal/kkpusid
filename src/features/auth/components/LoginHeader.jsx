@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from "react";
+import React from 'react';
+import { useMemo, useState } from "react";
 import { Container, Spinner } from "react-bootstrap";
 import { jwtEncode } from "../../../utils/helpers";
 
@@ -43,6 +44,7 @@ const LoginHeader = ({ targetPageName = "authLogin", linkText = "Login" }) => {
               src={`${process.env.PUBLIC_URL}/assets/icons/PUSlogo.png`}
               alt="Logo PBS"
               className="pbs-brand-logo"
+              loading="lazy"
             />
 
             <div className="pbs-brand-text-wrap">

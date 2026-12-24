@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Badge } from "react-bootstrap";
 import { FaBell } from "react-icons/fa";
 import PropTypes from "prop-types";

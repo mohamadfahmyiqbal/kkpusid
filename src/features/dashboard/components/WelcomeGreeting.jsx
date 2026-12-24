@@ -1,4 +1,5 @@
-import React, { useMemo, useState, useEffect } from "react";
+import React from 'react';
+import { useMemo, useState, useEffect } from "react";
 import { DEFAULT_GREETING, USER_NAME_FALLBACKS } from "../constants/greeting";
 
 const WelcomeGreeting = ({ userData, loading, error }) => {

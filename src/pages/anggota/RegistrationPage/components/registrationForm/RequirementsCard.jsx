@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Card } from "react-bootstrap";
 import { FaGavel, FaCheckCircle } from "react-icons/fa";
 

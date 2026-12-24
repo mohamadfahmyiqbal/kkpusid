@@ -1,6 +1,7 @@
 // pages/program/arisan/ArisanJoinPage.jsx (Dioptimasi - Sesuai Arisan_List.png)
 
-import React, { useCallback } from "react";
+import React from 'react';
+import { useCallback } from "react";
 import { Card, Button, Container, Row, Col } from "react-bootstrap";
 import { FaUsers, FaFileSignature } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";

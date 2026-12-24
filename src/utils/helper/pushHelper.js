@@ -23,8 +23,16 @@ const getVapidPublicKey = async () => {
 };
 
 export const subscribeUser = async (memberId) => {
+  // PushManager tidak tersedia di semua browser (mis. iOS Safari <16.4 atau tab
+  // biasa yang bukan PWA terpasang). Berhenti lebih awal agar tidak melempar
+  // error berulang; caller lain (NotificationPrompt) ikut terlindungi.
+  if (!("serviceWorker" in navigator) || typeof window.PushManager === "undefined") {
+    return false;
+  }
+
   try {
     const registration = await navigator.serviceWorker.ready;
+    if (!registration.pushManager) return false;
     let subscription = await registration.pushManager.getSubscription();
 
     // Ambil VAPID key terkini dari server (selalu fresh — tanpa cache 24 jam)
@@ -34,7 +42,7 @@ export const subscribeUser = async (memberId) => {
     // Subscription sudah valid & dibuat dengan VAPID key yang sama → tidak perlu
     // subscribe ulang (cegah churn).
     if (subscription && usedVapid === currentVapid) {
-      return;
+      return true;
     }
 
     // Subscription ada tapi VAPID berubah (rotasi) atau berasal dari sebelum
@@ -59,7 +67,9 @@ export const subscribeUser = async (memberId) => {
 
     localStorage.setItem(VAPID_USED_KEY, currentVapid);
     console.log("✅ Push subscription tersinkronisasi.");
+    return true;
   } catch (error) {
     console.error("❌ Gagal Subscribe:", error.message);
+    return false;
   }
 };

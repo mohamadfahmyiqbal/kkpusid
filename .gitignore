@@ -9,8 +9,7 @@ node_modules
 build/
 dist/
 *.log
-e2e/.auth-state.json
-e2e/reports/
+/e2e/
 
 
 # Audit/QA report docs (local only)
@@ -19,3 +18,6 @@ _unused/
 cert/
 src/cert/
 src/localhost/
+
+# SSL private keys (never commit)
+config/ssl/*.key

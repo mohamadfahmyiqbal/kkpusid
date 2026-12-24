@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Container, Row, Col, Card } from "react-bootstrap";
 import { Link, useNavigate } from "react-router-dom";
 import { MdArrowBack } from "react-icons/md";
@@ -13,7 +13,7 @@ const PrivacyPolicyPage = () => {
           <button 
             onClick={() => navigate(-1)} 
             className="btn btn-link text-decoration-none p-0 d-flex align-items-center"
-            style={{ color: '#0d6efd' }}
+            style={{ color: '#2563eb' }}
           >
             <MdArrowBack size={24} className="me-2" />
             Kembali

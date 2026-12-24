@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Container } from "react-bootstrap";
 import { jwtEncode } from "../../../../utils/helpers";
 
@@ -15,6 +15,7 @@ export default function ForgotOtpTopbar({ loginPath }) {
               <img
                 src={`${process.env.PUBLIC_URL}/assets/icons/PUSlogo.png`}
                 alt="PBS"
+                loading="lazy"
               />
               <div>
                 <strong>Paguyuban Usaha</strong>

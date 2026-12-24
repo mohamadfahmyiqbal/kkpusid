@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React from 'react';
+import { useState } from "react";
 import { Container, Row, Col, Card, Form, Button, InputGroup } from "react-bootstrap";
 import {
   FaUserPlus,
@@ -44,9 +45,10 @@ export default function RegisterPage() {
                 className="d-flex align-items-center gap-3 text-decoration-none"
               >
                 <img
-                  src="/assets/icons/PUSlogo.png"
-                  alt="PUS Logo"
+                  src={`${process.env.PUBLIC_URL}/assets/icons/PUSlogo.png`}
+                  alt="PBS"
                   className="pbs-brand-logo"
+                  loading="lazy"
                 />
                 <div>
                   <strong className="text-white d-block fs-5 mb-0 pbs-brand-title">
@@ -93,8 +95,9 @@ export default function RegisterPage() {
                   <div className="text-center my-5">
                     <img
                       src="/assets/images/register_illustration.png"
-                      alt="Illustration"
-                      className="img-fluid animate-float pbs-register-illustration"
+                      alt="Ilustrasi pendaftaran PBS"
+                      className="img-fluid animate-float"
+                      loading="lazy"
                     />
                   </div>
 

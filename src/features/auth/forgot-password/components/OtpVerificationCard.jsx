@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Card, Form, Row, Col, Badge } from "react-bootstrap";
 import { FaShieldAlt, FaClock } from "react-icons/fa";
 import OtpInputFields from "./OtpInputFields";

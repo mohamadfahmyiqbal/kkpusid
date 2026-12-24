@@ -11,6 +11,7 @@ import {
 import Header from "../../comp/global/header/Header";
 import Sidebar from "../../comp/global/Sidebar";
 import Footer from "../../comp/global/Footer";
+import React from 'react';
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import UPinjaman from "../../utils/UPinjaman";

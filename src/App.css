@@ -6,27 +6,27 @@
 /* CSS Custom Properties for Light Theme */
 :root {
   /* Colors */
-  --color-primary: 59 130 246;
-  --color-primary-foreground: 15 23 42;
-  --color-secondary: 20 184 166;
-  --color-secondary-foreground: 15 23 42;
+  --color-primary: 37 99 235;
+  --color-primary-foreground: 255 255 255;
+  --color-secondary: 13 148 136;
+  --color-secondary-foreground: 255 255 255;
   --color-background: 248 250 252;
   --color-foreground: 15 23 42;
   --color-muted: 241 245 249;
   --color-muted-foreground: 100 116 139;
   --color-border: 226 232 240;
   --color-input: 255 255 255;
-  --color-ring: 59 130 246;
+  --color-ring: 37 99 235;
 
   /* Semantic Colors */
-  --color-destructive: 239 68 68;
+  --color-destructive: 220 38 38;
   --color-destructive-foreground: 255 255 255;
-  --color-warning: 245 158 11;
-  --color-warning-foreground: 15 23 42;
-  --color-success: 16 185 129;
-  --color-success-foreground: 15 23 42;
-  --color-info: 59 130 246;
-  --color-info-foreground: 15 23 42;
+  --color-warning: 180 83 9;
+  --color-warning-foreground: 255 255 255;
+  --color-success: 4 120 87;
+  --color-success-foreground: 255 255 255;
+  --color-info: 37 99 235;
+  --color-info-foreground: 255 255 255;
 
   /* Spacing */
   --spacing-xs: 0.25rem;
@@ -872,7 +872,7 @@ body {
 }
 
 /* ===== MOBILE ===== */
-@media (max-width: 767.98px) {
+@media (max-width: 768px) {
   .topbar {
     height: 56px;
   }
@@ -1194,7 +1194,7 @@ body {
 }
 
 /* Mobile responsive adjustments */
-@media (max-width: 991px) {
+@media (max-width: 992px) {
   .landing-header .navbar-collapse {
     background-color: #0d47a1;
     padding: 20px;
@@ -2068,8 +2068,8 @@ body {
 }
 
 /* RESPONSIVE */
-/* Extra Large Screens (TV) - 1400px and up */
-@media (min-width: 1400px) {
+/* Extra Large Screens (TV) - 1200px and up */
+@media (min-width: 1200px) {
   .pbs-title {
     font-size: 64px;
   }
@@ -2098,8 +2098,8 @@ body {
   }
 }
 
-/* Medium Screens - 992px to 1199px */
-@media (min-width: 992px) and (max-width: 1199px) {
+/* Medium Screens - 992px to 1200px */
+@media (min-width: 992px) and (max-width: 1200px) {
   .pbs-title {
     font-size: 48px;
   }
@@ -2109,8 +2109,8 @@ body {
   }
 }
 
-/* Tablet Landscape - 768px to 991px */
-@media (max-width: 991.98px) {
+/* Tablet Landscape - 768px to 992px */
+@media (max-width: 992px) {
   .pbs-title {
     font-size: 42px;
   }
@@ -2136,8 +2136,8 @@ body {
   }
 }
 
-/* Tablet Portrait - 576px to 767px */
-@media (min-width: 576px) and (max-width: 767px) {
+/* Tablet Portrait - 576px to 768px */
+@media (min-width: 576px) and (max-width: 768px) {
   .pbs-title {
     font-size: 38px;
   }
@@ -2151,8 +2151,8 @@ body {
   }
 }
 
-/* Mobile - 575px and below */
-@media (max-width: 575.98px) {
+/* Mobile - 576px and below */
+@media (max-width: 576px) {
   .pbs-title {
     font-size: 34px;
   }
@@ -2399,7 +2399,7 @@ body {
 
 /* Responsive improvements */
 /* Responsive styles for service cards */
-@media (min-width: 1400px) {
+@media (min-width: 1200px) {
   .service-card {
     padding: 2rem;
   }
@@ -2433,7 +2433,7 @@ body {
   }
 }
 
-@media (min-width: 992px) and (max-width: 1199px) {
+@media (min-width: 992px) and (max-width: 1200px) {
   .service-card {
     padding: 1.5rem;
   }
@@ -2449,7 +2449,7 @@ body {
   }
 }
 
-@media (min-width: 768px) and (max-width: 991px) {
+@media (min-width: 768px) and (max-width: 992px) {
   .service-card {
     padding: 1.5rem;
     margin-bottom: 1.5rem;
@@ -2478,7 +2478,7 @@ body {
   }
 }
 
-@media (min-width: 576px) and (max-width: 767px) {
+@media (min-width: 576px) and (max-width: 768px) {
   .service-card {
     padding: 1.25rem;
     margin-bottom: 1.25rem;
@@ -2511,7 +2511,7 @@ body {
   }
 }
 
-@media (max-width: 575px) {
+@media (max-width: 576px) {
   .service-card {
     padding: 1.25rem;
     margin-bottom: 1rem;
@@ -2664,7 +2664,7 @@ body {
 }
 
 /* Responsive styles for stats section */
-@media (min-width: 1400px) {
+@media (min-width: 1200px) {
   .stat-item {
     padding: 1.5rem;
   }
@@ -2908,7 +2908,7 @@ body {
 }
 
 /* Responsive styles for About Us section */
-@media (max-width: 991px) {
+@media (max-width: 992px) {
   .about-text {
     padding-right: 0;
     margin-bottom: 2rem;
@@ -2941,7 +2941,7 @@ body {
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   .about-us-section {
     padding: 3rem 0;
   }
@@ -3080,7 +3080,7 @@ body {
 }
 
 /* Responsive styles for CTA section */
-@media (max-width: 991px) {
+@media (max-width: 992px) {
   .cta-section {
     padding: 3rem 0;
     margin: 2rem 0;
@@ -3118,7 +3118,7 @@ body {
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   .cta-section {
     padding: 2.5rem 0;
     margin: 1.5rem 0;
@@ -3281,7 +3281,7 @@ body {
 }
 
 /* Responsive styles for Footer */
-@media (max-width: 991px) {
+@media (max-width: 992px) {
   .landing-footer {
     padding: 3rem 0 2rem;
     margin-top: 3rem;
@@ -3307,7 +3307,7 @@ body {
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   .landing-footer {
     padding: 2.5rem 0 1.5rem;
     margin-top: 2rem;
@@ -3338,7 +3338,7 @@ body {
   }
 }
 
-@media (min-width: 992px) and (max-width: 1199px) {
+@media (min-width: 992px) and (max-width: 1200px) {
   .stat-item {
     padding: 1.25rem;
   }
@@ -3353,7 +3353,7 @@ body {
   }
 }
 
-@media (min-width: 768px) and (max-width: 991px) {
+@media (min-width: 768px) and (max-width: 992px) {
   .stat-item {
     padding: 1.25rem;
   }
@@ -3372,7 +3372,7 @@ body {
   }
 }
 
-@media (min-width: 576px) and (max-width: 767px) {
+@media (min-width: 576px) and (max-width: 768px) {
   .stat-item {
     padding: 1rem;
     flex-direction: column;
@@ -3394,7 +3394,7 @@ body {
   }
 }
 
-@media (max-width: 575px) {
+@media (max-width: 576px) {
   .stat-item {
     padding: 1rem;
     flex-direction: column;
@@ -3977,7 +3977,7 @@ header.topbar .dropdown-menu,
     background-color: #0d6efd;
   }
 
-  @media (max-width: 991.98px) {
+  @media (max-width: 992px) {
 
     .dashboard-menu-button,
     .dashboard-menu-button.is-alb {
@@ -3989,7 +3989,7 @@ header.topbar .dropdown-menu,
     }
   }
 
-  @media (max-width: 575.98px) {
+  @media (max-width: 576px) {
     .dashboard-section-title {
       font-size: 1rem;
     }
@@ -4053,6 +4053,10 @@ header.topbar .dropdown-menu,
     padding-top: 64px;
     position: relative;
     z-index: 1;
+  }
+
+  .dashboard-main-content {
+    min-width: 0;
   }
 
   .dashboard-footer {
@@ -4184,8 +4188,8 @@ header.topbar .dropdown-menu,
     margin-top: 0;
   }
 
-  /* Tablet Horizontal Navigation (768px - 991px) */
-  @media (min-width: 768px) and (max-width: 991px) {
+  /* Tablet Horizontal Navigation (768px - 992px) */
+  @media (min-width: 768px) and (max-width: 992px) {
     .dashboard-layout-shell {
       background: transparent;
     }
@@ -4302,8 +4306,8 @@ header.topbar .dropdown-menu,
     }
   }
 
-  /* Desktop (992px - 1199px) */
-  @media (min-width: 992px) and (max-width: 1199px) {
+  /* Desktop (992px - 1200px) */
+  @media (min-width: 992px) and (max-width: 1200px) {
     .left-sidebar {
       width: 260px;
     }
@@ -4315,8 +4319,8 @@ header.topbar .dropdown-menu,
   }
 
 
-  /* Tablet Portrait & Mobile (767px and below) */
-  @media (max-width: 767.98px) {
+  /* Tablet Portrait & Mobile (768px and below) */
+  @media (max-width: 768px) {
     .dashboard-page-wrapper {
       padding-top: 64px;
     }
@@ -4515,7 +4519,7 @@ header.topbar .dropdown-menu,
    DARK MODE RESPONSIVE
    ======================================================= */
 
-  @media (max-width: 767.98px) {
+  @media (max-width: 768px) {
     [data-theme="dark"] .left-sidebar {
       background: #1e293b;
       border-right: 1px solid rgba(255, 255, 255, 0.1);
@@ -5877,13 +5881,13 @@ header.topbar .dropdown-menu,
     }
 
     .page-header .btn-outline-secondary {
-      width: 32px !important;
-      height: 32px !important;
+      width: 44px !important;
+      height: 44px !important;
     }
 
     .back-button {
-      width: 28px !important;
-      height: 28px !important;
+      width: 44px !important;
+      height: 44px !important;
     }
 
     .welcome-greeting-header {
@@ -7491,7 +7495,7 @@ header.topbar .dropdown-menu,
   }
 
   /* MOBILE */
-  @media (max-width: 991.98px) {
+  @media (max-width: 992px) {
     .pbs-navbar {
       padding-left: 6px;
       padding-right: 6px;
@@ -7528,7 +7532,7 @@ header.topbar .dropdown-menu,
     }
   }
 
-  @media (max-width: 575.98px) {
+  @media (max-width: 576px) {
     .pbs-brand-logo {
       width: 40px;
       height: 40px;
@@ -7673,13 +7677,13 @@ header.topbar .dropdown-menu,
   }
 
   /* MOBILE */
-  @media (max-width: 991.98px) {
+  @media (max-width: 992px) {
     .pbs-footer {
       padding: 60px 0 24px;
     }
   }
 
-  @media (max-width: 575.98px) {
+  @media (max-width: 576px) {
     .pbs-footer-brand {
       flex-direction: column;
     }
@@ -7841,7 +7845,7 @@ header.topbar .dropdown-menu,
     background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
   }
 
-  @media (max-width: 991.98px) {
+  @media (max-width: 992px) {
     .pbs-register-content {
       padding: 40px 0;
     }
@@ -7852,7 +7856,7 @@ header.topbar .dropdown-menu,
     }
   }
 
-  @media (max-width: 575.98px) {
+  @media (max-width: 576px) {
     .pbs-register-card-v2 .card-body {
       padding: 30px 20px !important;
     }
@@ -7986,7 +7990,7 @@ header.topbar .dropdown-menu,
   }
 
   /* MOBILE */
-  @media (max-width: 1199.98px) {
+  @media (max-width: 1200px) {
     .pbs-register-left-v2 h1 {
       font-size: 54px;
     }
@@ -7996,7 +8000,7 @@ header.topbar .dropdown-menu,
     }
   }
 
-  @media (max-width: 991.98px) {
+  @media (max-width: 992px) {
     .pbs-register-left-v2 {
       display: none;
     }
@@ -8014,7 +8018,7 @@ header.topbar .dropdown-menu,
     }
   }
 
-  @media (max-width: 575.98px) {
+  @media (max-width: 576px) {
     .pbs-topbar-wrap {
       flex-direction: column;
       align-items: flex-start;

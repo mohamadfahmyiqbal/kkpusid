@@ -1,4 +1,5 @@
-import React, { useCallback, useMemo } from "react";
+import React from 'react';
+import { useCallback, useMemo } from "react";
 import {
   Card,
   Form,
@@ -6,7 +7,6 @@ import {
   
   Spinner,
   InputGroup} from "react-bootstrap";
-import { Link } from "react-router-dom";
 import {
   IoMailOutline,
   IoLockClosedOutline,
@@ -28,7 +28,6 @@ const LoginFormCard = ({
   emailHpInvalid,
   passwordInvalid,
   forgotPasswordPath,
-  registerPath,
   onEmailChange,
   onPasswordChange,
   onTogglePassword,
@@ -64,12 +63,12 @@ const LoginFormCard = ({
     <Card className="border-0 shadow-lg overflow-hidden rounded-4 login-card">
       <Card.Body className="p-4 p-md-5">
         <div className="text-center mb-4">
-          <img
-            src="/assets/icons/PUSlogo.png"
-            alt="PUS Logo"
-            className="mb-3"
-            style={{ height: "60px" }}
-          />
+            <img
+              src="/assets/icons/PUSlogo.png"
+              alt="Logo PBS"
+              className="login-logo"
+              loading="lazy"
+            />
           <h2 className="fw-bold mb-1">Login Anggota</h2>
           <p className="text-muted mb-0">
             Masukkan email/nomor HP dan password Anda
@@ -182,15 +181,6 @@ const LoginFormCard = ({
               Sedang memproses login Anda...
             </small>
           )}
-
-          <div className="text-center mt-3">
-            <p className="mb-0 text-muted">
-              Belum memiliki akun?{" "}
-              <Link to={registerPath} className="text-decoration-none fw-bold">
-                Daftar sekarang
-              </Link>
-            </p>
-          </div>
         </Form>
       </Card.Body>
     </Card>

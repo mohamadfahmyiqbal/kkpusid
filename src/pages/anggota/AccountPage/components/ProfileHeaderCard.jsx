@@ -1,4 +1,5 @@
-import React, { useRef } from "react";
+import React from 'react';
+import { useRef } from "react";
 import { Card, Button } from "react-bootstrap";
 import { FaCamera, FaIdCard, FaShieldAlt, FaSpinner } from "react-icons/fa";
 import { getFotoSrc, resizeImageToBase64 } from "../../../../utils/fotoHelper";

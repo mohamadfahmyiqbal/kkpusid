@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import { Container, Button, Alert } from "react-bootstrap";
 import { FaExclamationTriangle } from "react-icons/fa";
 
@@ -25,7 +25,7 @@ const InvoiceError = ({ error, onBack }) => {
             variant="warning"
             onClick={onBack}
             className="rounded-3 fw-bold border-0 text-white"
-            style={{ backgroundColor: "#ffc107" }}
+            style={{ backgroundColor: "#f59e0b" }}
           >
             Kembali ke Beranda
           </Button>
