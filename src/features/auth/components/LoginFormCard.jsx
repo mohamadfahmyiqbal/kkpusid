@@ -7,7 +7,6 @@ import {
   
   Spinner,
   InputGroup} from "react-bootstrap";
-import { Link } from "react-router-dom";
 import {
   IoMailOutline,
   IoLockClosedOutline,
@@ -29,7 +28,6 @@ const LoginFormCard = ({
   emailHpInvalid,
   passwordInvalid,
   forgotPasswordPath,
-  registerPath,
   onEmailChange,
   onPasswordChange,
   onTogglePassword,
@@ -183,15 +181,6 @@ const LoginFormCard = ({
               Sedang memproses login Anda...
             </small>
           )}
-
-          <div className="text-center mt-3">
-            <p className="mb-0 text-muted">
-              Belum memiliki akun?{" "}
-              <Link to={registerPath} className="text-decoration-none fw-bold">
-                Daftar sekarang
-              </Link>
-            </p>
-          </div>
         </Form>
       </Card.Body>
     </Card>
